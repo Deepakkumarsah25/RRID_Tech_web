@@ -20,7 +20,7 @@
     background: #061131;
     background: linear-gradient(180deg, #050d26 0%, #061131 50%, #050e2a 100%);
     color: #ffffff;
-    padding: 100px 24px 90px;
+    padding: 130px 24px 90px;
     overflow: hidden;
     z-index: 1;
 }
@@ -790,7 +790,7 @@
    ========================================================================== */
 @media (max-width: 991px) {
     .rid-proj-hero {
-        padding: 60px 20px 60px;
+        padding: 104px 20px 60px;
     }
 
     .rid-proj-hero-grid {
