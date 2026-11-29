@@ -2695,3 +2695,99 @@ footer.elementor-515 {
 body.fd-menu-open {
     overflow: hidden !important;
 }
+
+/* Desktop Mega-Menu Viewport Fit, Scroll Containment & Pinned Footer */
+#fd-megamenu-services {
+    max-height: calc(100vh - 96px) !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    align-items: stretch !important;
+}
+#fd-megamenu-services .fd-mm-sidebar {
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    max-height: calc(100vh - 96px) !important;
+}
+#fd-megamenu-services .fd-mm-panels {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: calc(100vh - 96px) !important;
+    overflow: hidden !important;
+}
+#fd-megamenu-services .fd-mm-panel.fd-active {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    max-height: calc(100vh - 96px) !important;
+    padding: 22px 26px 18px !important;
+    overflow: hidden !important;
+}
+#fd-megamenu-services .fd-mm-panel-header {
+    flex-shrink: 0 !important;
+    margin-bottom: 14px !important;
+}
+#fd-megamenu-services .fd-mm-grid {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    padding-right: 6px !important;
+    gap: 10px !important;
+}
+#fd-panel-ecommerce .fd-mm-grid,
+#fd-panel-erp .fd-mm-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+}
+#fd-megamenu-services .fd-mm-card {
+    padding: 11px 14px !important;
+}
+#fd-megamenu-services .fd-mm-panel-footer {
+    flex-shrink: 0 !important;
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid rgba(226, 232, 240, 0.85) !important;
+}
+
+/* Welcome Section Responsive Image */
+.elementor-element-1e23188 .rid-welcome-img {
+    width: 100% !important;
+    max-width: 560px !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+    border-radius: 18px !important;
+    object-fit: contain !important;
+    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08) !important;
+}
+@media (max-width: 767px) {
+    .elementor-element-1e23188 .rid-welcome-img {
+        max-width: 100% !important;
+        border-radius: 14px !important;
+        margin-bottom: 12px !important;
+    }
+}
+
+/* Welcome Section Read More Button */
+.rid-welcome-cta-wrap {
+    margin-top: 16px;
+}
+.rid-welcome-readmore-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 11px 24px !important;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.4) !important;
+    transition: all 0.25s ease !important;
+    width: fit-content !important;
+}
+.rid-welcome-readmore-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.5) !important;
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    color: #ffffff !important;
+}

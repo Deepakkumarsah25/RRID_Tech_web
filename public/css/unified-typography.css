@@ -325,3 +325,29 @@ p, .rid-q-desc, .rid-c-subtitle, .rid-ab-lead-text, .rid-ab-subtitle {
     font-size: 15px !important;
     font-weight: 700 !important;
 }
+
+/* Welcome Section Read More Button */
+.rid-welcome-cta-wrap {
+    margin-top: 14px;
+}
+.rid-welcome-readmore-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 11px 24px !important;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.4) !important;
+    transition: all 0.25s ease !important;
+    width: fit-content !important;
+}
+.rid-welcome-readmore-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.5) !important;
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    color: #ffffff !important;
+}

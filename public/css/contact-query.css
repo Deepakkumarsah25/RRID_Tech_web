@@ -645,3 +645,19 @@ a.rid-q-card:hover .rid-q-card-icon {
         border-radius: 18px;
     }
 }
+
+/* Responsive Consultant Ready Image */
+.rid-q-illustration {
+    width: 100% !important;
+    max-width: 240px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border-radius: 14px !important;
+    display: block !important;
+    margin: 0 auto 12px !important;
+}
+@media (max-width: 767px) {
+    .rid-q-illustration {
+        max-width: 220px !important;
+    }
+}

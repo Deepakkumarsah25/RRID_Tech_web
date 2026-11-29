@@ -51,12 +51,86 @@
             body.fd-menu-open {
                 overflow: hidden !important;
             }
+            /* Desktop Mega-Menu Viewport Fit, Scroll Containment & Pinned Footer */
+            #fd-megamenu-services {
+                max-height: calc(100vh - 96px) !important;
+                background: rgba(255, 255, 255, 0.97) !important;
+                backdrop-filter: blur(20px) !important;
+                -webkit-backdrop-filter: blur(20px) !important;
+                align-items: stretch !important;
+            }
+            #fd-megamenu-services .fd-mm-sidebar {
+                overflow-y: auto !important;
+                overscroll-behavior: contain !important;
+                max-height: calc(100vh - 96px) !important;
+            }
+            #fd-megamenu-services .fd-mm-panels {
+                flex: 1 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                max-height: calc(100vh - 96px) !important;
+                overflow: hidden !important;
+            }
+            #fd-megamenu-services .fd-mm-panel.fd-active {
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100% !important;
+                max-height: calc(100vh - 96px) !important;
+                padding: 22px 26px 18px !important;
+                overflow: hidden !important;
+            }
+            #fd-megamenu-services .fd-mm-panel-header {
+                flex-shrink: 0 !important;
+                margin-bottom: 14px !important;
+            }
+            #fd-megamenu-services .fd-mm-grid {
+                flex: 1 1 auto !important;
+                overflow-y: auto !important;
+                overscroll-behavior: contain !important;
+                padding-right: 6px !important;
+                gap: 10px !important;
+            }
+            #fd-panel-ecommerce .fd-mm-grid,
+            #fd-panel-erp .fd-mm-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            #fd-megamenu-services .fd-mm-card {
+                padding: 11px 14px !important;
+            }
+            #fd-megamenu-services .fd-mm-panel-footer {
+                flex-shrink: 0 !important;
+                margin-top: 14px !important;
+                padding-top: 14px !important;
+                border-top: 1px solid rgba(226, 232, 240, 0.85) !important;
+            }
         `;
         document.head.appendChild(style);
     }
 
+    function initDesktopMegamenuTabs() {
+        const tabs = document.querySelectorAll('#fd-mm-tabs .fd-mm-tab');
+        const panels = document.querySelectorAll('#fd-mm-panels .fd-mm-panel');
+        if (!tabs.length || !panels.length) return;
+
+        tabs.forEach(function (tab) {
+            tab.addEventListener('mouseenter', function () {
+                const panelId = tab.getAttribute('data-panel');
+                tabs.forEach(function (t) { t.classList.remove('fd-active'); });
+                tab.classList.add('fd-active');
+
+                panels.forEach(function (p) {
+                    p.classList.remove('fd-active');
+                    if (p.id === 'fd-panel-' + panelId) {
+                        p.classList.add('fd-active');
+                    }
+                });
+            });
+        });
+    }
+
     function initMobileMenu() {
         injectMobileMenuStyles();
+        initDesktopMegamenuTabs();
         if (window.__ridMobileMenuInit) return;
         window.__ridMobileMenuInit = true;
 
