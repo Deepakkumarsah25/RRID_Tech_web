@@ -1,0 +1,406 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="rid-about-page" id="main" role="main">
+
+    <!-- 1. HIGH-TECH SPLIT HERO WITH UNIFIED AMBIENT CONSTELLATION ANIMATION -->
+    <section class="rid-ab-hero-section">
+        <div class="rid-hero-bg-layer" aria-hidden="true">
+            <div class="rid-hero-grid-mesh"></div>
+            <div class="rid-hero-orb rid-hero-orb-1"></div>
+            <div class="rid-hero-orb rid-hero-orb-2"></div>
+            <div class="rid-hero-orb rid-hero-orb-3"></div>
+            <canvas class="rid-hero-canvas"></canvas>
+        </div>
+
+        <div class="rid-ab-container">
+            <div class="rid-ab-hero-split">
+                <!-- Left: Hero Headline & Value Proposition -->
+                <div class="rid-ab-hero-copy">
+                    <% if (about.hero.badge) { %>
+                    <div class="rid-ab-pill-badge">
+                        <span class="rid-ab-pulse-dot"></span>
+                        <span><%= about.hero.badge %></span>
+                    </div>
+                    <% } %>
+
+                    <h1 class="rid-ab-main-title">
+                        Architecting Scalable Software &amp; <span class="rid-ab-gradient-text">Transformative Products</span>
+                    </h1>
+                </div>
+
+                <!-- Right: High-Tech Engineering Showcase Visual (Seamlessly Merged) -->
+                <div class="rid-ab-hero-visual">
+                    <div class="rid-ab-hero-img-card">
+                        <div class="rid-ab-hero-img-inner">
+                            <img 
+                                src="/assets/images/about-hero-engineers.jpg" 
+                                alt="RID Tech Software Engineering Team" 
+                                class="rid-ab-hero-img"
+                                loading="eager"
+                            />
+                            <div class="rid-ab-hero-img-overlay">
+                                <div class="rid-ab-hero-tag-pill">
+                                    <span class="rid-ab-hero-tag-dot"></span>
+                                    <span>INNOVATION STUDIO &bull; BHOPAL, MP</span>
+                                </div>
+                                <div class="rid-ab-hero-caption">
+                                    <h4>High-Velocity Engineering Squad</h4>
+                                    <p>Architecting scalable enterprise cloud systems &amp; digital products</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. STUDIO & CULTURE SHOWCASE (LEFT: HIGH-TECH VIDEO, RIGHT: ENGINEERING DETAILS) -->
+    <section class="rid-ab-studio-section" id="studio-engineering">
+        <div class="rid-ab-container">
+            <div class="rid-ab-studio-grid">
+                <!-- Left Column: Video Showcase Player -->
+                <div class="rid-ab-studio-media-col">
+                    <div class="rid-ab-studio-video-card">
+                        <div class="rid-ab-video-screen">
+                            <video 
+                                id="rid-studio-video" 
+                                autoplay 
+                                loop 
+                                muted 
+                                playsinline 
+                                poster="<%= about.videoShowcase.poster %>"
+                                class="rid-ab-studio-video-player">
+                                <source src="<%= about.videoShowcase.videoUrl %>" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="rid-ab-video-overlay">
+                                <div class="rid-ab-video-badge">
+                                    <span class="rid-ab-rec-dot"></span>
+                                    <span>STUDIO IN ACTION &bull; RID TECH</span>
+                                </div>
+                                <div class="rid-ab-video-caption">
+                                    <h3>Enterprise Engineering Lifecycle</h3>
+                                    <p>From architectural blueprint to production deployment</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Specs Bar -->
+                        <div class="rid-ab-video-specs-bar">
+                            <div class="rid-ab-vspec">
+                                <span class="rid-ab-vspec-lbl">STUDIO</span>
+                                <strong class="rid-ab-vspec-val">Indrapuri, Bhopal</strong>
+                            </div>
+                            <div class="rid-ab-vspec">
+                                <span class="rid-ab-vspec-lbl">STACK</span>
+                                <strong class="rid-ab-vspec-val">Node &bull; React &bull; Cloud</strong>
+                            </div>
+                            <div class="rid-ab-vspec">
+                                <span class="rid-ab-vspec-lbl">PIPELINE</span>
+                                <strong class="rid-ab-vspec-val">Agile CI/CD</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Engineering Details & Core Pillars -->
+                <div class="rid-ab-studio-info-col">
+                    <h2 class="rid-ab-studio-heading"><%= about.videoShowcase.heading %></h2>
+                    <p class="rid-ab-studio-desc"><%= about.videoShowcase.subtitle %></p>
+
+                    <!-- Key Engineering Pillars -->
+                    <div class="rid-ab-studio-pillars">
+                        <% about.videoShowcase.features.forEach(function(feat, idx) { %>
+                            <div class="rid-ab-pillar-item">
+                                <div class="rid-ab-pillar-icon-wrap">
+                                    <% if (idx === 0) { %>
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    <% } else if (idx === 1) { %>
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                                    <% } else { %>
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                                    <% } %>
+                                </div>
+                                <div class="rid-ab-pillar-body">
+                                    <h4><%= feat.title %></h4>
+                                    <p><%= feat.desc %></p>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="rid-ab-studio-btn-wrap">
+                        <a href="/contact?service=Enterprise%20Engineering" class="rid-ab-studio-cta">
+                            <span>Discuss Technical Scope</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. COMPANY PHILOSOPHY & STORY (EDITORIAL HIGH-IMPACT LAYOUT) -->
+    <section class="rid-ab-story-section">
+        <div class="rid-ab-container">
+            <div class="rid-ab-story-layout">
+                <div class="rid-ab-story-textual">
+                    <span class="rid-ab-quote-tagline">&ldquo;<%= about.story.tagline %>&rdquo;</span>
+                    <h2><%= about.story.heading %></h2>
+
+                    <div class="rid-ab-story-paras">
+                        <% about.story.paragraphs.forEach(function(para) { %>
+                            <p><%= para %></p>
+                        <% }); %>
+                    </div>
+                </div>
+
+                <div class="rid-ab-story-perks">
+                    <% about.story.highlights.forEach(function(hl) { %>
+                        <div class="rid-ab-perk-row">
+                            <div class="rid-ab-perk-icon-wrap"><%= hl.icon %></div>
+                            <div class="rid-ab-perk-body">
+                                <h4><%= hl.title %></h4>
+                                <p><%= hl.desc %></p>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MISSION & VISION BANNER -->
+    <section class="rid-ab-mv-banner">
+        <div class="rid-ab-container">
+            <div class="rid-ab-mv-split">
+                <div class="rid-ab-mv-panel mv-mission">
+                    <div class="rid-ab-mv-icon"><%= about.missionVision.mission.icon %></div>
+                    <div class="rid-ab-mv-info">
+                        <h3><%= about.missionVision.mission.title %></h3>
+                        <p><%= about.missionVision.mission.desc %></p>
+                    </div>
+                </div>
+                <div class="rid-ab-mv-panel mv-vision">
+                    <div class="rid-ab-mv-icon"><%= about.missionVision.vision.icon %></div>
+                    <div class="rid-ab-mv-info">
+                        <h3><%= about.missionVision.vision.title %></h3>
+                        <p><%= about.missionVision.vision.desc %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SPECIALIZED SOFTWARE CAPABILITIES SHOWCASE WITH REAL PROJECT VISUALS -->
+    <section class="rid-ab-caps-showcase">
+        <div class="rid-ab-container">
+            <div class="rid-ab-center-heading">
+                <h2>What We Engineer to Client Requirements</h2>
+            </div>
+
+            <div class="rid-ab-caps-grid-dynamic">
+                <% about.capabilities.forEach(function(cap) { %>
+                    <div class="rid-ab-cap-mockup-card">
+                        <!-- Preview Mockup Image -->
+                        <div class="rid-ab-mockup-frame">
+                            <img src="<%= cap.image %>" alt="<%= cap.title %>" class="rid-ab-mockup-img" loading="lazy" onerror="this.src='/assets/images/placeholder.svg'" />
+                            <span class="rid-ab-mockup-badge"><%= cap.badge %></span>
+                        </div>
+
+                        <!-- Content Details -->
+                        <div class="rid-ab-cap-mockup-body">
+                            <div class="rid-ab-cap-header">
+                                <div class="rid-ab-cap-icon-svg">
+                                    <% if (cap.badge === 'Web Engineering') { %>
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                    <% } else if (cap.badge === 'Mobile Systems') { %>
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                                    <% } else if (cap.badge === 'Cloud & DevOps') { %>
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+                                    <% } else if (cap.badge === 'Enterprise Systems') { %>
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                    <% } else if (cap.badge === 'Intelligent Tech') { %>
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                                    <% } else { %>
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
+                                    <% } %>
+                                </div>
+                                <h3><%= cap.title %></h3>
+                            </div>
+
+                            <p><%= cap.desc %></p>
+
+                            <!-- Prominent High-Converting Action Button -->
+                            <a href="/contact?service=<%= encodeURIComponent(cap.title) %>" class="rid-ab-cap-btn" role="button">
+                                <span>Discuss Scope &amp; Architecture</span>
+                                <div class="rid-ab-cap-btn-arrow">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 6-STEP AGILE ROADMAP (FLOWING CONNECTED PIPELINE - NOT BOXES) -->
+    <section class="rid-ab-pipeline-section">
+        <div class="rid-ab-container">
+            <div class="rid-ab-center-heading">
+                <h2>How We Build from Concept to Production Reality</h2>
+                <p>Our disciplined agile lifecycle ensures rapid delivery cycles, complete code transparency, and zero surprises.</p>
+            </div>
+
+            <div class="rid-ab-pipeline-flow">
+                <div class="rid-ab-pipeline-track"></div>
+                <% about.process.forEach(function(pr, idx) { %>
+                    <div class="rid-ab-pipe-node">
+                        <div class="rid-ab-pipe-step-num"><%= pr.step %></div>
+                        <div class="rid-ab-pipe-dot"><span class="rid-ab-pipe-icon"><%= pr.icon %></span></div>
+                        <div class="rid-ab-pipe-body">
+                            <h4><%= pr.title %></h4>
+                            <p><%= pr.desc %></p>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. LEADERSHIP & ENGINEERING TEAM (STRICTLY IMAGE + NAME + DESIGNATION ONLY!) -->
+    <section class="rid-ab-team-section" id="our_team">
+        <div class="rid-ab-container">
+            <div class="rid-ab-center-heading">
+                <h2>Our Leadership &amp; Engineering Team</h2>
+                <p>Passionate software architects, product engineers, and innovators dedicated to crafting exceptional digital products.</p>
+            </div>
+
+            <!-- Team Grid: Clean Elegant Portraits with ONLY Image + Name + Designation -->
+            <div class="rid-ab-team-clean-grid">
+                <% about.team.forEach(function(tm) { %>
+                    <div class="rid-ab-member-card">
+                        <div class="rid-ab-member-photo-frame">
+                            <img 
+                                src="<%= tm.image %>" 
+                                alt="<%= tm.name %>" 
+                                class="rid-ab-member-photo" 
+                                loading="lazy" 
+                                onerror="this.src='/assets/images/guest.png'" 
+                            />
+                            <div class="rid-ab-member-glow"></div>
+                        </div>
+                        <div class="rid-ab-member-meta">
+                            <h3 class="rid-ab-member-name"><%= tm.name %></h3>
+                            <p class="rid-ab-member-role"><%= tm.role %></p>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. TECHNOLOGY STACK RUNNING MARQUEE -->
+    <section class="rid-ab-tech-section">
+        <div class="rid-ab-container">
+            <div class="rid-ab-tech-intro">
+                <span class="rid-ab-section-tag">OUR TECHNOLOGY STACK</span>
+                <h3>Built With Modern Enterprise Frameworks</h3>
+            </div>
+        </div>
+
+        <div class="rid-ab-marquee-container">
+            <div class="rid-ab-marquee-track">
+                <% about.techStack.concat(about.techStack).forEach(function(tech) { %>
+                    <div class="rid-ab-tech-pill">
+                        <img src="<%= tech.icon %>" alt="<%= tech.name %>" class="rid-ab-tech-logo" onerror="this.style.display='none'" />
+                        <span><%= tech.name %></span>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. WHY CHOOSE RID TECH (CLEAN MINIMALIST 4-PILLAR SUITE) -->
+    <section class="rid-ab-why-section">
+        <div class="rid-ab-container">
+            <div class="rid-ab-center-heading">
+                <h2>Why Visionary Companies Partner With Us</h2>
+                <p>Engineering excellence, full transparency, and scalable digital products.</p>
+            </div>
+
+            <div class="rid-ab-why-grid-minimal">
+                <!-- 01 -->
+                <div class="rid-ab-why-min-card">
+                    <div class="rid-ab-why-min-icon icon-blue">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <h3>100% Bespoke Code</h3>
+                    <p>Engineered from scratch for your business logic. Zero templates, zero technical debt.</p>
+                </div>
+
+                <!-- 02 -->
+                <div class="rid-ab-why-min-card">
+                    <div class="rid-ab-why-min-icon icon-purple">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <h3>Full IP Ownership</h3>
+                    <p>You own 100% of your source code, repositories, and assets under strict NDA from Day 1.</p>
+                </div>
+
+                <!-- 03 -->
+                <div class="rid-ab-why-min-card">
+                    <div class="rid-ab-why-min-icon icon-emerald">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3>Direct Dev Access</h3>
+                    <p>Collaborate directly with lead architects via Slack, WhatsApp, and sprint calls. No middlemen.</p>
+                </div>
+
+                <!-- 04 -->
+                <div class="rid-ab-why-min-card">
+                    <div class="rid-ab-why-min-icon icon-amber">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Guaranteed SLA</h3>
+                    <p>Backed by formal maintenance SLAs, continuous cloud monitoring, and rapid bug turnarounds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. HIGH-IMPACT CALL TO ACTION -->
+    <section class="rid-ab-cta-section">
+        <div class="rid-ab-container">
+            <div class="rid-ab-cta-card">
+                <div class="rid-ab-cta-mesh" aria-hidden="true"></div>
+                <div class="rid-ab-cta-content">
+                    <span class="rid-ab-cta-badge"><%= about.cta.badge %></span>
+                    <h2><%= about.cta.heading %></h2>
+                    <p><%= about.cta.subheading %></p>
+                    <div class="rid-ab-cta-btns">
+                        <a href="<%= about.cta.buttonUrl %>" class="rid-ab-cta-primary">
+                            <span><%= about.cta.buttonText %></span>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                        <a href="<%= about.cta.whatsappUrl %>" target="_blank" rel="noopener noreferrer" class="rid-ab-cta-whatsapp">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.586 1.861.947 2.8.948 3.182 0 5.768-2.587 5.769-5.766.001-3.182-2.585-5.769-5.768-5.769zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.06-1.077-.062-.271-.086-.607-.2-1.026-.382-1.782-.775-2.946-2.57-3.036-2.69-.089-.12-.728-.97-.728-1.85 0-.88.461-1.313.625-1.488.164-.175.357-.219.476-.219.12 0 .238.002.342.008.11.006.257-.042.401.305.148.356.505 1.233.55 1.323.045.09.075.195.015.315s-.09.195-.18.3c-.09.105-.189.234-.27.315-.09.09-.184.187-.079.367.105.18.468.772 1.004 1.249.69.614 1.272.805 1.452.895.18.09.285.075.39-.045s.45-.525.57-.705.24-.15.405-.09c.165.06 1.05.495 1.23.585.18.09.3.135.345.21.045.075.045.435-.099.84zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.662 1.435 5.176L2 22l4.957-1.399C8.423 21.492 10.155 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                            <span><%= about.cta.whatsappText %></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

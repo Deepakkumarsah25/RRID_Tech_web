@@ -1,0 +1,285 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="rid-projects-page" id="main" role="main">
+
+    <!-- 1. DEEP BLUE HERO SECTION WITH SEAMLESS LAPTOP & MOBILE DEVICE SHOWCASE -->
+    <section class="rid-proj-hero" id="project-hero">
+        <div class="rid-hero-bg-layer" aria-hidden="true">
+            <div class="rid-hero-grid-mesh"></div>
+            <div class="rid-hero-orb rid-hero-orb-1"></div>
+            <div class="rid-hero-orb rid-hero-orb-2"></div>
+            <div class="rid-hero-orb rid-hero-orb-3"></div>
+            <canvas class="rid-hero-canvas"></canvas>
+        </div>
+
+        <div class="rid-proj-container">
+            <div class="rid-proj-hero-grid">
+                <!-- Left: Headline & Call To Action Button -->
+                <div class="rid-proj-hero-copy">
+                    <h1 class="rid-proj-title">
+                        Engineering Digital Products That <span class="rid-proj-gradient">Drive Real Impact</span>
+                    </h1>
+
+                    <!-- Call To Action Button -->
+                    <div class="rid-proj-actions">
+                        <a href="/contact" class="rid-proj-cta-btn">
+                            <span>Start Your Project Inquiry</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Seamless Laptop & Mobile Mockup Visual -->
+                <div class="rid-proj-hero-visual">
+                    <img src="/assets/images/projects-devices-cutout.png" 
+                         alt="RID Tech Enterprise Laptop & Mobile Software Mockup" 
+                         class="rid-proj-mockup-img"
+                         loading="eager" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. FEATURED CASE STUDIES & PRODUCTION PROJECTS SHOWCASE -->
+    <section class="rid-portfolio-section" id="featured-projects">
+        <div class="rid-proj-container">
+            
+            <!-- Section Header & Category Filter Tabs -->
+            <div class="rid-port-header-wrap">
+                <div class="rid-port-header-left">
+                    <div class="rid-port-badge">
+                        <span class="rid-port-pulse-dot"></span>
+                        <span>PRODUCTION-GRADE CASE STUDIES</span>
+                    </div>
+                    <h2 class="rid-port-main-heading">
+                        Featured Client Products &amp; <span class="rid-port-heading-gradient">Software in Action</span>
+                    </h2>
+                    <p class="rid-port-subheading">
+                        Explore our track record of custom web applications, native mobile apps, and high-concurrency broadcast platforms engineered for verified production impact.
+                    </p>
+                </div>
+
+                <!-- Interactive Category Filter -->
+                <div class="rid-port-filter-bar" role="tablist" aria-label="Project Categories">
+                    <% portfolio.categories.forEach(function(cat, idx) { %>
+                        <button class="rid-filter-btn <%= idx === 0 ? 'rid-filter-active' : '' %>" 
+                                data-filter="<%= cat.id %>"
+                                role="tab" 
+                                aria-selected="<%= idx === 0 ? 'true' : 'false' %>">
+                            <span><%= cat.label %></span>
+                            <span class="rid-filter-count"><%= cat.count %></span>
+                        </button>
+                    <% }); %>
+                </div>
+            </div>
+
+            <!-- Alternating Editorial Case Study Rows (Non-Generic Asymmetric Layout) -->
+            <div class="rid-portfolio-list" id="portfolio-list">
+                <% portfolio.projects.forEach(function(item, index) { 
+                    const isEven = (index % 2 === 1);
+                %>
+                    <article class="rid-case-row <%= isEven ? 'rid-case-reversed' : '' %>" 
+                             data-category="<%= item.category %>" 
+                             id="project-<%= item.id %>">
+
+                        <!-- Visual Column (Browser Window or Mobile Frame) -->
+                        <div class="rid-case-visual-col">
+                            <div class="rid-device-frame <%= item.deviceType === 'mobile' ? 'frame-mobile-app' : 'frame-desktop-browser' %>">
+                                
+                                <!-- Frame Top Chrome -->
+                                <div class="rid-frame-chrome">
+                                    <div class="rid-frame-dots" aria-hidden="true">
+                                        <span class="rid-dot dot-red"></span>
+                                        <span class="rid-dot dot-yellow"></span>
+                                        <span class="rid-dot dot-green"></span>
+                                    </div>
+                                    <div class="rid-frame-url">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                        <span><%= item.displayUrl %></span>
+                                    </div>
+                                    <% if (item.isLive) { %>
+                                        <span class="rid-frame-live-chip">
+                                            <span class="rid-live-dot"></span> LIVE
+                                        </span>
+                                    <% } else { %>
+                                        <span class="rid-frame-tech-chip"><%= item.category === 'mobile' ? 'APP' : 'PORTAL' %></span>
+                                    <% } %>
+                                </div>
+
+                                <!-- Screen Preview with Interactive Zoom & Shine -->
+                                <div class="rid-screen-viewport">
+                                    <% if (item.liveUrl) { %>
+                                        <a href="<%= item.liveUrl %>" target="_blank" rel="noopener noreferrer" class="rid-screen-link" aria-label="Visit live <%= item.title %>">
+                                            <img src="<%= item.image %>" 
+                                                 alt="<%= item.title %> preview" 
+                                                 class="rid-screen-img" 
+                                                 loading="lazy" />
+                                            <div class="rid-screen-overlay">
+                                                <span class="rid-overlay-btn">
+                                                    Launch Live Site 
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                                </span>
+                                            </div>
+                                        </a>
+                                    <% } else { %>
+                                        <div class="rid-screen-static">
+                                            <img src="<%= item.image %>" 
+                                                 alt="<%= item.title %> preview" 
+                                                 class="rid-screen-img" 
+                                                 loading="lazy" />
+                                            <div class="rid-screen-overlay">
+                                                <span class="rid-overlay-btn">
+                                                    Production Application
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Content Column (Story, Architecture, Metrics, and Action Buttons) -->
+                        <div class="rid-case-info-col">
+                            <div class="rid-case-index-strip">
+                                <span class="rid-case-idx"><%= item.index %></span>
+                                <span class="rid-case-slash">/</span>
+                                <span class="rid-case-cat-label"><%= item.categoryLabel %></span>
+                            </div>
+
+                            <h3 class="rid-case-title"><%= item.title %></h3>
+                            <h4 class="rid-case-subtitle"><%= item.subtitle %></h4>
+
+                            <p class="rid-case-desc"><%= item.description %></p>
+
+                            <!-- Key Technical Highlights Tags -->
+                            <div class="rid-case-tags">
+                                <% item.tags.forEach(function(tag) { %>
+                                    <span class="rid-case-tag"><%= tag %></span>
+                                <% }); %>
+                            </div>
+
+                            <!-- Performance & Engineering Metrics -->
+                            <div class="rid-case-metrics-grid">
+                                <% item.metrics.forEach(function(m) { %>
+                                    <div class="rid-case-metric-item">
+                                        <span class="rid-metric-val"><%= m.value %></span>
+                                        <span class="rid-metric-lbl"><%= m.label %></span>
+                                    </div>
+                                <% }); %>
+                            </div>
+
+                            <!-- Action CTAs -->
+                            <div class="rid-case-actions">
+                                <% if (item.liveUrl) { %>
+                                    <a href="<%= item.liveUrl %>" 
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="rid-case-btn-primary">
+                                        <span>Visit Live Website</span>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                                        </svg>
+                                    </a>
+                                <% } else { %>
+                                    <a href="/contact?project=<%= encodeURIComponent(item.title) %>" 
+                                       class="rid-case-btn-primary">
+                                        <span>Request App Demo &amp; Architecture</span>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </a>
+                                <% } %>
+
+                                <a href="/contact?service=<%= encodeURIComponent(item.categoryLabel) %>" class="rid-case-btn-secondary">
+                                    <span>Inquire Similar Solution</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </article>
+                <% }); %>
+            </div>
+
+            <!-- Bottom Project Consultation Call-To-Action Banner -->
+            <div class="rid-port-cta-banner">
+                <div class="rid-port-cta-mesh" aria-hidden="true"></div>
+                <div class="rid-port-cta-content">
+                    <span class="rid-port-cta-badge">HAVE A PRODUCT VISION IN MIND?</span>
+                    <h3 class="rid-port-cta-heading">
+                        Let’s Engineer Your Next Web Application or Mobile Platform
+                    </h3>
+                    <p class="rid-port-cta-desc">
+                        Whether you need a high-concurrency public portal, real-time messaging architecture, or an enterprise e-commerce system—our engineering team is ready to build it.
+                    </p>
+                    <div class="rid-port-cta-buttons">
+                        <a href="/contact" class="rid-port-cta-btn-main">
+                            <span>Discuss Your Project With Engineers</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="tel:8240740018" class="rid-port-cta-btn-call">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>Direct Call: 8240740018</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
+
+<!-- Client-side Interactive Filter Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterBtns = document.querySelectorAll('.rid-filter-btn');
+    const caseRows = document.querySelectorAll('.rid-case-row');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const filter = this.getAttribute('data-filter');
+
+            // Toggle active state
+            filterBtns.forEach(b => {
+                b.classList.remove('rid-filter-active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            this.classList.add('rid-filter-active');
+            this.setAttribute('aria-selected', 'true');
+
+            // Filter items with smooth transition
+            caseRows.forEach(row => {
+                const rowCat = row.getAttribute('data-category');
+                if (filter === 'all' || rowCat === filter) {
+                    row.style.display = 'grid';
+                    setTimeout(() => {
+                        row.style.opacity = '1';
+                        row.style.transform = 'translateY(0)';
+                    }, 20);
+                } else {
+                    row.style.opacity = '0';
+                    row.style.transform = 'translateY(16px)';
+                    setTimeout(() => {
+                        row.style.display = 'none';
+                    }, 250);
+                }
+            });
+        });
+    });
+});
+</script>

@@ -1,0 +1,256 @@
+Created At: 2026-11-23T14:31:26+05:30
+Completed At: 2026-11-23T14:31:26+05:30
+Created At: 2026-11-23T14:31:26+05:30
+Completed At: 2026-11-23T14:31:26+05:30
+Showing lines 5100-5350 of 7952
+5100: </noscript>
+5101: <span class="tech-name">Python</span>
+5102: </div>
+5103: <div class="tech-item">
+5104: <img src="https://github.com/frappe/frappe/raw/develop/frappe/public/images/frappe-framework-logo.svg" data-lzl-src="https://github.com/frappe/frappe/raw/develop/frappe/public/images/frappe-framework-logo.svg" class="tech-logo lzl" decoding="async" />
+5105: <noscript lzl="">
+5106: <img class="tech-logo" decoding="async" src="https://github.com/frappe/frappe/raw/develop/frappe/public/images/frappe-framework-logo.svg"/>
+5107: </noscript>
+5108: <span class="tech-name">Frappe</span>
+5109: </div>
+5110: </div>
+5111: </div>
+5112: </div>
+5113: </div>
+5114: </div>
+5115: </div>
+5116: </div>
+5117: <section class="has_eae_slider elementor-section elementor-top-section elementor-element elementor-element-a83837e elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-e-type="section" data-eae-slider="45370" data-element_type="section" data-id="a83837e" data-settings='{"_ha_eqh_enable":false}'>
+5118: <div class="elementor-container elementor-column-gap-default">
+5119: <div class="has_eae_slider elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-3afcdf0d" data-e-type="column" data-eae-slider="52067" data-element_type="column" data-id="3afcdf0d">
+5120: <div class="elementor-widget-wrap elementor-element-populated">
+5121: <div class="has_eae_slider elementor-element elementor-element-f3517a1 e-flex e-con-boxed e-con e-parent" data-e-type="container" data-eae-slider="1086" data-element_type="container" data-id="f3517a1" data-settings='{"_ha_eqh_enable":false}'>
+5122: <div class="e-con-inner">
+5123: <div class="elementor-element elementor-element-8b159be elementor-widget elementor-widget-heading" data-e-type="widget" data-element_type="widget" data-id="8b159be" data-lzl-an="fadeInUp" data-settings='{"_animation":"fadeInUp"}' data-widget_type="heading.default">
+5124: <div class="elementor-widget-container">
+5125: <h5 class="elementor-heading-title elementor-size-default">Why Choose Us?</h5>
+5126: </div>
+5127: </div>
+5128: <div class="elementor-element elementor-element-8b4629e elementor-widget elementor-widget-heading" data-e-type="widget" data-element_type="widget" data-id="8b4629e" data-lzl-an="fadeInUp" data-settings='{"_animation":"fadeInUp"}' data-widget_type="heading.default">
+5129: <div class="elementor-widget-container">
+5130: <h2 class="elementor-heading-title elementor-size-default">Why Choose RID Tech Pvt Ltd for Software &amp; Product Engineering?</h2>
+5131: </div>
+5132: </div>
+5133: </div>
+5134: </div>
+5135: </div>
+5136: </div>
+5137: </div>
+5138: </section>
+5139: <div class="has_eae_slider elementor-element elementor-element-2434ded e-flex e-con-boxed e-con e-parent" data-e-type="container" data-eae-slider="99040" data-element_type="container" data-id="2434ded" data-settings='{"_ha_eqh_enable":false}'>
+5140: <div class="e-con-inner">
+5141: <div class="has_eae_slider elementor-element elementor-element-e069f0f e-con-full e-flex e-con e-child" data-e-type="container" data-eae-slider="7479" data-element_type="container" data-id="e069f0f" data-settings='{"_ha_eqh_enable":false}'>
+5142: <div class="has_eae_slider elementor-element elementor-element-f9aef67 e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="90775" data-element_type="container" data-id="f9aef67" data-settings='{"_ha_eqh_enable":false}'>
+5143: <div class="e-con-inner">
+5144: <div class="has_eae_slider elementor-element elementor-element-9dd13c6 e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="47348" data-element_type="container" data-id="9dd13c6" data-settings='{"_ha_eqh_enable":false}'>
+5145: <div class="e-con-inner">
+5146: <div class="elementor-element elementor-element-a432d77 elementor-widget elementor-widget-tp-animated-service-boxes" data-e-type="widget" data-element_type="widget" data-id="a432d77" data-widget_type="tp-animated-service-boxes.default">
+5147: <div class="elementor-widget-container">
+5148: <div class="pt_plus_asb_wrapper info-banner info-banner-style-2" id="ani_ser_box6af5a1cf5586c">
+5149: <div class="asb_wrap_list tp-row">
+5150: <div class="service-item-loop tp-col-lg-12 tp-col-md-12 tp-col-sm-12 tp-col-12">
+5151: <div class="info-banner-content-wrapper">
+5152: <div class="info-front-content lzl" data-lzl-bg="">
+5153: <img src="/assets/images/server.svg" data-lzl-src="/assets/images/server.svg" alt="server" class="asb-icon-image asb-image lzl" />
+5154: <noscript lzl="">
+5155: <img alt="server" class="asb-icon-image asb-image" src="/assets/images/server.svg"/>
+5156: </noscript>
+5157: <div class="asb-desc">
+5158: <p>Agile Product Engineering &amp; Fast Time-to-Market </p>
+5159: <p> </p>
+5160: </div>
+5161: <div class="pt-plus-button-wrapper">
+5162: <div class="pt_plus_button btn6af5a1cf5570f button-style-8">
+5163: <div class="animted-content-inner">
+5164: <a class="button-link-wrap" role="button"></a>
+5165: </div>
+5166: </div>
+5167: </div>
+5168: </div>
+5169: </div>
+5170: </div>
+5171: </div>
+5172: </div>
+5173: </div>
+5174: </div>
+5175: </div>
+5176: </div>
+5177: <div class="has_eae_slider elementor-element elementor-element-94aa1ad e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="12346" data-element_type="container" data-id="94aa1ad" data-settings='{"_ha_eqh_enable":false}'>
+5178: <div class="e-con-inner">
+5179: <div class="elementor-element elementor-element-6a2fc99 elementor-widget elementor-widget-tp-animated-service-boxes" data-e-type="widget" data-element_type="widget" data-id="6a2fc99" data-widget_type="tp-animated-service-boxes.default">
+5180: <div class="elementor-widget-container">
+5181: <div class="pt_plus_asb_wrapper info-banner info-banner-style-2" id="ani_ser_box6af5a1cf567b3">
+5182: <div class="asb_wrap_list tp-row">
+5183: <div class="service-item-loop tp-col-lg-12 tp-col-md-12 tp-col-sm-12 tp-col-12">
+5184: <div class="info-banner-content-wrapper">
+5185: <div class="info-front-content lzl" data-lzl-bg="">
+5186: <img src="/assets/images/online-shopping.svg" data-lzl-src="/assets/images/online-shopping.svg" alt="online-shopping" class="asb-icon-image asb-image lzl" />
+5187: <noscript lzl="">
+5188: <img alt="online-shopping" class="asb-icon-image asb-image" src="/assets/images/online-shopping.svg"/>
+5189: </noscript>
+5190: <div class="asb-desc">
+5191: <p>Scalable Multi-Platform Architecture (Web &amp; Mobile)</p>
+5192: </div>
+5193: <div class="pt-plus-button-wrapper">
+5194: <div class="pt_plus_button btn6af5a1cf56779 button-style-8">
+5195: <div class="animted-content-inner">
+5196: <a class="button-link-wrap" role="button"></a>
+5197: </div>
+5198: </div>
+5199: </div>
+5200: </div>
+5201: </div>
+5202: </div>
+5203: </div>
+5204: </div>
+5205: </div>
+5206: </div>
+5207: </div>
+5208: </div>
+5209: </div>
+5210: </div>
+5211: <div class="has_eae_slider elementor-element elementor-element-a6b0b92 e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="21680" data-element_type="container" data-id="a6b0b92" data-settings='{"_ha_eqh_enable":false}'>
+5212: <div class="e-con-inner">
+5213: <div class="has_eae_slider elementor-element elementor-element-e4c90c6 e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="78571" data-element_type="container" data-id="e4c90c6" data-settings='{"_ha_eqh_enable":false}'>
+5214: <div class="e-con-inner">
+5215: <div class="elementor-element elementor-element-a105cd6 elementor-widget elementor-widget-tp-animated-service-boxes" data-e-type="widget" data-element_type="widget" data-id="a105cd6" data-widget_type="tp-animated-service-boxes.default">
+5216: <div class="elementor-widget-container">
+5217: <div class="pt_plus_asb_wrapper info-banner info-banner-style-2" id="ani_ser_box6af5a1cf57931">
+5218: <div class="asb_wrap_list tp-row">
+5219: <div class="service-item-loop tp-col-lg-12 tp-col-md-12 tp-col-sm-12 tp-col-12">
+5220: <div class="info-banner-content-wrapper">
+5221: <div class="info-front-content lzl" data-lzl-bg="">
+5222: <img alt="verify" class="asb-icon-image asb-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSI1MTIiPjxnIGlkPSJMYXllcl8yIiBkYXRhLW5hbWU9IkxheWVyIDIiPjxwYXRoIGQ9Im0yMC44IDguODM4YTEuNDQ1IDEuNDQ1IDAgMCAxIC0uNDE5LTEuMDEydi0xLjI3OGEyLjkzNCAyLjkzNCAwIDAgMCAtMi45MzEtMi45M2gtMS4yNzZhMS40MjUgMS40MjUgMCAwIDEgLTEuMDEyLS40MThsLTEuMDktMS4wOTFhMi45MzQgMi45MzQgMCAwIDAgLTQuMTQ0IDBsLTEuMDkgMS4wOTFhMS40MjUgMS40MjUgMCAwIDEgLTEuMDEyLjQxOWgtMS4yNzdhMi45MzQgMi45MzQgMCAwIDAgLTIuOTMxIDIuOTN2MS4yNzdhMS40NDEgMS40NDEgMCAwIDEgLS40MTggMS4wMTFsLTEuMDkyIDEuMDkxYTIuOTM0IDIuOTM0IDAgMCAwIDAgNC4xNDRsMS4wOTIgMS4wOWExLjQ0NSAxLjQ0NSAwIDAgMSAuNDE5IDEuMDEydjEuMjc4YTIuOTM0IDIuOTM0IDAgMCAwIDIuOTMxIDIuOTNoMS4yNzZhMS40MjUgMS40MjUgMCAwIDEgMS4wMTIuNDE5bDEuMDkgMS4wOTFhMi45MzMgMi45MzMgMCAwIDAgNC4xNDQgMGwxLjA5LTEuMDkxYTEuNDI1IDEuNDI1IDAgMCAxIDEuMDEyLS40MTloMS4yNzdhMi45MzQgMi45MzQgMCAwIDAgMi45MzEtMi45M3YtMS4yNzhhMS40MzcgMS40MzcgMCAwIDEgLjQxOS0xLjAxMWwxLjA5MS0xLjA5MWEyLjkzNCAyLjkzNCAwIDAgMCAwLTQuMTQ0eiIgZmlsbD0iIzIxOTZmMyI+PC9wYXRoPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIGZpbGw9IiMyOWIzZmYiIHI9IjYuNzUiPjwvY2lyY2xlPjxwYXRoIGQ9Im0xMSAxNC43NWEuNzQ0Ljc0NCAwIDAgMSAtLjUzLS4yMmwtMi0yYS43NS43NSAwIDAgMSAxLjA2LTEuMDZsMS40NyAxLjQ2OSAzLjQ3LTMuNDY5YS43NS43NSAwIDAgMSAxLjA2IDEuMDZsLTQgNGEuNzQ0Ljc0NCAwIDAgMSAtLjUzLjIyeiIgZmlsbD0iI2ZmZiI+PC9wYXRoPjwvZz48L3N2Zz4="/>
+5223: <div class="asb-desc">
+5224: <p>Enterprise-grade code quality, security compliance, and comprehensive QA testing.</p>
+5225: </div>
+5226: <div class="pt-plus-button-wrapper">
+5227: <div class="pt_plus_button btn6af5a1cf578f6 button-style-8">
+5228: <div class="animted-content-inner">
+5229: <a class="button-link-wrap" role="button"></a>
+5230: </div>
+5231: </div>
+5232: </div>
+5233: </div>
+5234: </div>
+5235: </div>
+5236: </div>
+5237: </div>
+5238: </div>
+5239: </div>
+5240: </div>
+5241: </div>
+5242: <div class="has_eae_slider elementor-element elementor-element-9478ffe e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="31142" data-element_type="container" data-id="9478ffe" data-settings='{"_ha_eqh_enable":false}'>
+5243: <div class="e-con-inner">
+5244: <div class="elementor-element elementor-element-8392df8 elementor-widget elementor-widget-tp-animated-service-boxes" data-e-type="widget" data-element_type="widget" data-id="8392df8" data-widget_type="tp-animated-service-boxes.default">
+5245: <div class="elementor-widget-container">
+5246: <div class="pt_plus_asb_wrapper info-banner info-banner-style-2" id="ani_ser_box6af5a1cf5851d">
+5247: <div class="asb_wrap_list tp-row">
+5248: <div class="service-item-loop tp-col-lg-12 tp-col-md-12 tp-col-sm-12 tp-col-12">
+5249: <div class="info-banner-content-wrapper">
+5250: <div class="info-front-content lzl" data-lzl-bg="">
+5251: <img src="/assets/images/customer-service.svg" data-lzl-src="/assets/images/customer-service.svg" alt="customer-service" class="asb-icon-image asb-image lzl" />
+5252: <noscript lzl="">
+5253: <img alt="customer-service" class="asb-icon-image asb-image" src="/assets/images/customer-service.svg"/>
+5254: </noscript>
+5255: <div class="asb-desc">
+5256: <p>24*7 Dedicated Technical Support &amp; Project Managers </p>
+5257: </div>
+5258: <div class="pt-plus-button-wrapper">
+5259: <div class="pt_plus_button btn6af5a1cf584e4 button-style-8">
+5260: <div class="animted-content-inner">
+5261: <a class="button-link-wrap" role="button"></a>
+5262: </div>
+5263: </div>
+5264: </div>
+5265: </div>
+5266: </div>
+5267: </div>
+5268: </div>
+5269: </div>
+5270: </div>
+5271: </div>
+5272: </div>
+5273: </div>
+5274: </div>
+5275: </div>
+5276: </div>
+5277: <div class="has_eae_slider elementor-element elementor-element-4f7913a e-con-full e-flex e-con e-child" data-e-type="container" data-eae-slider="44850" data-element_type="container" data-id="4f7913a" data-settings='{"_ha_eqh_enable":false}'>
+5278: <div class="has_eae_slider elementor-element elementor-element-bbef517 e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="57663" data-element_type="container" data-id="bbef517" data-settings='{"_ha_eqh_enable":false}'>
+5279: <div class="e-con-inner">
+5280: <div class="has_eae_slider elementor-element elementor-element-32baade e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="50519" data-element_type="container" data-id="32baade" data-settings='{"_ha_eqh_enable":false}'>
+5281: <div class="e-con-inner">
+5282: <div class="elementor-element elementor-element-1424653 elementor-widget elementor-widget-tp-animated-service-boxes" data-e-type="widget" data-element_type="widget" data-id="1424653" data-widget_type="tp-animated-service-boxes.default">
+5283: <div class="elementor-widget-container">
+5284: <div class="pt_plus_asb_wrapper info-banner info-banner-style-2" id="ani_ser_box6af5a1cf59bfa">
+5285: <div class="asb_wrap_list tp-row">
+5286: <div class="service-item-loop tp-col-lg-12 tp-col-md-12 tp-col-sm-12 tp-col-12">
+5287: <div class="info-banner-content-wrapper">
+5288: <div class="info-front-content lzl" data-lzl-bg="">
+5289: <img src="/assets/images/rupee-1.svg" data-lzl-src="/assets/images/rupee-1.svg" alt="rupee (1)" class="asb-icon-image asb-image lzl" />
+5290: <noscript lzl="">
+5291: <img alt="rupee (1)" class="asb-icon-image asb-image" src="/assets/images/rupee-1.svg"/>
+5292: </noscript>
+5293: <div class="asb-desc">
+5294: <p>Our design and development services are pocket friendly – Starting from ₹ 7,999/- Only (18% GST applicable)</p>
+5295: </div>
+5296: <div class="pt-plus-button-wrapper">
+5297: <div class="pt_plus_button btn6af5a1cf59bbf button-style-8">
+5298: <div class="animted-content-inner">
+5299: <a class="button-link-wrap" role="button"></a>
+5300: </div>
+5301: </div>
+5302: </div>
+5303: </div>
+5304: </div>
+5305: </div>
+5306: </div>
+5307: </div>
+5308: </div>
+5309: </div>
+5310: </div>
+5311: </div>
+5312: <div class="has_eae_slider elementor-element elementor-element-2d2c601 e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="52318" data-element_type="container" data-id="2d2c601" data-settings='{"_ha_eqh_enable":false}'>
+5313: <div class="e-con-inner">
+5314: <div class="elementor-element elementor-element-f6e1db9 elementor-widget elementor-widget-tp-animated-service-boxes" data-e-type="widget" data-element_type="widget" data-id="f6e1db9" data-widget_type="tp-animated-service-boxes.default">
+5315: <div class="elementor-widget-container">
+5316: <div class="pt_plus_asb_wrapper info-banner info-banner-style-2" id="ani_ser_box6af5a1cf5a9a3">
+5317: <div class="asb_wrap_list tp-row">
+5318: <div class="service-item-loop tp-col-lg-12 tp-col-md-12 tp-col-sm-12 tp-col-12">
+5319: <div class="info-banner-content-wrapper">
+5320: <div class="info-front-content lzl" data-lzl-bg="">
+5321: <img src="/assets/images/time.svg" data-lzl-src="/assets/images/time.svg" alt="time" class="asb-icon-image asb-image lzl" />
+5322: <noscript lzl="">
+5323: <img alt="time" class="asb-icon-image asb-image" src="/assets/images/time.svg"/>
+5324: </noscript>
+5325: <div class="asb-desc">
+5326: <p>Guaranteed on-time milestone delivery driven by sprint-based agile development and full transparency.</p>
+5327: <p> </p>
+5328: </div>
+5329: <div class="pt-plus-button-wrapper">
+5330: <div class="pt_plus_button btn6af5a1cf5a969 button-style-8">
+5331: <div class="animted-content-inner">
+5332: <a class="button-link-wrap" role="button"></a>
+5333: </div>
+5334: </div>
+5335: </div>
+5336: </div>
+5337: </div>
+5338: </div>
+5339: </div>
+5340: </div>
+5341: </div>
+5342: </div>
+5343: </div>
+5344: </div>
+5345: </div>
+5346: </div>
+5347: <div class="has_eae_slider elementor-element elementor-element-564d030 e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="94136" data-element_type="container" data-id="564d030" data-settings='{"_ha_eqh_enable":false}'>
+5348: <div class="e-con-inner">
+5349: <div class="has_eae_slider elementor-element elementor-element-0a63ef2 e-flex e-con-boxed e-con e-child" data-e-type="container" data-eae-slider="43296" data-element_type="container" data-id="0a63ef2" data-settings='{"_ha_eqh_enable":false}'>
+5350: <div class="e-con-inner">

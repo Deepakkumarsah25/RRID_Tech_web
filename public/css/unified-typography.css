@@ -1,0 +1,327 @@
+/* ==========================================================================
+   RRID TECH PVT LTD - UNIFIED SITE-WIDE TYPOGRAPHY SYSTEM
+   Ensures 100% Identical, Proportional & Harmonious Fonts Across ALL Pages:
+   Home, About Us, Contact Us, and Global Templates
+   ========================================================================== */
+
+:root {
+    --rid-font-heading: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --rid-font-body: 'Open Sans', 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --rid-font-mono: 'Consolas', 'Courier New', monospace;
+
+    /* Standardized Modular Typography Scale (Explicit Pixels - No Broken Root Scaling) */
+    --rid-text-xs: 12px;
+    --rid-text-sm: 13.5px;
+    --rid-text-base: 15px;
+    --rid-text-md: 16.5px;
+    --rid-text-lg: 18px;
+    --rid-text-xl: 22px;
+    --rid-text-2xl: 26px;
+    --rid-text-3xl: 32px;
+    --rid-text-4xl: 40px;
+    --rid-text-5xl: 48px;
+    --rid-text-hero: clamp(34px, 4.2vw, 52px);
+}
+
+/* Global Font Family & Base Reset */
+html, body {
+    font-family: var(--rid-font-body) !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #1e293b;
+}
+
+/* Global Headings Standardization */
+h1, h2, h3, h4, h5, h6,
+.elementor-heading-title,
+.rid-q-title, .rid-c-title, .rid-ab-main-title {
+    font-family: var(--rid-font-heading) !important;
+    letter-spacing: -0.02em;
+}
+
+/* Standardized Heading Scale Across All Pages */
+h1, .rid-c-title, .rid-ab-main-title {
+    font-size: var(--rid-text-hero) !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
+}
+
+h2, .rid-q-title, .rid-ab-center-heading h2, .rid-c-form-header h2 {
+    font-size: clamp(26px, 3.2vw, 38px) !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+}
+
+h3, .rid-ab-member-name, .rid-c-side-card h3, .rid-q-form-title {
+    font-size: clamp(20px, 2.2vw, 24px) !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+}
+
+h4, .rid-c-studio-header h4, .rid-ab-vfeat-content h4, .rid-c-whatsapp-card h4 {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+}
+
+/* Paragraphs & Subtitles */
+p, .rid-q-desc, .rid-c-subtitle, .rid-ab-lead-text, .rid-ab-subtitle {
+    font-family: var(--rid-font-body) !important;
+    line-height: 1.65 !important;
+}
+
+.rid-c-subtitle, .rid-ab-lead-text, .rid-ab-subtitle {
+    font-size: clamp(16px, 1.4vw, 18px) !important;
+}
+
+.rid-q-desc, .rid-ab-story-paras p, .rid-c-form-header p, .rid-c-side-card p {
+    font-size: 15px !important;
+}
+
+/* ==========================================================================
+   CONTACT US PAGE - COMPLETE FONT SIZE UNIFICATION & HARMONIZATION
+   Eliminates tiny 7px-11px text and aligns with Home & About Pages
+   ========================================================================== */
+
+/* Hero Badges & Trust Chips */
+.rid-c-badge, .rid-q-badge, .rid-ab-pill-badge, .rid-ab-section-tag {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+}
+
+.rid-c-trust-chip, .rid-q-trust-item {
+    font-family: var(--rid-font-body) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+}
+
+/* 4 Quick Connect Channels */
+.rid-c-ch-label, .rid-q-card-label {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+    color: #64748b !important;
+}
+
+.rid-c-ch-val, .rid-q-card-val {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 17.5px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.01em !important;
+}
+
+.rid-c-ch-sub {
+    font-family: var(--rid-font-body) !important;
+    font-size: 13.5px !important;
+    color: #64748b !important;
+}
+
+.rid-c-ch-action, .rid-ab-cap-link {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px !important;
+}
+
+/* Form Section & Fields */
+.rid-c-form-tag, .rid-q-mini-tag, .rid-c-side-tag {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+}
+
+.rid-c-field label, .rid-q-field label {
+    font-family: var(--rid-font-body) !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    margin-bottom: 6px !important;
+    display: inline-block !important;
+}
+
+.rid-c-input-wrap input,
+.rid-c-input-wrap select,
+.rid-c-input-wrap textarea,
+.rid-input-wrap input,
+.rid-input-wrap select,
+.rid-input-wrap textarea {
+    font-family: var(--rid-font-body) !important;
+    font-size: 15px !important;
+    color: #0f172a !important;
+}
+
+.rid-c-submit-btn, .rid-q-submit-btn {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+}
+
+.rid-c-privacy-note, .rid-q-privacy {
+    font-family: var(--rid-font-body) !important;
+    font-size: 13px !important;
+    color: #64748b !important;
+}
+
+/* Sidebar Benefits & Studio Info */
+.rid-c-benefits strong {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+}
+
+.rid-c-benefits p {
+    font-family: var(--rid-font-body) !important;
+    font-size: 14px !important;
+    color: #64748b !important;
+    line-height: 1.55 !important;
+}
+
+.rid-c-studio-addr {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 16.5px !important;
+    font-weight: 800 !important;
+    color: #1e40af !important;
+}
+
+.rid-c-studio-hours {
+    font-family: var(--rid-font-body) !important;
+    font-size: 13.5px !important;
+    color: #475569 !important;
+}
+
+.rid-c-studio-hours span {
+    font-weight: 700 !important;
+    color: #0f172a !important;
+}
+
+.rid-c-wa-btn {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   ABOUT US PAGE - HARMONIZED SIZING
+   ========================================================================== */
+.rid-ab-member-name {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+}
+
+.rid-ab-member-role {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    color: #2563eb !important;
+}
+
+.rid-ab-stat-text strong {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+}
+
+.rid-ab-stat-text span {
+    font-family: var(--rid-font-body) !important;
+    font-size: 12.5px !important;
+}
+
+.rid-ab-vfeat-content h4 {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.rid-ab-vfeat-content p {
+    font-family: var(--rid-font-body) !important;
+    font-size: 14px !important;
+}
+
+.rid-ab-perk-body h4 {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+}
+
+.rid-ab-perk-body p {
+    font-family: var(--rid-font-body) !important;
+    font-size: 14px !important;
+}
+
+.rid-ab-cap-mockup-body h3 {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 18.5px !important;
+    font-weight: 800 !important;
+}
+
+.rid-ab-cap-mockup-body p {
+    font-family: var(--rid-font-body) !important;
+    font-size: 14px !important;
+}
+
+.rid-ab-pipe-body h4 {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.rid-ab-pipe-body p {
+    font-family: var(--rid-font-body) !important;
+    font-size: 13px !important;
+}
+
+.rid-ab-tech-pill span {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+.rid-ab-why-details h4 {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+}
+
+.rid-ab-why-details p {
+    font-family: var(--rid-font-body) !important;
+    font-size: 14px !important;
+}
+
+.rid-ab-cta-primary, .rid-ab-cta-whatsapp {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   HOMEPAGE - SECTION TYPOGRAPHY HARMONIZATION
+   ========================================================================== */
+.rid-platform-section h2, .gc h2 {
+    font-family: var(--rid-font-heading) !important;
+    font-size: clamp(28px, 3.2vw, 40px) !important;
+}
+
+.rid-platform-subtitle, .gc-lead {
+    font-family: var(--rid-font-body) !important;
+    font-size: clamp(16px, 1.4vw, 18px) !important;
+}
+
+.elementor-button, .elementor-button-text, .btn {
+    font-family: var(--rid-font-heading) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}

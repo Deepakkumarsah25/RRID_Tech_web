@@ -1,0 +1,1503 @@
+/* ==========================================================================
+   RRID TECH PVT LTD - ABOUT US PAGE STYLES & ANIMATIONS
+   Modern, Enterprise, Interactive Media, Video & Non-Repetitive UI
+   ========================================================================== */
+
+:root {
+    --ab-primary: #2563eb;
+    --ab-primary-dark: #1d4ed8;
+    --ab-navy: #0b1329;
+    --ab-navy-card: #0f172a;
+    --ab-accent: #38bdf8;
+    --ab-cyan: #06b6d4;
+    --ab-emerald: #10b981;
+    --ab-text-dark: #0f172a;
+    --ab-text-muted: #64748b;
+    --ab-text-light: #94a3b8;
+    --ab-border: #e2e8f0;
+    --ab-border-dark: rgba(255, 255, 255, 0.12);
+    --ab-surface: #f8fafc;
+    --ab-surface-alt: #ffffff;
+    --ab-radius-sm: 8px;
+    --ab-radius-md: 14px;
+    --ab-radius-lg: 20px;
+    --ab-radius-xl: 28px;
+    --ab-shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
+    --ab-shadow-md: 0 12px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+    --ab-shadow-lg: 0 24px 48px -12px rgba(37, 99, 235, 0.16);
+    --ab-transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rid-about-page {
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f8fafc;
+    color: var(--ab-text-dark);
+}
+
+.rid-about-page section {
+    scroll-margin-top: 90px;
+}
+
+.rid-ab-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Common Section Headers */
+.rid-ab-section-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ab-primary);
+    margin-bottom: 14px;
+}
+
+.rid-ab-center-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 32px;
+}
+
+.rid-ab-center-heading h2 {
+    font-size: clamp(28px, 3.4vw, 42px);
+    font-weight: 800;
+    color: var(--ab-text-dark);
+    line-height: 1.22;
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+}
+
+.rid-ab-center-heading p {
+    font-size: clamp(15px, 1.4vw, 17px);
+    color: var(--ab-text-muted);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ==========================================================================
+   1. HIGH-TECH SPLIT HERO WITH INTERACTIVE TERMINAL
+   ========================================================================== */
+.rid-ab-hero-section {
+    position: relative;
+    padding: 60px 0 50px;
+    background: #061131;
+    background: linear-gradient(180deg, #050d26 0%, #061131 50%, #050e2a 100%);
+    color: #ffffff;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.rid-ab-ambient-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.rid-ab-grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+    opacity: 0.8;
+}
+
+.rid-ab-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    pointer-events: none;
+    animation: abOrbFloat 14s ease-in-out infinite alternate;
+}
+
+.rid-ab-glow-1 {
+    width: 480px;
+    height: 480px;
+    background: #2563eb;
+    top: -100px;
+    left: -120px;
+}
+
+.rid-ab-glow-2 {
+    width: 420px;
+    height: 420px;
+    background: #06b6d4;
+    bottom: -100px;
+    right: -80px;
+    animation-delay: -7s;
+}
+
+@keyframes abOrbFloat {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(40px) scale(1.1); }
+}
+
+.rid-ab-hero-split {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.rid-ab-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ab-accent);
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.rid-ab-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+    animation: abPulseDot 2s infinite;
+}
+
+@keyframes abPulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+.rid-ab-main-title {
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 0 0 20px;
+    letter-spacing: -0.5px;
+}
+
+.rid-ab-gradient-text {
+    background: linear-gradient(135deg, #38bdf8 0%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.rid-ab-lead-text {
+    font-size: clamp(15.5px, 1.4vw, 18px);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0 0 36px;
+    max-width: 620px;
+}
+
+.rid-ab-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 540px;
+}
+
+.rid-ab-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--ab-radius-md);
+    padding: 14px 18px;
+    backdrop-filter: blur(12px);
+    transition: var(--ab-transition);
+}
+
+.rid-ab-stat-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+}
+
+.rid-ab-stat-icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.rid-ab-stat-text strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.rid-ab-stat-text span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* High-Tech Engineering Showcase Visual (Seamlessly Merged with Ambient Aura) */
+.rid-ab-hero-visual {
+    position: relative;
+    width: 100%;
+}
+
+.rid-ab-hero-img-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 6px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.35) 0%, rgba(37, 99, 235, 0.12) 50%, rgba(255, 255, 255, 0.06) 100%);
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.6), 0 0 40px rgba(37, 99, 235, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.rid-ab-hero-img-inner {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #090e1a;
+}
+
+.rid-ab-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rid-ab-hero-img-card:hover .rid-ab-hero-img {
+    transform: scale(1.04);
+}
+
+.rid-ab-hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 13, 38, 0.08) 0%, rgba(5, 13, 38, 0.35) 55%, rgba(5, 13, 38, 0.96) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px;
+    pointer-events: none;
+}
+
+.rid-ab-hero-tag-pill {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: rgba(9, 14, 26, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.rid-ab-hero-tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+}
+
+.rid-ab-hero-caption {
+    margin-top: auto;
+}
+
+.rid-ab-hero-caption h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 2px 0;
+    letter-spacing: -0.01em;
+}
+
+.rid-ab-hero-caption p {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   2. STUDIO & CULTURE SHOWCASE (LEFT: HIGH-TECH VIDEO, RIGHT: ENGINEERING DETAILS)
+   ========================================================================== */
+.rid-ab-studio-section {
+    padding: 56px 0;
+    background: #ffffff;
+    position: relative;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.rid-ab-studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: stretch;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* Left Column: Video Card */
+.rid-ab-studio-media-col {
+    position: relative;
+    height: 100%;
+    display: flex;
+}
+
+.rid-ab-studio-video-card {
+    background: #0b1329;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(37, 99, 235, 0.15);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.rid-ab-studio-video-card:hover {
+    box-shadow: 0 25px 50px -10px rgba(37, 99, 235, 0.25), 0 0 0 1px rgba(37, 99, 235, 0.35);
+}
+
+.rid-ab-video-screen {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 440px;
+    background: #000000;
+    overflow: hidden;
+}
+
+.rid-ab-studio-video-player {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.rid-ab-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, transparent 40%, rgba(15, 23, 42, 0.9) 100%);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 24px;
+    color: #ffffff;
+}
+
+.rid-ab-video-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    width: fit-content;
+}
+
+.rid-ab-rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    animation: abPulseDot 1.2s infinite;
+}
+
+.rid-ab-video-caption h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 4px;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.rid-ab-video-caption p {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+/* Video Technical Specs Bar */
+.rid-ab-video-specs-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #070c18;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 20px;
+}
+
+.rid-ab-vspec {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0 10px;
+}
+
+.rid-ab-vspec:first-child {
+    padding-left: 0;
+}
+
+.rid-ab-vspec:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.rid-ab-vspec-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ab-accent, #38bdf8);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.rid-ab-vspec-val {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Right Column: Information & Pillars */
+.rid-ab-studio-info-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+
+.rid-ab-studio-heading {
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-weight: 800;
+    color: var(--ab-text-dark, #0f172a);
+    margin: 0;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+}
+
+.rid-ab-studio-desc {
+    font-size: 15.5px;
+    color: var(--ab-text-muted, #475569);
+    line-height: 1.65;
+    margin: 0;
+}
+
+.rid-ab-studio-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.rid-ab-pillar-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    transition: all 0.25s ease;
+}
+
+.rid-ab-pillar-item:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.rid-ab-pillar-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+}
+
+.rid-ab-pillar-body h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 3px;
+}
+
+.rid-ab-pillar-body p {
+    font-size: 13.5px;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.rid-ab-studio-btn-wrap {
+    margin-top: 14px;
+}
+
+.rid-ab-studio-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 12px;
+    text-decoration: none !important;
+    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
+    transition: all 0.25s ease;
+}
+
+.rid-ab-studio-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.45);
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* ==========================================================================
+   3. COMPANY PHILOSOPHY & STORY
+   ========================================================================== */
+.rid-ab-story-section {
+    padding: 48px 0;
+    background: var(--ab-surface);
+}
+
+.rid-ab-story-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.rid-ab-quote-tagline {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ab-primary);
+    margin: 0 0 10px 0;
+}
+
+.rid-ab-story-textual h2 {
+    font-size: clamp(28px, 3.2vw, 38px);
+    font-weight: 800;
+    color: var(--ab-text-dark);
+    line-height: 1.25;
+    margin: 0 0 24px;
+    letter-spacing: -0.5px;
+}
+
+.rid-ab-story-paras p {
+    font-size: 15.5px;
+    color: var(--ab-text-muted);
+    line-height: 1.7;
+    margin: 0 0 16px;
+}
+
+.rid-ab-story-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rid-ab-perk-row {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: #ffffff;
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--ab-shadow-sm);
+    transition: var(--ab-transition);
+}
+
+.rid-ab-perk-row:hover {
+    transform: translateX(6px);
+    border-color: rgba(37, 99, 235, 0.4);
+    box-shadow: var(--ab-shadow-md);
+}
+
+.rid-ab-perk-icon-wrap {
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.rid-ab-perk-body h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ab-text-dark);
+    margin: 0 0 4px;
+}
+
+.rid-ab-perk-body p {
+    font-size: 13.5px;
+    color: var(--ab-text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ==========================================================================
+   4. MISSION & VISION BANNER
+   ========================================================================== */
+.rid-ab-mv-banner {
+    padding: 24px 0 32px;
+    background: var(--ab-surface);
+}
+
+.rid-ab-mv-split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.rid-ab-mv-panel {
+    border-radius: var(--ab-radius-xl);
+    padding: 36px 32px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    color: #ffffff;
+    box-shadow: var(--ab-shadow-md);
+    transition: var(--ab-transition);
+}
+
+.rid-ab-mv-panel:hover {
+    transform: translateY(-4px);
+}
+
+.mv-mission {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+}
+
+.mv-vision {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rid-ab-mv-panel .rid-ab-mv-icon {
+    font-size: 38px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.rid-ab-mv-panel h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: #ffffff;
+}
+
+.rid-ab-mv-panel p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+}
+
+/* ==========================================================================
+   5. SPECIALIZED SOFTWARE CAPABILITIES SHOWCASE WITH PROJECT VISUALS
+   ========================================================================== */
+.rid-ab-caps-showcase {
+    padding: 48px 0;
+    background: #ffffff;
+}
+
+.rid-ab-caps-grid-dynamic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.rid-ab-cap-mockup-card {
+    background: #ffffff;
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--ab-shadow-sm);
+    transition: var(--ab-transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.rid-ab-cap-mockup-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(37, 99, 235, 0.4);
+    box-shadow: var(--ab-shadow-lg);
+}
+
+.rid-ab-mockup-frame {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: #0f172a;
+    overflow: hidden;
+}
+
+.rid-ab-mockup-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rid-ab-cap-mockup-card:hover .rid-ab-mockup-img {
+    transform: scale(1.08);
+}
+
+.rid-ab-mockup-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 4px 12px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #38bdf8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rid-ab-cap-mockup-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.rid-ab-cap-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.rid-ab-cap-symbol {
+    font-size: 22px;
+}
+
+.rid-ab-cap-header h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ab-text-dark);
+    margin: 0;
+}
+
+.rid-ab-cap-tech-stack {
+    margin-bottom: 12px;
+}
+
+.rid-ab-cap-tech-stack code {
+    font-size: 11.5px;
+    background: #eff6ff;
+    color: var(--ab-primary);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.rid-ab-cap-mockup-body p {
+    font-size: 14px;
+    color: var(--ab-text-muted);
+    line-height: 1.65;
+    margin: 10px 0 20px;
+    flex: 1;
+}
+
+/* Modern High-Converting Capability Action Button */
+.rid-ab-cap-icon-svg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.08);
+    color: #2563eb;
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    flex-shrink: 0;
+}
+
+.rid-ab-cap-tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.rid-ab-tech-pill-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    border-radius: 6px;
+    padding: 3px 8px;
+    letter-spacing: 0.2px;
+}
+
+.rid-ab-cap-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+    transition: all 0.25s ease;
+    margin-top: auto;
+    align-self: flex-start;
+    position: relative;
+    cursor: pointer;
+}
+
+.rid-ab-cap-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    box-shadow: 0 6px 16px -2px rgba(37, 99, 235, 0.5);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+.rid-ab-cap-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+}
+
+.rid-ab-cap-btn-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: transform 0.2s ease;
+}
+
+.rid-ab-cap-btn:hover .rid-ab-cap-btn-arrow {
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   6. 6-STEP AGILE ROADMAP (FLOWING CONNECTED PIPELINE - NOT BOXES)
+   ========================================================================== */
+.rid-ab-pipeline-section {
+    padding: 48px 0;
+    background: var(--ab-surface);
+}
+
+.rid-ab-pipeline-flow {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.rid-ab-pipeline-track {
+    position: absolute;
+    top: 42px;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #2563eb 0%, #38bdf8 50%, #10b981 100%);
+    z-index: 0;
+}
+
+.rid-ab-pipe-node {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.rid-ab-pipe-step-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ab-primary);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.rid-ab-pipe-dot {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid var(--ab-primary);
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.12), var(--ab-shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    transition: var(--ab-transition);
+}
+
+.rid-ab-pipe-node:hover .rid-ab-pipe-dot {
+    transform: scale(1.15);
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.2);
+}
+
+.rid-ab-pipe-icon {
+    font-size: 20px;
+}
+
+.rid-ab-pipe-body h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ab-text-dark);
+    margin: 0 0 6px;
+    line-height: 1.3;
+}
+
+.rid-ab-pipe-body p {
+    font-size: 12.5px;
+    color: var(--ab-text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ==========================================================================
+   7. LEADERSHIP & ENGINEERING TEAM
+   STRICTLY IMAGE + NAME + DESIGNATION ONLY!
+   ========================================================================== */
+.rid-ab-team-section {
+    padding: 48px 0;
+    background: #ffffff;
+}
+
+.rid-ab-team-clean-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.rid-ab-member-card {
+    background: #ffffff;
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--ab-shadow-sm);
+    transition: var(--ab-transition);
+    text-align: center;
+    padding-bottom: 24px;
+}
+
+.rid-ab-member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--ab-shadow-lg);
+    border-color: rgba(37, 99, 235, 0.35);
+}
+
+.rid-ab-member-photo-frame {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0b1329 0%, #1e3a8a 100%);
+    margin-bottom: 20px;
+}
+
+.rid-ab-member-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rid-ab-member-card:hover .rid-ab-member-photo {
+    transform: scale(1.06);
+}
+
+.rid-ab-member-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(15, 23, 42, 0.7) 100%);
+    pointer-events: none;
+}
+
+.rid-ab-member-meta {
+    padding: 0 20px;
+}
+
+.rid-ab-member-name {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ab-text-dark);
+    margin: 0 0 6px;
+    letter-spacing: -0.3px;
+}
+
+.rid-ab-member-role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ab-primary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   8. TECHNOLOGY STACK RUNNING MARQUEE
+   ========================================================================== */
+.rid-ab-tech-section {
+    padding: 36px 0 40px;
+    background: #0b1329;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.rid-ab-tech-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.rid-ab-tech-intro h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.rid-ab-marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.rid-ab-marquee-container::before,
+.rid-ab-marquee-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.rid-ab-marquee-container::before {
+    left: 0;
+    background: linear-gradient(90deg, #0b1329 0%, transparent 100%);
+}
+
+.rid-ab-marquee-container::after {
+    right: 0;
+    background: linear-gradient(270deg, #0b1329 0%, transparent 100%);
+}
+
+.rid-ab-marquee-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: abMarqueeScroll 28s linear infinite;
+}
+
+.rid-ab-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes abMarqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.rid-ab-tech-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+}
+
+.rid-ab-tech-logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   9. WHY CHOOSE RID TECH (CLEAN MINIMALIST 4-PILLAR SUITE)
+   ========================================================================== */
+.rid-ab-why-section {
+    padding: 48px 0;
+    background: var(--ab-surface);
+}
+
+.rid-ab-why-grid-minimal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.rid-ab-why-min-card {
+    background: #ffffff;
+    border: 1px solid var(--ab-border);
+    border-radius: 18px;
+    padding: 32px 24px;
+    box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.rid-ab-why-min-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(37, 99, 235, 0.4);
+    box-shadow: 0 16px 32px -6px rgba(15, 23, 42, 0.08);
+}
+
+.rid-ab-why-min-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.08);
+    color: #2563eb;
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.rid-ab-why-min-card:hover .rid-ab-why-min-icon {
+    transform: scale(1.08);
+}
+
+.rid-ab-why-min-icon.icon-purple {
+    background: rgba(147, 51, 234, 0.08);
+    color: #9333ea;
+    border-color: rgba(147, 51, 234, 0.16);
+}
+
+.rid-ab-why-min-icon.icon-emerald {
+    background: rgba(16, 185, 129, 0.08);
+    color: #059669;
+    border-color: rgba(16, 185, 129, 0.16);
+}
+
+.rid-ab-why-min-icon.icon-amber {
+    background: rgba(245, 158, 11, 0.08);
+    color: #d97706;
+    border-color: rgba(245, 158, 11, 0.16);
+}
+
+.rid-ab-why-min-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ab-text-dark);
+    margin: 0 0 10px;
+    line-height: 1.3;
+}
+
+.rid-ab-why-min-card p {
+    font-size: 14px;
+    color: var(--ab-text-muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 1024px) {
+    .rid-ab-why-grid-minimal {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .rid-ab-why-grid-minimal {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   10. HIGH-IMPACT CALL TO ACTION
+   ========================================================================== */
+.rid-ab-cta-section {
+    padding: 48px 0 60px;
+    background: var(--ab-surface);
+}
+
+.rid-ab-cta-card {
+    position: relative;
+    background: linear-gradient(135deg, #070d1e 0%, #1e3a8a 100%);
+    border-radius: var(--ab-radius-xl);
+    padding: 70px 48px;
+    text-align: center;
+    color: #ffffff;
+    overflow: hidden;
+    box-shadow: var(--ab-shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.rid-ab-cta-mesh {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.1) 1px, transparent 0);
+    background-size: 28px 28px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.rid-ab-cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.rid-ab-cta-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.rid-ab-cta-card h2 {
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 800;
+    line-height: 1.22;
+    color: #ffffff;
+    margin: 0 0 16px;
+}
+
+.rid-ab-cta-card p {
+    font-size: clamp(15px, 1.4vw, 17px);
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.65;
+    margin: 0 0 36px;
+}
+
+.rid-ab-cta-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.rid-ab-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: var(--ab-radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.5);
+    transition: var(--ab-transition);
+}
+
+.rid-ab-cta-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -5px rgba(37, 99, 235, 0.65);
+    color: #ffffff;
+}
+
+.rid-ab-cta-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    background: #22c55e;
+    color: #ffffff;
+    border-radius: var(--ab-radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.4);
+    transition: var(--ab-transition);
+}
+
+.rid-ab-cta-whatsapp:hover {
+    background: #16a34a;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -5px rgba(34, 197, 94, 0.55);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .rid-ab-hero-split {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .rid-ab-caps-grid-dynamic {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .rid-ab-pipeline-flow {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+    
+    .rid-ab-pipeline-track {
+        display: none;
+    }
+    
+    .rid-ab-team-clean-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .rid-ab-studio-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .rid-ab-studio-media-col {
+        height: auto;
+    }
+
+    .rid-ab-video-screen {
+        flex: initial;
+        aspect-ratio: 16 / 9;
+        min-height: 280px;
+        max-height: 480px;
+    }
+}
+
+@media (max-width: 768px) {
+    .rid-ab-video-specs-bar {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .rid-ab-vspec {
+        border-right: none;
+        padding: 0;
+    }
+    
+    .rid-ab-studio-heading {
+        font-size: 24px;
+    }
+    
+    .rid-ab-pillar-item {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .rid-ab-story-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    
+    .rid-ab-mv-split {
+        grid-template-columns: 1fr;
+    }
+    
+    .rid-ab-caps-grid-dynamic {
+        grid-template-columns: 1fr;
+    }
+    
+    .rid-ab-pipeline-flow {
+        grid-template-columns: 1fr;
+    }
+    
+    .rid-ab-team-clean-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+    
+    .rid-ab-why-rows {
+        grid-template-columns: 1fr;
+    }
+    
+    .rid-ab-hero-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .rid-ab-cta-card {
+        padding: 44px 24px;
+    }
+    
+    .rid-ab-cta-btns {
+        flex-direction: column;
+    }
+}

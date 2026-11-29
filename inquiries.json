@@ -1,0 +1,87 @@
+[
+  {
+    "id": "INQ-1795782615636",
+    "name": "Pooja Dhakad",
+    "email": "pooja@gmail.com",
+    "phone": "9876500003",
+    "service": "Enterprise Web Application Development",
+    "message": "cghijjhgvn",
+    "source": "contact_page",
+    "createdAt": "2026-11-27T12:30:15.636Z"
+  },
+  {
+    "id": "INQ-1795782016895",
+    "name": "Test Contact UI",
+    "email": "testui@ridtech.in",
+    "phone": "+91 9876543210",
+    "service": "Enterprise Web Applications",
+    "message": "Testing new split-card Contact Us UI.",
+    "source": "contact_page",
+    "createdAt": "2026-11-27T12:20:16.895Z"
+  },
+  {
+    "id": "INQ-1795612838619",
+    "name": "Amitabh Verma",
+    "email": "amitabh.verma@enterprise.com",
+    "phone": "+91 98260 12345",
+    "service": "Cloud SaaS Platform Engineering",
+    "message": "Looking for high-availability multi-tenant microservices deployment on MongoDB Atlas.",
+    "source": "contact_page",
+    "createdAt": "2026-11-25T13:20:38.619Z"
+  },
+  {
+    "id": "INQ-1795612736586",
+    "name": "Amitabh Verma",
+    "email": "amitabh.verma@enterprise.com",
+    "phone": "+91 98260 12345",
+    "service": "Cloud SaaS Platform Engineering",
+    "message": "Looking for high-availability multi-tenant microservices deployment on MongoDB Atlas.",
+    "source": "contact_page",
+    "createdAt": "2026-11-25T13:18:56.586Z"
+  },
+  {
+    "id": "INQ-1795340845969",
+    "name": "Pooja Dhakad",
+    "email": "pooja@gmail.com",
+    "phone": "9876500003",
+    "service": "Technical Audit & DevOps Consulting",
+    "message": "hiiiiiiii how are you , are youdhscd kdjfdrkf  kdfre kerferi fwksjhf ksjfhdfh fkhghgkf  kjfgh dkfghkf ghdkjghkdfg dkghk fgkdfjgh dkfjhg dkfjgh dkjfgh dirutyier dfgie5y tdkfyg785 r vnf bi5ytrhgfj  iy hgdjcnv 5iuerh v",
+    "createdAt": "2026-11-22T09:47:25.969Z"
+  },
+  {
+    "id": "INQ-1795261343781",
+    "name": "Test Client",
+    "email": "test@example.com",
+    "phone": "8240740018",
+    "service": "General Inquiry",
+    "message": "Testing query submission functionality",
+    "createdAt": "2026-11-21T11:42:23.781Z"
+  },
+  {
+    "id": "INQ-1795255206963",
+    "name": "Test User",
+    "email": "test@example.com",
+    "phone": "9876543210",
+    "service": "Enterprise Web Application Development",
+    "message": "Hello this is a test query",
+    "createdAt": "2026-11-21T10:00:06.963Z"
+  },
+  {
+    "id": "INQ-1795255181581",
+    "name": "Test User",
+    "email": "test@example.com",
+    "phone": "9876543210",
+    "service": "Enterprise Web Application Development",
+    "message": "Hello this is a test query",
+    "createdAt": "2026-11-21T09:59:41.581Z"
+  },
+  {
+    "id": "INQ-1795255166429",
+    "name": "Test User",
+    "email": "test@example.com",
+    "phone": "9876543210",
+    "service": "Enterprise Web Application Development",
+    "message": "Hello this is a test query",
+    "createdAt": "2026-11-21T09:59:26.429Z"
+  }
+]

@@ -1,0 +1,341 @@
+/* ==========================================================================
+   RID TECH - CLIENT TESTIMONIALS SECTION (COMPACT SCROLLABLE SLIDER)
+   Modern Enterprise UX | Horizontal Scroll Track | Non-Clickable Cards
+   ========================================================================== */
+
+.rid-testimonials-section {
+    position: relative;
+    padding: 38px 20px 42px;
+    scroll-margin-top: 80px;
+    background: #f8fafc;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    font-family: 'Poppins', 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+    overflow: hidden;
+    z-index: 2;
+    border-top: 1px solid rgba(226, 232, 240, 0.8);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.rid-t-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Header Row: Flex 2-column with Title on left & Controls on right */
+.rid-t-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.rid-t-header-left {
+    max-width: 680px;
+}
+
+.rid-t-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.rid-t-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 0 6px rgba(37, 99, 235, 0.6);
+}
+
+.rid-t-title {
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.02em;
+}
+
+.rid-t-title-gradient {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.rid-t-subtitle {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Header Right: Rating Badge & Navigation Arrows */
+.rid-t-header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.rid-t-rating-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.rid-t-rating-chip svg {
+    color: #f59e0b;
+}
+
+.rid-t-nav-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rid-t-nav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+    padding: 0;
+}
+
+.rid-t-nav-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.rid-t-nav-btn:active {
+    transform: translateY(0);
+}
+
+/* Horizontal Scrollable Slider */
+.rid-t-slider-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.rid-t-track {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 4px 14px 4px;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.rid-t-track::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* Individual Testimonial Card (Strictly Unclickable) */
+.rid-t-card {
+    flex: 0 0 360px;
+    max-width: 360px;
+    scroll-snap-align: start;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: default;
+    user-select: text;
+    box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.05);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.rid-t-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.12);
+}
+
+/* Card Header */
+.rid-t-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.rid-t-card-stars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: #f59e0b;
+}
+
+.rid-t-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(37, 99, 235, 0.08);
+    color: #1d4ed8;
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    letter-spacing: 0.02em;
+}
+
+/* Card Quote */
+.rid-t-quote-wrap {
+    flex: 1;
+    margin-bottom: 16px;
+}
+
+.rid-t-quote-icon {
+    width: 20px;
+    height: 20px;
+    color: rgba(37, 99, 235, 0.2);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.rid-t-quote {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #334155;
+    margin: 0;
+    font-style: normal;
+}
+
+/* Author Row */
+.rid-t-author-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.rid-t-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.rid-t-avatar-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.rid-t-author-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rid-t-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rid-t-role {
+    font-size: 11.5px;
+    color: #64748b;
+    margin: 0 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rid-t-scope {
+    font-size: 11px;
+    color: #2563eb;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+    .rid-testimonials-section {
+        padding: 32px 16px 36px;
+    }
+    .rid-t-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .rid-t-header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .rid-t-card {
+        flex: 0 0 85vw;
+        max-width: 85vw;
+        padding: 18px 16px;
+    }
+    .rid-t-quote {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,169 @@
+/* ==========================================================================
+   RID TECH - AMBIENT BACKGROUND ANIMATIONS & PARTICLES
+   Hero Constellations + Footer Cyber Sparks & Lighting Orbs
+   ========================================================================== */
+
+/* 1. Hero Ambient Layer & Canvas */
+.rid-hero-bg-layer {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    overflow: hidden !important;
+    flex: 0 0 0px !important;
+    order: -9999 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.rid-hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.rid-hero-grid-mesh {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 0);
+    background-size: 32px 32px;
+    opacity: 0.6;
+}
+
+.rid-hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.25;
+    animation: ridOrbFloat 14s ease-in-out infinite alternate;
+}
+
+.rid-hero-orb-1 {
+    width: 420px;
+    height: 420px;
+    background: #60a5fa;
+    top: -100px;
+    left: -80px;
+}
+
+.rid-hero-orb-2 {
+    width: 360px;
+    height: 360px;
+    background: #38bdf8;
+    bottom: -60px;
+    right: 15%;
+    animation-delay: -5s;
+}
+
+.rid-hero-orb-3 {
+    width: 300px;
+    height: 300px;
+    background: #818cf8;
+    top: 25%;
+    right: -60px;
+    animation-delay: -9s;
+}
+
+/* 2. Footer Ambient Effects & Particle Canvas */
+.rid-footer {
+    position: relative;
+    overflow: hidden;
+}
+
+.rid-footer-beam {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.4) 30%, #38bdf8 50%, #818cf8 70%, transparent 100%);
+    box-shadow: 0 0 15px 2px rgba(56, 189, 248, 0.8), 0 0 30px 4px rgba(99, 102, 241, 0.5);
+    animation: ridBeamSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    z-index: 10;
+    pointer-events: none;
+}
+
+@keyframes ridBeamSweep {
+    0% { left: -60%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { left: 140%; opacity: 0; }
+}
+
+.rid-footer-bg-effects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.rid-footer-particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.rid-f-grid-mesh {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+    opacity: 0.6;
+}
+
+.rid-f-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.25;
+    mix-blend-mode: screen;
+}
+
+.rid-f-orb-1 {
+    top: -60px;
+    left: 20%;
+    width: 380px;
+    height: 280px;
+    background: radial-gradient(circle, #2563eb, #0ea5e9, transparent);
+    animation: ridOrbFloat 12s ease-in-out infinite alternate;
+}
+
+.rid-f-orb-2 {
+    top: 40%;
+    right: 5%;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, #6366f1, #3b82f6, transparent);
+    animation: ridOrbFloat 15s ease-in-out infinite alternate;
+    animation-delay: -6s;
+}
+
+.rid-f-orb-3 {
+    bottom: -80px;
+    left: 10%;
+    width: 300px;
+    height: 250px;
+    background: radial-gradient(circle, #0ea5e9, #1d4ed8, transparent);
+    animation: ridOrbFloat 10s ease-in-out infinite alternate;
+    animation-delay: -3s;
+}
+
+@keyframes ridOrbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(25px, 30px) scale(1.06); }
+    100% { transform: translate(-20px, 15px) scale(0.95); }
+}
