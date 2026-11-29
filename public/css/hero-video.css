@@ -17,7 +17,8 @@
     text-align: left !important;
     padding-left: clamp(24px, 5.5vw, 85px) !important;
     padding-right: clamp(20px, 4vw, 40px) !important;
-    min-height: 660px !important;
+    padding-top: 96px !important;
+    min-height: 760px !important;
     box-sizing: border-box !important;
 }
 

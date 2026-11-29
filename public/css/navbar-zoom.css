@@ -1,0 +1,396 @@
+/* ==========================================================================
+   RID TECH PVT LTD - THEME-MATCHED ZOOM-STYLE NAVBAR
+   Matches RID Tech's Midnight Navy (#050d26 / #061131), Tech Blue (#2563eb),
+   and Electric Cyan (#38bdf8) design language across Home, About, Projects,
+   Contact, and Footer.
+   - Unscrolled (scrollY <= 24): Seamless transparent atmospheric top bar
+     floating over dark hero sections, right-aligned nav links + 9-dot grid
+   - Scrolled (scrollY > 24, .is-scrolled): Frosted midnight-navy-to-blue
+     glass bar with crisp cyan hairline accent & elevated shadow
+   ========================================================================== */
+
+.fd-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    z-index: 99999 !important;
+    background: linear-gradient(180deg, rgba(5, 13, 38, 0.72) 0%, rgba(5, 13, 38, 0.28) 65%, rgba(5, 13, 38, 0) 100%) !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0) !important;
+    transition: background 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.35s ease,
+                backdrop-filter 0.35s ease !important;
+}
+
+.fd-header.is-scrolled {
+    background: linear-gradient(90deg, rgba(16, 34, 87, 0.95) 0%, rgba(11, 29, 82, 0.94) 55%, rgba(16, 34, 87, 0.95) 100%) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(96, 165, 250, 0.24) !important;
+    box-shadow: 0 10px 30px -8px rgba(5, 13, 38, 0.45),
+                0 2px 8px rgba(37, 99, 235, 0.18) !important;
+}
+
+.fd-header-inner {
+    height: 78px !important;
+    padding: 8px 16px !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative !important;
+}
+
+.fd-header .fd-logo {
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Enlarged, bold brand logo floating cleanly on both states */
+.fd-header .fd-logo img {
+    height: 52px !important;
+    max-height: 56px !important;
+    max-width: calc(100vw - 84px) !important;
+    width: auto !important;
+    border-radius: 0 !important;
+    filter: drop-shadow(0 4px 12px rgba(5, 13, 38, 0.38));
+    transition: transform 0.25s ease, filter 0.3s ease !important;
+}
+
+.fd-header .fd-logo:hover img {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 6px 16px rgba(56, 189, 248, 0.28));
+}
+
+/* Mobile Hamburger Toggle — Theme-matched glass button */
+.fd-header .fd-mobile-toggle {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(96, 165, 250, 0.28) !important;
+    border-radius: 10px !important;
+    width: 42px !important;
+    height: 42px !important;
+    color: #ffffff !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease !important;
+}
+
+.fd-header .fd-mobile-toggle:hover {
+    background: rgba(37, 99, 235, 0.35) !important;
+    border-color: rgba(56, 189, 248, 0.55) !important;
+}
+
+/* Mobile slide-out drawer: compact fit-content height, grows only on Services expand */
+.fd-mobile-menu {
+    top: max(10px, env(safe-area-inset-top, 10px)) !important;
+    right: 10px !important;
+    width: min(320px, calc(100vw - 20px)) !important;
+    max-width: calc(100vw - 20px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 20px) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(180deg, #050d26 0%, #0a1b4d 60%, #173c96 100%) !important;
+    border: 1px solid rgba(96, 165, 250, 0.28) !important;
+    box-shadow: 0 24px 50px -12px rgba(5, 13, 38, 0.65) !important;
+    transform: translateX(calc(100% + 24px)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.fd-mobile-menu.fd-open {
+    transform: translateX(0) !important;
+}
+
+.fd-mobile-header {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid rgba(96, 165, 250, 0.16) !important;
+    flex-shrink: 0 !important;
+}
+
+.fd-mobile-header img {
+    height: 46px !important;
+    max-height: 50px !important;
+    width: auto !important;
+}
+
+.fd-mobile-nav {
+    flex: 0 1 auto !important;
+    overflow-y: auto !important;
+  
+}
+
+.fd-mobile-link,
+.fd-mobile-accordion-toggle {
+    padding: 13px 20px !important;
+    font-size: 15.5px !important;
+}
+
+.fd-mobile-item:last-child {
+    border-bottom: none !important;
+}
+
+.fd-mobile-footer {
+    display: none !important;
+}
+
+/* 9-Dot App Launcher Wrapper */
+.fd-apps-launcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.fd-apps-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.fd-apps-btn:hover,
+.fd-apps-launcher.fd-open .fd-apps-btn {
+    background: rgba(37, 99, 235, 0.35);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* 9-Dot Popover Card */
+.fd-apps-popover {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 316px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    border-radius: 18px;
+    box-shadow: 0 24px 50px -12px rgba(5, 13, 38, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    z-index: 100000;
+}
+
+.fd-apps-launcher.fd-open .fd-apps-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.fd-apps-header {
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #1e40af;
+    padding: 2px 6px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.fd-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.fd-apps-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 6px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #0f172a;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    text-align: center;
+}
+
+.fd-apps-item:hover {
+    background: #eff6ff;
+    color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.fd-apps-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: #2563eb;
+    font-size: 17px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.fd-apps-item:hover .fd-apps-icon {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+}
+
+.fd-apps-label {
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+    .fd-header-inner {
+        height: 92px !important;
+        padding: 0 24px !important;
+    }
+
+    .fd-header .fd-logo img {
+        height: 70px !important;
+        max-height: 74px !important;
+    }
+
+    /* Nav links + 9-dot icon aligned from the RIGHT side */
+    .fd-header .fd-header-right {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 10px !important;
+        flex: 0 1 auto !important;
+        margin-left: auto !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        height: 100% !important;
+    }
+
+    .fd-header .fd-nav {
+        display: flex !important;
+        align-items: center !important;
+        padding: 0 !important;
+        height: 100% !important;
+    }
+
+    .fd-header .fd-nav-menu {
+        display: flex !important;
+        align-items: center !important;
+        gap: 2px !important;
+        height: 100% !important;
+    }
+
+    .fd-header .fd-nav-item {
+        position: static !important;
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* Sleek Theme-Matched Link Pills */
+    .fd-header .fd-nav-link {
+        position: relative !important;
+        color: rgba(248, 250, 252, 0.94) !important;
+        font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-size: 13.5px !important;
+        font-weight: 500 !important;
+        line-height: 1.4 !important;
+        padding: 9px 11px !important;
+        border-radius: 10px !important;
+        gap: 5px !important;
+        background: transparent !important;
+        text-shadow: 0 1px 2px rgba(5, 13, 38, 0.35);
+        transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    .fd-header .fd-nav-link:hover,
+    .fd-header .fd-nav-item:hover > .fd-nav-link {
+        background: rgba(59, 130, 246, 0.22) !important;
+        box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.28) !important;
+        color: #ffffff !important;
+    }
+
+    /* Active route indicator with subtle cyan glow */
+    .fd-header .fd-nav-link.fd-nav-active {
+        background: rgba(37, 99, 235, 0.28) !important;
+        box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.36) !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+    }
+
+    .fd-header .fd-nav-link.fd-nav-active::after {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 4px;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+    }
+
+    .fd-header .fd-nav-link .bi-chevron-down {
+        font-size: 11px !important;
+        color: #93c5fd;
+    }
+
+    /* Center Services megamenu cleanly inside header bounds */
+    .fd-header .fd-megamenu-dropdown {
+        top: calc(100% - 6px) !important;
+        left: 50% !important;
+        transform: translateX(-50%) translateY(10px) !important;
+        padding-top: 12px !important;
+    }
+
+    .fd-header .fd-nav-item:hover .fd-megamenu-dropdown {
+        transform: translateX(-50%) translateY(0) !important;
+    }
+}
+
+@media (min-width: 1240px) {
+    .fd-header-inner {
+        height: 96px !important;
+        padding: 0 32px !important;
+    }
+
+    .fd-header .fd-logo img {
+        height: 76px !important;
+        max-height: 82px !important;
+    }
+
+    .fd-header .fd-header-right {
+        gap: 14px !important;
+    }
+
+    .fd-header .fd-nav-menu {
+        gap: 6px !important;
+    }
+
+    .fd-header .fd-nav-link {
+        font-size: 14.5px !important;
+        padding: 10px 13px !important;
+    }
+}

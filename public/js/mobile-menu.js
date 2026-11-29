@@ -80,7 +80,7 @@
         window.addEventListener('click', function (e) {
             if (!e.target || typeof e.target.closest !== 'function') return;
 
-            const toggleBtn = e.target.closest('#fd-mobile-toggle');
+            const toggleBtn = e.target.closest('.fd-mobile-toggle, #fd-mobile-toggle');
             if (toggleBtn) {
                 e.preventDefault();
                 e.stopPropagation();
