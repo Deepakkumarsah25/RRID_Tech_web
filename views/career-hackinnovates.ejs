@@ -1,0 +1,302 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="rid-services-page rid-car-page" id="main" role="main">
+
+  <!-- 1. TOP HACKINNOVATES HERO & OVERVIEW BAND -->
+  <section class="rid-ins-detail-hero rid-car-hero-band">
+    <div class="rid-srvpage-container">
+      <div class="rid-srvpage-ov-grid">
+        <div class="rid-srvpage-ov-copy">
+          <span class="rid-srvpage-eyebrow"><%= hackData.eyebrow %></span>
+          <h1 class="rid-ins-detail-title"><%= hackData.headline %></h1>
+          <p class="rid-srvpage-ov-lead"><%= hackData.lead %></p>
+        </div>
+
+        <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Delivery Metrics">
+          <% (overviewStats || []).forEach(function(stat) { %>
+            <div class="rid-srvpage-metric-box" role="listitem">
+              <div class="rid-srvpage-metric-num"><%= stat.number %></div>
+              <div class="rid-srvpage-metric-lbl"><%= stat.label %></div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STEP 1: CHOOSE FROM 20 HACKINNOVATES IDEAS -->
+  <section class="rid-hi-ideas-section" id="hackinnovates-ideas" aria-label="20 HackInnovates Ideas">
+    <div class="rid-srvpage-container">
+      <div class="rid-hi-ideas-head">
+        <div>
+          <span class="rid-srvpage-sec-eyebrow">STEP 1 &bull; PICK YOUR PROBLEM STATEMENT</span>
+          <h2>Choose From 20 HackInnovates Innovation Ideas</h2>
+          <p>Click any idea card below to select it automatically in the team registration form.</p>
+        </div>
+        <a class="rid-srv-mockup-btn" href="#hackinnovates-form-section">
+          <span>Go to Team Registration Form</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="rid-hi-ideas-grid" id="hackIdeasGrid">
+        <% hackData.ideas.forEach(function(idea) {
+             var ideaValue = idea.num + '. ' + idea.title;
+        %>
+          <button
+            type="button"
+            class="rid-hi-idea-card"
+            data-idea-value="<%= ideaValue %>"
+            aria-pressed="false"
+          >
+            <div class="rid-hi-idea-top">
+              <span class="rid-hi-idea-num"><%= idea.num %></span>
+              <span class="rid-hi-idea-domain"><%= idea.domain %></span>
+            </div>
+            <h3 class="rid-hi-idea-title"><%= idea.title %></h3>
+            <p class="rid-hi-idea-desc"><%= idea.desc %></p>
+          </button>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STEP 2: TEAM REGISTRATION FORM -->
+  <section class="rid-car-form-section" id="hackinnovates-form-section">
+    <div class="rid-srvpage-container">
+      <div class="rid-car-form-card">
+        <div class="rid-car-form-head">
+          <span class="rid-srvpage-sec-eyebrow">STEP 2 &bull; TEAM REGISTRATION</span>
+          <h2>Register Your HackInnovates Team</h2>
+          <p>Enter your team name, Team Leader details &amp; roll number, 2 Team Members with their roll numbers, choose 1 of the 20 ideas, and accept Terms &amp; Conditions.</p>
+        </div>
+
+        <div class="rid-car-feedback" id="hackFormFeedback" hidden role="status" aria-live="polite"></div>
+
+        <form class="rid-car-form" id="hackInnovatesForm" novalidate>
+
+          <!-- TEAM & INSTITUTION DETAILS -->
+          <div class="rid-car-form-grid">
+            <div class="rid-car-field">
+              <label for="hiTeamName">Team Name <span class="req">*</span></label>
+              <input type="text" id="hiTeamName" name="teamName" placeholder="e.g., CodeCrafters Bhopal" required>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="hiCollege">College / Institute / Organization</label>
+              <input type="text" id="hiCollege" name="college" placeholder="e.g., LNCT / RGPV / MANIT Bhopal">
+            </div>
+          </div>
+
+          <!-- TEAM LEADER + 2 MEMBERS ROSTER -->
+          <div class="rid-hi-roster-box">
+            <div class="rid-hi-roster-group">
+              <h3>Team Leader Details</h3>
+              <div class="rid-car-form-grid">
+                <div class="rid-car-field">
+                  <label for="hiLeaderName">Team Leader Name <span class="req">*</span></label>
+                  <input type="text" id="hiLeaderName" name="leaderName" placeholder="Leader full name" required>
+                </div>
+
+                <div class="rid-car-field">
+                  <label for="hiLeaderRollNo">Team Leader Roll No. <span class="req">*</span></label>
+                  <input type="text" id="hiLeaderRollNo" name="leaderRollNo" placeholder="e.g., 0103CS221045" required>
+                </div>
+
+                <div class="rid-car-field">
+                  <label for="hiLeaderEmail">Leader Email Address <span class="req">*</span></label>
+                  <input type="email" id="hiLeaderEmail" name="leaderEmail" placeholder="leader@example.com" required>
+                </div>
+
+                <div class="rid-car-field">
+                  <label for="hiLeaderPhone">Leader Phone / WhatsApp <span class="req">*</span></label>
+                  <input type="tel" id="hiLeaderPhone" name="leaderPhone" placeholder="+91 98XXXXXXXX" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="rid-hi-roster-group">
+              <h3>Member 2 Details</h3>
+              <div class="rid-car-form-grid">
+                <div class="rid-car-field">
+                  <label for="hiMember2Name">Member 2 Name <span class="req">*</span></label>
+                  <input type="text" id="hiMember2Name" name="member2Name" placeholder="Second member full name" required>
+                </div>
+
+                <div class="rid-car-field">
+                  <label for="hiMember2RollNo">Member 2 Roll No. <span class="req">*</span></label>
+                  <input type="text" id="hiMember2RollNo" name="member2RollNo" placeholder="e.g., 0103CS221046" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="rid-hi-roster-group">
+              <h3>Member 3 Details</h3>
+              <div class="rid-car-form-grid">
+                <div class="rid-car-field">
+                  <label for="hiMember3Name">Member 3 Name <span class="req">*</span></label>
+                  <input type="text" id="hiMember3Name" name="member3Name" placeholder="Third member full name" required>
+                </div>
+
+                <div class="rid-car-field">
+                  <label for="hiMember3RollNo">Member 3 Roll No. <span class="req">*</span></label>
+                  <input type="text" id="hiMember3RollNo" name="member3RollNo" placeholder="e.g., 0103CS221047" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SELECTED IDEA FROM 20 OPTIONS -->
+          <div class="rid-car-form-grid">
+            <div class="rid-car-field rid-car-field-full">
+              <label for="hiIdea">Select Problem Idea (Choose 1 of 20 Ideas) <span class="req">*</span></label>
+              <select id="hiIdea" name="selectedIdea" required>
+                <option value="">-- Select 1 of 20 HackInnovates Ideas --</option>
+                <% hackData.ideas.forEach(function(idea) {
+                     var ideaValue = idea.num + '. ' + idea.title;
+                %>
+                  <option value="<%= ideaValue %>"><%= idea.num %>. [<%= idea.domain %>] <%= idea.title %></option>
+                <% }); %>
+              </select>
+            </div>
+
+            <div class="rid-car-field rid-car-field-full">
+              <label for="hiApproach">Solution Approach &amp; Planned Tech Stack (Optional)</label>
+              <textarea id="hiApproach" name="approachNote" rows="3" placeholder="Briefly describe how your team plans to solve the selected idea and what tech stack you will use..."></textarea>
+            </div>
+          </div>
+
+          <!-- TERMS & CONDITIONS -->
+          <div class="rid-hi-terms-box" id="hackinnovates-terms">
+            <h3>HackInnovates Terms &amp; Conditions</h3>
+            <ul class="rid-hi-terms-list">
+              <% hackData.terms.forEach(function(rule) { %>
+                <li><%= rule %></li>
+              <% }); %>
+            </ul>
+
+            <label class="rid-hi-terms-check" for="hiTerms">
+              <input type="checkbox" id="hiTerms" name="termsAccepted" required>
+              <span>I confirm all Team Leader and Member names &amp; roll numbers are accurate, and our team agrees to the <strong>HackInnovates Terms &amp; Conditions</strong>. <span class="req">*</span></span>
+            </label>
+          </div>
+
+          <div class="rid-car-form-footer">
+            <button type="submit" class="rid-srv-mockup-btn rid-car-submit-btn" id="hiSubmitBtn">
+              <span>Submit HackInnovates Registration</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var ideaCards = Array.prototype.slice.call(document.querySelectorAll('.rid-hi-idea-card'));
+  var ideaSelect = document.getElementById('hiIdea');
+  var formSection = document.getElementById('hackinnovates-form-section');
+  var form = document.getElementById('hackInnovatesForm');
+  var feedback = document.getElementById('hackFormFeedback');
+  var submitBtn = document.getElementById('hiSubmitBtn');
+  var termsCheckbox = document.getElementById('hiTerms');
+
+  function syncIdeaSelection(val) {
+    ideaCards.forEach(function (card) {
+      var match = card.getAttribute('data-idea-value') === val;
+      card.classList.toggle('is-selected', match);
+      card.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+  }
+
+  ideaCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      var val = card.getAttribute('data-idea-value') || '';
+      if (ideaSelect) ideaSelect.value = val;
+      syncIdeaSelection(val);
+      if (formSection) formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  if (ideaSelect) {
+    ideaSelect.addEventListener('change', function () {
+      syncIdeaSelection(ideaSelect.value);
+    });
+  }
+
+  function showMsg(ok, text) {
+    if (!feedback) return;
+    feedback.hidden = false;
+    feedback.className = 'rid-car-feedback ' + (ok ? 'is-success' : 'is-error');
+    feedback.textContent = text;
+  }
+
+  if (form) {
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var payload = {};
+      fd.forEach(function (v, k) {
+        if (k !== 'termsAccepted') payload[k] = typeof v === 'string' ? v.trim() : '';
+      });
+      payload.termsAccepted = !!(termsCheckbox && termsCheckbox.checked);
+
+      var required = ['teamName', 'leaderName', 'leaderRollNo', 'leaderEmail', 'leaderPhone', 'member2Name', 'member2RollNo', 'member3Name', 'member3RollNo', 'selectedIdea'];
+      for (var i = 0; i < required.length; i++) {
+        if (!payload[required[i]]) {
+          showMsg(false, 'Please complete Team Name, Team Leader + both Members (Name & Roll No.), Contact details, and select 1 of the 20 Ideas.');
+          return;
+        }
+      }
+
+      if (!payload.termsAccepted) {
+        showMsg(false, 'Please read and accept the HackInnovates Terms & Conditions to submit.');
+        if (termsCheckbox) termsCheckbox.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      var btnSpan = submitBtn.querySelector('span');
+      var origText = btnSpan ? btnSpan.textContent : 'Submit';
+      if (btnSpan) btnSpan.textContent = 'Submitting Registration...';
+
+      try {
+        var res = await fetch('/api/careers/hackinnovates', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        var data = await res.json();
+        if (data.success) {
+          showMsg(true, data.message);
+          form.reset();
+          syncIdeaSelection('');
+        } else {
+          showMsg(false, data.message || 'Unable to register team.');
+        }
+      } catch (err) {
+        showMsg(false, 'Network error occurred while submitting. Please try again.');
+      } finally {
+        submitBtn.disabled = false;
+        if (btnSpan) btnSpan.textContent = origText;
+      }
+    });
+  }
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

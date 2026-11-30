@@ -1,0 +1,322 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<%
+  const srvIcons = {
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    shoppingBag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    palette: '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+    bot: '<rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    server: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    trendingUp: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    share2: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    checkSquare: '<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>'
+  };
+%>
+
+<main class="rid-services-page rid-srvdetail-page" id="main" role="main">
+
+  <!-- 1. STICKY SERVICE HERO VIDEO WITH SERVICE TITLE + DISCUSS BUTTON ONLY -->
+  <section class="rid-srvpage-hero" aria-label="<%= service.title %>">
+    <div class="rid-srvpage-hero-video-wrap" aria-hidden="true">
+      <video
+        class="rid-srvpage-hero-bg-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source src="/assets/videos/servicevideo.mp4" type="video/mp4">
+      </video>
+      <div class="rid-srvpage-hero-overlay"></div>
+    </div>
+
+    <div class="rid-srvpage-container">
+      <div class="rid-srvpage-hero-content">
+        <h1 class="rid-srvpage-hero-title"><%= service.title %></h1>
+        <p class="rid-srvpage-hero-sub"><%= service.desc %></p>
+
+        <div class="rid-srvpage-hero-actions">
+          <a class="rid-srvpage-hero-cta" href="<%= service.contactHref %>">
+            <span>Discuss the Project</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CURTAIN SCROLL SHEET: OVERVIEW BAND + INTERACTIVE 9 MOCKUP CARDS -> FOOTER -->
+  <div class="rid-srvpage-scroll-sheet">
+
+    <!-- OVERVIEW + METRICS BAND (MATCHES REFERENCE IMAGE 1) -->
+    <section class="rid-srvpage-overview-band" id="service-overview" aria-label="Service Overview & Impact">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvpage-ov-grid">
+          <div class="rid-srvpage-ov-copy">
+            <span class="rid-srvpage-eyebrow"><%= service.overview.eyebrow %></span>
+            <h2><%= service.overview.headline %></h2>
+            <p class="rid-srvpage-ov-lead"><%= service.overview.lead %></p>
+            <p class="rid-srvpage-ov-sub"><%= service.overview.sublead %></p>
+          </div>
+
+          <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Delivery Metrics">
+            <% (overviewStats || []).forEach(function(stat) { %>
+              <div class="rid-srvpage-metric-box" role="listitem">
+                <div class="rid-srvpage-metric-num"><%= stat.number %></div>
+                <div class="rid-srvpage-metric-lbl"><%= stat.label %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 9 CAPABILITY MOCKUP CARDS (MATCHES REFERENCE IMAGE 2) -->
+    <section class="rid-srvd-section" id="service-deliverables">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvd-grid" id="srvDetailCardsGrid">
+          <% service.cards.forEach(function(card, idx) { %>
+            <article
+              class="rid-srv-mockup-card rid-srv-reveal"
+              data-group="<%= card.filterGroup %>"
+              data-search="<%= (card.title + ' ' + card.desc + ' ' + card.spec + ' ' + card.tag).toLowerCase() %>"
+              data-card-index="<%= idx %>"
+              style="--reveal-delay: <%= (idx % 3) * 70 %>ms"
+            >
+              <div
+                class="rid-srv-mockup-frame rid-srv-inspect-trigger"
+                role="button"
+                tabindex="0"
+                aria-label="Inspect <%= card.title %> details"
+                data-card-index="<%= idx %>"
+              >
+                <img
+                  src="<%= card.image %>"
+                  alt="<%= card.title %> — RID Tech Preview"
+                  class="rid-srv-mockup-img"
+                  loading="<%= idx < 3 ? 'eager' : 'lazy' %>"
+                >
+                <span class="rid-srv-mockup-badge"><%= card.spec %></span>
+                <span class="rid-srv-mockup-num"><%= card.num %></span>
+                <span class="rid-srv-mockup-inspect-pill" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  Quick Inspect
+                </span>
+              </div>
+
+              <div class="rid-srv-mockup-body">
+                <div class="rid-srv-mockup-header">
+                  <div class="rid-srv-mockup-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- srvIcons[card.icon] || srvIcons.code %></svg>
+                  </div>
+                  <h3 class="rid-srv-mockup-title"><%= card.title %></h3>
+                </div>
+
+                <p class="rid-srv-mockup-desc"><%= card.desc %></p>
+
+                <a class="rid-srv-mockup-btn" href="<%= service.contactHref %>">
+                  <span>Discuss Scope &amp; Architecture</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- INTERACTIVE QUICK INSPECT MODAL -->
+  <div class="rid-srv-modal-backdrop" id="srvInspectModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="srvModalTitle">
+    <div class="rid-srv-modal-dialog">
+      <button type="button" class="rid-srv-modal-close" id="srvModalClose" aria-label="Close capability preview">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="rid-srv-modal-media">
+        <img id="srvModalImg" src="" alt="">
+        <span class="rid-srv-mockup-badge" id="srvModalSpec"></span>
+      </div>
+
+      <div class="rid-srv-modal-content">
+        <div class="rid-srv-modal-meta">
+          <span class="rid-srv-modal-num" id="srvModalNum">01</span>
+          <span class="rid-srv-modal-group" id="srvModalGroup"></span>
+          <span class="rid-srv-modal-tag" id="srvModalTag"></span>
+        </div>
+
+        <h3 class="rid-srv-modal-title" id="srvModalTitle"></h3>
+        <p class="rid-srv-modal-desc" id="srvModalDesc"></p>
+
+        <ul class="rid-srv-modal-checklist">
+          <li>Custom architectural scope mapped to your business workflows</li>
+          <li>Staging preview access delivered in structured 2-week agile sprints</li>
+          <li>Full clean repository ownership &amp; responsive cross-device verification</li>
+        </ul>
+
+        <div class="rid-srv-modal-actions">
+          <div class="rid-srv-modal-nav">
+            <button type="button" class="rid-srv-modal-step" id="srvModalPrev" aria-label="Previous module">&larr; Prev</button>
+            <button type="button" class="rid-srv-modal-step" id="srvModalNext" aria-label="Next module">Next &rarr;</button>
+          </div>
+          <a class="rid-srv-mockup-btn" id="srvModalCta" href="<%= service.contactHref %>">
+            <span>Discuss Scope &amp; Architecture</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script id="srvCardsPayload" type="application/json"><%- JSON.stringify(service.cards) %></script>
+<script>
+(function () {
+  var cardsGrid = document.getElementById('srvDetailCardsGrid');
+  if (!cardsGrid) return;
+
+  var cards = Array.prototype.slice.call(cardsGrid.querySelectorAll('.rid-srv-mockup-card'));
+
+  // Interactive cursor spotlight on card hover
+  cards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  // Scroll-triggered staggered reveal
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(function (card) { io.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('is-revealed'); });
+  }
+
+  // Quick Inspect Modal
+  var payloadEl = document.getElementById('srvCardsPayload');
+  var cardsData = [];
+  try { cardsData = JSON.parse(payloadEl ? payloadEl.textContent : '[]'); } catch (e) {}
+
+  var modal = document.getElementById('srvInspectModal');
+  var modalClose = document.getElementById('srvModalClose');
+  var modalPrev = document.getElementById('srvModalPrev');
+  var modalNext = document.getElementById('srvModalNext');
+  var modalImg = document.getElementById('srvModalImg');
+  var modalSpec = document.getElementById('srvModalSpec');
+  var modalNum = document.getElementById('srvModalNum');
+  var modalGroup = document.getElementById('srvModalGroup');
+  var modalTag = document.getElementById('srvModalTag');
+  var modalTitle = document.getElementById('srvModalTitle');
+  var modalDesc = document.getElementById('srvModalDesc');
+  var currentModalIdx = 0;
+
+  function renderModal(idx) {
+    if (!cardsData.length) return;
+    currentModalIdx = (idx + cardsData.length) % cardsData.length;
+    var c = cardsData[currentModalIdx];
+    modalImg.src = c.image;
+    modalImg.alt = c.title;
+    modalSpec.textContent = c.spec;
+    modalNum.textContent = c.num;
+    modalGroup.textContent = c.filterGroup || '';
+    modalTag.textContent = c.tag || '';
+    modalTitle.textContent = c.title;
+    modalDesc.textContent = c.desc;
+  }
+
+  function openModal(idx) {
+    if (!modal || !cardsData.length) return;
+    renderModal(idx);
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    if (modalClose) modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+  }
+
+  document.querySelectorAll('.rid-srv-inspect-trigger').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      openModal(parseInt(trigger.getAttribute('data-card-index'), 10) || 0);
+    });
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(parseInt(trigger.getAttribute('data-card-index'), 10) || 0);
+      }
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modalPrev) modalPrev.addEventListener('click', function () { renderModal(currentModalIdx - 1); });
+  if (modalNext) modalNext.addEventListener('click', function () { renderModal(currentModalIdx + 1); });
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') renderModal(currentModalIdx - 1);
+    if (e.key === 'ArrowRight') renderModal(currentModalIdx + 1);
+  });
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

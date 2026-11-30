@@ -1,0 +1,131 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="rid-services-page rid-car-page" id="main" role="main">
+
+  <!-- 1. TOP OVERVIEW & STUDIO METRICS HEADER -->
+  <section class="rid-ins-detail-hero rid-car-hero-band">
+    <div class="rid-srvpage-container">
+      <div class="rid-srvpage-ov-grid">
+        <div class="rid-srvpage-ov-copy">
+          <span class="rid-srvpage-eyebrow"><%= joinData.eyebrow %></span>
+          <h1 class="rid-ins-detail-title"><%= joinData.headline %></h1>
+          <p class="rid-srvpage-ov-lead"><%= joinData.lead %></p>
+        </div>
+
+        <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Delivery Metrics">
+          <% (overviewStats || []).forEach(function(stat) { %>
+            <div class="rid-srvpage-metric-box" role="listitem">
+              <div class="rid-srvpage-metric-num"><%= stat.number %></div>
+              <div class="rid-srvpage-metric-lbl"><%= stat.label %></div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. JOIN OUR TEAM APPLICATION FORM -->
+  <section class="rid-car-form-section" id="join-team-form-section">
+    <div class="rid-srvpage-container">
+      <div class="rid-car-form-card">
+        <div class="rid-car-form-head">
+          <span class="rid-srvpage-sec-eyebrow">DIRECT TALENT PROFILE</span>
+          <h2>Submit Your Profile to Join Our Team</h2>
+          <p>Tell us about your primary engineering or creative track, experience, and notable work. Our Bhopal hiring team responds directly.</p>
+        </div>
+
+        <div class="rid-car-feedback" id="joinFormFeedback" hidden role="status" aria-live="polite"></div>
+
+        <form class="rid-car-form" id="joinTeamForm" novalidate>
+          <input type="hidden" name="applicationType" value="join_team">
+
+          <div class="rid-car-form-grid">
+            <div class="rid-car-field">
+              <label for="jtName">Full Name <span class="req">*</span></label>
+              <input type="text" id="jtName" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="jtEmail">Email Address <span class="req">*</span></label>
+              <input type="email" id="jtEmail" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="jtPhone">Phone / WhatsApp Number <span class="req">*</span></label>
+              <input type="tel" id="jtPhone" name="phone" placeholder="+91 98XXXXXXXX" required>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="jtRole">Area of Interest / Engineering Track <span class="req">*</span></label>
+              <select id="jtRole" name="roleTitle" required>
+                <% joinData.tracks.forEach(function(track) { %>
+                  <option value="<%= track %>"><%= track %></option>
+                <% }); %>
+              </select>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="jtExperience">Years of Experience <span class="req">*</span></label>
+              <select id="jtExperience" name="experience" required>
+                <% joinData.experienceLevels.forEach(function(level) { %>
+                  <option value="<%= level %>"><%= level %></option>
+                <% }); %>
+              </select>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="jtCity">Current City / Location</label>
+              <input type="text" id="jtCity" name="city" placeholder="e.g., Bhopal, MP (or Remote)">
+            </div>
+
+            <div class="rid-car-field rid-car-field-full">
+              <label for="jtPortfolio">Portfolio / GitHub / LinkedIn Link</label>
+              <input type="url" id="jtPortfolio" name="portfolioUrl" placeholder="https://github.com/username or LinkedIn link">
+            </div>
+
+            <div class="rid-car-field rid-car-field-full">
+              <label for="jtResume">Upload Resume (PDF, DOC, DOCX &bull; Max 5 MB) <span class="req">*</span></label>
+              <label class="rid-car-upload-box" for="jtResume">
+                <input type="file" id="jtResume" name="resume" accept=".pdf,.doc,.docx" required>
+                <span class="rid-car-upload-btn">Choose Resume File</span>
+                <span class="rid-car-upload-status">PDF, DOC or DOCX (Required &bull; Max 5 MB)</span>
+              </label>
+            </div>
+
+            <div class="rid-car-field rid-car-field-full">
+              <label for="jtMessage">Key Skills, Tech Stack &amp; About Your Work <span class="req">*</span></label>
+              <textarea id="jtMessage" name="message" rows="4" placeholder="Share the technologies you work with, projects you have shipped, and how you want to contribute at RID Tech..." required></textarea>
+            </div>
+          </div>
+
+          <div class="rid-car-form-footer">
+            <button type="submit" class="rid-srv-mockup-btn rid-car-submit-btn" id="jtSubmitBtn">
+              <span>Submit Join Team Application</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/career-form.js"></script>
+<script>
+window.initRidCareerForm({
+  formId: 'joinTeamForm',
+  feedbackId: 'joinFormFeedback',
+  submitBtnId: 'jtSubmitBtn'
+});
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

@@ -1,0 +1,160 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="rid-services-page rid-ins-detail-page" id="main" role="main">
+
+  <!-- 1. TOP EVENT NEWS & EDITORIAL CONTENT -->
+  <section class="rid-ins-detail-hero" id="event-news-content">
+    <div class="rid-srvpage-container">
+      <a class="rid-ins-back-link" href="/insights/event-gallery">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back to Event &amp; Gallery</span>
+      </a>
+
+      <div class="rid-ins-detail-meta">
+        <span class="rid-ins-pill-accent"><%= event.tag %></span>
+        <span class="rid-ins-pill-muted"><%= event.date %></span>
+        <span class="rid-ins-pill-muted"><%= event.galleryImages.length %> Photos Included</span>
+      </div>
+
+      <h1 class="rid-ins-detail-title"><%= event.title %></h1>
+      <p class="rid-ins-detail-lead"><%= event.lead %></p>
+
+      <div class="rid-ins-story-grid">
+        <div class="rid-ins-story-paragraphs">
+          <% event.story.forEach(function(paragraph) { %>
+            <p><%= paragraph %></p>
+          <% }); %>
+        </div>
+
+        <aside class="rid-ins-highlights-box" aria-label="Event Highlights">
+          <h2>Key Highlights</h2>
+          <ul>
+            <% event.highlights.forEach(function(item) { %>
+              <li><%= item %></li>
+            <% }); %>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FULL PHOTO COLLECTION FOR THIS EVENT -->
+  <section class="rid-ins-gallery-section" id="event-all-photos" aria-label="All Event Photographs">
+    <div class="rid-srvpage-container">
+      <div class="rid-ins-gallery-grid" id="eventPhotosGrid">
+        <% event.galleryImages.forEach(function(photo, pIdx) { %>
+          <figure class="rid-ins-photo-card" data-photo-index="<%= pIdx %>" role="button" tabindex="0" aria-label="View full photo: <%= photo.caption %>">
+            <div class="rid-ins-photo-frame">
+              <img src="<%= photo.src %>" alt="<%= photo.caption %>" loading="<%= pIdx < 3 ? 'eager' : 'lazy' %>">
+              <span class="rid-ins-photo-idx">0<%= pIdx + 1 %></span>
+            </div>
+            <figcaption class="rid-ins-photo-caption"><%= photo.caption %></figcaption>
+          </figure>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX FOR FULL PHOTO INSPECTION -->
+  <div class="rid-srv-modal-backdrop" id="eventPhotoLightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="rid-ins-lightbox-dialog">
+      <button type="button" class="rid-srv-modal-close" id="lightboxClose" aria-label="Close photo view">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="rid-ins-lightbox-media">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+
+      <div class="rid-ins-lightbox-bar">
+        <p id="lightboxCaption"></p>
+        <div class="rid-srv-modal-nav">
+          <button type="button" class="rid-srv-modal-step" id="lightboxPrev">&larr; Prev</button>
+          <button type="button" class="rid-srv-modal-step" id="lightboxNext">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script id="eventPhotosPayload" type="application/json"><%- JSON.stringify(event.galleryImages) %></script>
+<script>
+(function () {
+  var payloadEl = document.getElementById('eventPhotosPayload');
+  var photos = [];
+  try { photos = JSON.parse(payloadEl ? payloadEl.textContent : '[]'); } catch (e) {}
+
+  var lightbox = document.getElementById('eventPhotoLightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var lbCap = document.getElementById('lightboxCaption');
+  var lbClose = document.getElementById('lightboxClose');
+  var lbPrev = document.getElementById('lightboxPrev');
+  var lbNext = document.getElementById('lightboxNext');
+  var currentIdx = 0;
+
+  function renderPhoto(idx) {
+    if (!photos.length) return;
+    currentIdx = (idx + photos.length) % photos.length;
+    lbImg.src = photos[currentIdx].src;
+    lbImg.alt = photos[currentIdx].caption;
+    lbCap.textContent = (currentIdx + 1) + ' / ' + photos.length + ' — ' + photos[currentIdx].caption;
+  }
+
+  function openLightbox(idx) {
+    if (!lightbox || !photos.length) return;
+    renderPhoto(idx);
+    lightbox.hidden = false;
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+  }
+
+  document.querySelectorAll('.rid-ins-photo-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      openLightbox(parseInt(card.getAttribute('data-photo-index'), 10) || 0);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(parseInt(card.getAttribute('data-photo-index'), 10) || 0);
+      }
+    });
+  });
+
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', function () { renderPhoto(currentIdx - 1); });
+  if (lbNext) lbNext.addEventListener('click', function () { renderPhoto(currentIdx + 1); });
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') renderPhoto(currentIdx - 1);
+    if (e.key === 'ArrowRight') renderPhoto(currentIdx + 1);
+  });
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

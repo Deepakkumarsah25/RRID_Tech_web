@@ -213,6 +213,22 @@
 
     if (!form) return;
 
+    // Pre-select service dropdown if linked with ?service= query parameter
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var requestedService = (params.get('service') || '').trim().toLowerCase();
+        var serviceSelect = document.getElementById('c-service');
+        if (requestedService && serviceSelect) {
+            var matchedOption = Array.from(serviceSelect.options).find(function(opt) {
+                var val = (opt.value || '').toLowerCase();
+                return val && (val === requestedService || val.indexOf(requestedService) !== -1 || requestedService.indexOf(val.split(' ')[0]) !== -1);
+            });
+            if (matchedOption) {
+                serviceSelect.value = matchedOption.value;
+            }
+        }
+    } catch (e) {}
+
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
 

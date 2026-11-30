@@ -1,0 +1,146 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="rid-services-page rid-ins-page" id="main" role="main">
+
+  <!-- 1. STICKY FULL-BLEED TECHNOLOGY BLOG HERO VIDEO (REDUCED OVERLAY TINT) -->
+  <section class="rid-srvpage-hero rid-ins-tech-hero" aria-label="Technology & Blog Hero Video">
+    <div class="rid-srvpage-hero-video-wrap" aria-hidden="true">
+      <video
+        class="rid-srvpage-hero-bg-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source src="<%= blogData.videoSrc %>" type="video/mp4">
+      </video>
+      <div class="rid-srvpage-hero-overlay"></div>
+    </div>
+
+    <div class="rid-srvpage-container">
+      <div class="rid-srvpage-hero-content">
+        <h1 class="rid-srvpage-hero-title"><%= blogData.heroTitle %></h1>
+        <p class="rid-srvpage-hero-sub"><%= blogData.heroSubtitle %></p>
+
+        <div class="rid-srvpage-hero-actions">
+          <a class="rid-srvpage-hero-cta" href="/contact#query-form">
+            <span>Discuss the Project</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CURTAIN SCROLL SHEET: OVERVIEW + METRICS BAND + BLOG VIDEO CARDS -> FOOTER -->
+  <div class="rid-srvpage-scroll-sheet">
+
+    <!-- OVERVIEW + METRICS BAND -->
+    <section class="rid-srvpage-overview-band" id="technology-blog-overview" aria-label="Technology & Blog Overview">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvpage-ov-grid">
+          <div class="rid-srvpage-ov-copy">
+            <span class="rid-srvpage-eyebrow"><%= blogData.overview.eyebrow %></span>
+            <h2><%= blogData.overview.headline %></h2>
+            <p class="rid-srvpage-ov-lead"><%= blogData.overview.lead %></p>
+            <p class="rid-srvpage-ov-sub"><%= blogData.overview.sublead %></p>
+          </div>
+
+          <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Delivery Metrics">
+            <% (overviewStats || []).forEach(function(stat) { %>
+              <div class="rid-srvpage-metric-box" role="listitem">
+                <div class="rid-srvpage-metric-num"><%= stat.number %></div>
+                <div class="rid-srvpage-metric-lbl"><%= stat.label %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rid-srvd-section" id="technology-blog-cards" aria-label="Technology Blog Video Cards">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvd-grid">
+          <% blogData.items.forEach(function(item, idx) { %>
+            <article class="rid-srv-mockup-card rid-srv-reveal" style="--reveal-delay: <%= (idx % 3) * 70 %>ms">
+              <a class="rid-srv-mockup-frame" href="/insights/technology-blog/<%= item.slug %>" aria-label="Play video blog: <%= item.title %>">
+                <img
+                  src="<%= item.coverImage %>"
+                  alt="<%= item.title %>"
+                  class="rid-srv-mockup-img"
+                  loading="<%= idx < 3 ? 'eager' : 'lazy' %>"
+                >
+                <span class="rid-srv-mockup-badge"><%= item.tag %></span>
+                <span class="rid-ins-play-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                  </svg>
+                </span>
+              </a>
+
+              <div class="rid-srv-mockup-body">
+                <div class="rid-srv-mockup-header">
+                  <div class="rid-srv-mockup-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </div>
+                  <h3 class="rid-srv-mockup-title"><%= item.title %></h3>
+                </div>
+
+                <p class="rid-srv-mockup-desc"><%= item.shortDesc %></p>
+
+                <a class="rid-srv-mockup-btn" href="/insights/technology-blog/<%= item.slug %>">
+                  <span>Watch Blog Video</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.rid-srv-mockup-card'));
+  cards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(function (card) { io.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('is-revealed'); });
+  }
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
