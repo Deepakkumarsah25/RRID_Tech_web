@@ -75,6 +75,16 @@
     );
 }
 
+/* Balanced dark-navy theme tint on Services video hero */
+.rid-srv-section-hero .rid-srvpage-hero-overlay {
+    background: linear-gradient(
+        125deg,
+        rgba(5, 13, 38, 0.64) 0%,
+        rgba(7, 27, 66, 0.48) 55%,
+        rgba(14, 42, 108, 0.32) 100%
+    );
+}
+
 .rid-srvpage-hero-title,
 .rid-srvpage-hero-sub {
     text-shadow: 0 2px 18px rgba(3, 10, 26, 0.58);
