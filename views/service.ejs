@@ -1,0 +1,145 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<div class="rid-srv-page">
+    <!-- 1. UNIFIED HERO BANNER WITH CONSTELLATION ANIMATION -->
+    <section class="rid-srv-hero rid-contact-hero">
+        <div class="rid-hero-bg-layer" aria-hidden="true">
+            <div class="rid-hero-grid-mesh"></div>
+            <div class="rid-hero-orb rid-hero-orb-1"></div>
+            <div class="rid-hero-orb rid-hero-orb-2"></div>
+            <div class="rid-hero-orb rid-hero-orb-3"></div>
+            <canvas class="rid-hero-canvas"></canvas>
+        </div>
+
+        <div class="rid-srv-hero-inner">
+            <h1 class="rid-srv-title"><%= service.title %></h1>
+
+            <!-- Quick-Jump Pills for Every Sub-Service -->
+            <div class="rid-srv-jump-bar" aria-label="Jump to technology section">
+                <% service.subServices.forEach(function(sub) { %>
+                    <a href="#<%= sub.id %>" class="rid-srv-jump-pill">
+                        <span><%= sub.name %></span>
+                    </a>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. DETAILED SUB-SERVICE SECTIONS -->
+    <main class="rid-srv-main">
+        <div class="rid-srv-section-intro">
+            <h2>Technologies &amp; Capabilities in <%= service.title %></h2>
+            <p>Explore complete project deliverables, timelines, and requirements for each technology stack we engineer.</p>
+        </div>
+
+        <div class="rid-srv-list">
+            <% service.subServices.forEach(function(sub) { %>
+                <article class="rid-srv-card" id="<%= sub.id %>">
+                    <!-- Left: Tech Details & Overview -->
+                    <div class="rid-srv-card-left">
+                        <div class="rid-srv-card-head">
+                            <div class="rid-srv-tech-icon">
+                                <% if (sub.fallbackIcon) { %>
+                                    <i class="bi <%= sub.fallbackIcon %>"></i>
+                                <% } else { %>
+                                    <img src="<%= sub.iconUrl %>" alt="<%= sub.name %>" loading="lazy" />
+                                <% } %>
+                            </div>
+                            <div class="rid-srv-card-titles">
+                                <h3><%= sub.name %></h3>
+                                <div class="rid-srv-meta-tags">
+                                    <span class="rid-srv-type-tag"><%= sub.type %></span>
+                                    <span class="rid-srv-time-tag">⏱ <%= sub.timeline %></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="rid-srv-card-tagline"><%= sub.tagline %></p>
+                        <p class="rid-srv-card-desc"><%= sub.description %></p>
+
+                        <div class="rid-srv-ideal-box">
+                            <strong>Ideal For:</strong> <%= sub.idealFor %>
+                        </div>
+                    </div>
+
+                    <!-- Right: Deliverables & Direct Project Actions -->
+                    <div class="rid-srv-scope-box">
+                        <div>
+                            <h4>What's Included in Your Project</h4>
+                            <ul class="rid-srv-deliverables">
+                                <% sub.deliverables.forEach(function(item) { %>
+                                    <li>
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                        <span><%= item %></span>
+                                    </li>
+                                <% }); %>
+                            </ul>
+                        </div>
+
+                        <div class="rid-srv-card-actions">
+                            <a href="/contact?service=<%= encodeURIComponent(service.title + ' - ' + sub.name) %>" class="rid-srv-btn-primary">
+                                <span>Start <%= sub.name %> Project</span>
+                                <span>&rarr;</span>
+                            </a>
+                            <a href="https://wa.me/918240740018?text=<%= encodeURIComponent('Hello RID Tech, I want to discuss a ' + service.title + ' (' + sub.name + ') project.') %>" target="_blank" rel="noopener noreferrer" class="rid-srv-btn-wa">
+                                <i class="bi bi-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            <% }); %>
+        </div>
+
+        <!-- 3. EXPLORE OTHER SERVICES -->
+        <section class="rid-srv-other-wrap">
+            <h3>Explore Our Other Engineering Services</h3>
+            <div class="rid-srv-other-grid">
+                <% allServices.forEach(function(other) { if (other.slug !== service.slug) { %>
+                    <a href="/services/<%= other.slug %>" class="rid-srv-other-card">
+                        <div class="rid-srv-other-icon">
+                            <i class="bi <%= other.icon %>"></i>
+                        </div>
+                        <div>
+                            <strong><%= other.title %></strong>
+                            <span><%= other.subServices.length %> Specialized Solutions &rarr;</span>
+                        </div>
+                    </a>
+                <% } }); %>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+(function() {
+    function scrollToActiveHash() {
+        var hash = window.location.hash;
+        if (!hash || hash.length < 2) return;
+        var target = document.getElementById(hash.substring(1));
+        if (!target) return;
+
+        setTimeout(function() {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelectorAll('.rid-srv-card.rid-srv-active-target').forEach(function(el) {
+                el.classList.remove('rid-srv-active-target');
+            });
+            target.classList.add('rid-srv-active-target');
+        }, 120);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scrollToActiveHash);
+    } else {
+        scrollToActiveHash();
+    }
+    window.addEventListener('hashchange', scrollToActiveHash);
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
