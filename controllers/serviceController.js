@@ -1,26 +1,33 @@
 /**
  * serviceController.js
- * Controller for rendering each of the 7 dedicated Service pages with deep-linked sub-services.
+ * Controller for rendering the dedicated /services overview and /services/:slug detail pages.
  */
 
-const serviceModel = require('../models/serviceModel');
 const siteModel = require('../models/siteModel');
+const serviceModel = require('../models/serviceModel');
 
 const serviceController = {
-    renderService: (req, res, next) => {
-        const slug = req.params.slug;
-        const service = serviceModel.getServiceBySlug(slug);
-
-        if (!service) {
-            return next();
-        }
-
-        res.render('service', {
+    renderServices: (req, res) => {
+        res.render('services', {
             page: 'services',
-            pageTitle: `${service.title} | RID Tech Pvt Ltd`,
+            pageTitle: 'Our Services | RID Tech Pvt Ltd - Software Engineering & Digital Solutions',
             site: siteModel,
-            service: service,
-            allServices: serviceModel.getAllServices()
+            servicesData: serviceModel
+        });
+    },
+
+    renderServiceDetail: (req, res) => {
+        const match = serviceModel.findBySlug(req.params.slug);
+        if (!match) {
+            return res.redirect('/services');
+        }
+        res.render('service-detail', {
+            page: 'services',
+            pageTitle: `${match.service.title} | RID Tech Pvt Ltd Services`,
+            site: siteModel,
+            category: match.category,
+            service: match.service,
+            overviewStats: serviceModel.overviewStats
         });
     }
 };

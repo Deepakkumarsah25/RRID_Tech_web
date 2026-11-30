@@ -26,9 +26,9 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
-// Body parser middleware for forms and JSON
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
+// Body parser middleware for forms and JSON (supports base64 resume uploads up to 10MB payload)
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: '10mb' }));
 
 // API health endpoint showing MongoDB connection status
 app.get('/api/health', (req, res) => {

@@ -1,0 +1,201 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<%
+  const indIcons = {
+    heartPulse: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+    graduationCap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    shoppingBag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    landmark: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+    sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'
+  };
+%>
+
+<main class="rid-services-page" id="main" role="main">
+
+  <!-- 1. STICKY FULL-BLEED INDUSTRY VIDEO HERO (CURTAIN SCROLL) -->
+  <section class="rid-srvpage-hero" aria-label="Industries Hero Video">
+    <div class="rid-srvpage-hero-video-wrap" aria-hidden="true">
+      <video
+        class="rid-srvpage-hero-bg-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source src="/assets/videos/industryvideo.mp4" type="video/mp4">
+      </video>
+      <div class="rid-srvpage-hero-overlay"></div>
+    </div>
+
+    <div class="rid-srvpage-container">
+      <div class="rid-srvpage-hero-content">
+        <h1 class="rid-srvpage-hero-title">
+          Industry-Focused <span class="rid-srvpage-accent">Software Engineering</span> &amp; Digital Platforms
+        </h1>
+        <p class="rid-srvpage-hero-sub"><%= industriesData.hero.subtitle %></p>
+
+        <div class="rid-srvpage-hero-actions">
+          <a class="rid-srvpage-hero-cta" href="/contact#query-form">
+            <span>Discuss the Project</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SCROLL SHEET (SLIDES SMOOTHLY OVER HERO VIDEO) -->
+  <div class="rid-srvpage-scroll-sheet">
+
+    <!-- OVERVIEW + METRICS BAND -->
+    <section class="rid-srvpage-overview-band" id="industries-overview">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvpage-ov-grid">
+          <div class="rid-srvpage-ov-copy">
+            <span class="rid-srvpage-eyebrow"><%= industriesData.overview.eyebrow %></span>
+            <h2><%= industriesData.overview.headline %></h2>
+            <p class="rid-srvpage-ov-lead"><%= industriesData.overview.lead %></p>
+            <p class="rid-srvpage-ov-sub"><%= industriesData.overview.sublead %></p>
+          </div>
+
+          <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Delivery Metrics">
+            <% (industriesData.overviewStats || []).forEach(function(stat) { %>
+              <div class="rid-srvpage-metric-box" role="listitem">
+                <div class="rid-srvpage-metric-num"><%= stat.number %></div>
+                <div class="rid-srvpage-metric-lbl"><%= stat.label %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED MOCKUP CARD SECTIONS PER SECTOR CATEGORY -->
+    <% industriesData.categories.forEach(function(cat) { %>
+      <section class="rid-srvpage-section rid-srvpage-theme-<%= cat.theme %>" id="<%= cat.id %>" data-category-section="<%= cat.id %>">
+        <div class="rid-srvpage-container">
+          <header class="rid-srvpage-sec-head">
+            <span class="rid-srvpage-sec-eyebrow"><%= cat.eyebrow %></span>
+            <h2 class="rid-srvpage-sec-title"><%= cat.title %></h2>
+            <p class="rid-srvpage-sec-sub"><%= cat.subtitle %></p>
+          </header>
+
+          <div class="rid-srvpage-cards-grid rid-srvpage-cols-<%= cat.columnsDesktop %>">
+            <% cat.items.forEach(function(item, itemIdx) { %>
+              <article
+                class="rid-srv-mockup-card rid-srv-reveal"
+                id="<%= item.slug %>"
+                style="--reveal-delay: <%= (itemIdx % 3) * 70 %>ms"
+              >
+                <a class="rid-srv-mockup-frame" href="<%= item.ctaHref %>" aria-label="Explore <%= item.title %>">
+                  <img
+                    src="<%= item.previewImage %>"
+                    alt="<%= item.title %> — RID Tech Preview"
+                    class="rid-srv-mockup-img"
+                    loading="lazy"
+                  >
+                  <span class="rid-srv-mockup-badge"><%= cat.title %></span>
+                  <span class="rid-srv-mockup-num"><%= cat.index %>.<%= itemIdx + 1 %></span>
+                </a>
+
+                <div class="rid-srv-mockup-body">
+                  <div class="rid-srv-mockup-header">
+                    <div class="rid-srv-mockup-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- indIcons[item.icon] || indIcons.code %></svg>
+                    </div>
+                    <h3 class="rid-srv-mockup-title"><%= item.title %></h3>
+                  </div>
+
+                  <p class="rid-srv-mockup-desc"><%= item.desc %></p>
+
+                  <div class="rid-srv-tech-pills">
+                    <% item.tags.forEach(function(tag) { %>
+                      <span class="rid-srv-tech-pill"><%= tag %></span>
+                    <% }); %>
+                  </div>
+
+                  <a class="rid-srv-mockup-btn" href="<%= item.ctaHref %>">
+                    <span><%= item.ctaText %></span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        </div>
+      </section>
+    <% }); %>
+
+    <!-- FINAL CONSULTATION CTA -->
+    <section class="rid-srvpage-cta-section" id="industries-cta">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvpage-cta-box">
+          <div class="rid-srvpage-cta-copy">
+            <span class="rid-srvpage-eyebrow">TAILORED SECTOR ARCHITECTURE</span>
+            <h2>Building a Platform for Healthcare, Education, Retail, Finance or Agriculture?</h2>
+            <p>Connect directly with our Bhopal engineering team to scope architecture, timelines, and delivery milestones tailored to your industry.</p>
+          </div>
+          <div class="rid-srvpage-cta-actions">
+            <a class="rid-srvpage-cta-primary" href="/contact#query-form">
+              <span>Request Consultation</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a class="rid-srvpage-cta-secondary" href="/projects">
+              <span>View Portfolio</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.rid-srv-mockup-card'));
+
+  // Interactive cursor spotlight & staggered scroll reveal
+  cards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(function (card) { io.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('is-revealed'); });
+  }
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

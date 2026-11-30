@@ -1,0 +1,206 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="rid-services-page rid-car-page" id="main" role="main">
+
+  <!-- 1. TOP ROLE / INTERNSHIP HEADER -->
+  <section class="rid-ins-detail-hero">
+    <div class="rid-srvpage-container">
+      <a class="rid-ins-back-link" href="<%= backHref %>">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span><%= backLabel %></span>
+      </a>
+
+      <div class="rid-ins-detail-meta">
+        <span class="rid-ins-pill-accent"><%= item.badge %></span>
+        <span class="rid-ins-pill-muted"><%= item.department %></span>
+        <span class="rid-ins-pill-muted"><%= item.location %></span>
+        <span class="rid-ins-pill-muted"><%= kind === 'opening' ? ('Experience: ' + item.experience) : ('Duration: ' + item.duration) %></span>
+      </div>
+
+      <h1 class="rid-ins-detail-title"><%= item.title %></h1>
+      <p class="rid-ins-detail-lead"><%= item.about %></p>
+    </div>
+  </section>
+
+  <!-- 2. REQUIRED SKILLS & DETAILS + APPLY TRIGGER -->
+  <section class="rid-car-skills-section" id="role-skills-section">
+    <div class="rid-srvpage-container">
+      <div class="rid-car-skills-grid">
+        <div class="rid-car-detail-box">
+          <span class="rid-srvpage-sec-eyebrow">REQUIRED SKILLS &amp; QUALIFICATIONS</span>
+          <h2>What Skills You Should Have</h2>
+          <ul class="rid-car-checklist">
+            <% item.requiredSkills.forEach(function(skill) { %>
+              <li><%= skill %></li>
+            <% }); %>
+          </ul>
+        </div>
+
+        <div class="rid-car-detail-box">
+          <span class="rid-srvpage-sec-eyebrow"><%= kind === 'opening' ? 'ROLE RESPONSIBILITIES' : 'WHAT YOU WILL LEARN & BUILD' %></span>
+          <h2><%= kind === 'opening' ? 'Day-to-Day Ownership' : 'Mentorship & Outcomes' %></h2>
+          <ul class="rid-car-checklist">
+            <% (kind === 'opening' ? item.responsibilities : item.learningOutcomes).forEach(function(point) { %>
+              <li><%= point %></li>
+            <% }); %>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PROMINENT APPLY CTA BELOW SKILLS -->
+      <div class="rid-car-apply-cta-bar">
+        <div>
+          <h3>Ready to apply for <%= item.title %>?</h3>
+          <p><%= kind === 'opening' ? 'Click Apply Now to open the application form and submit your details and experience.' : 'Click Apply Now to open the internship application form and submit your academic and project details.' %></p>
+        </div>
+        <button type="button" class="rid-srv-mockup-btn rid-car-open-apply-btn" id="openApplyFormBtn" aria-expanded="false" aria-controls="careerApplySection">
+          <span><%= kind === 'opening' ? 'Apply for This Job' : 'Apply for This Internship' %></span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DEDICATED APPLICATION FORM (OPENS ON CLICKING APPLY) -->
+  <section class="rid-car-form-section" id="careerApplySection" hidden>
+    <div class="rid-srvpage-container">
+      <div class="rid-car-form-card">
+        <div class="rid-car-form-head">
+          <span class="rid-srvpage-sec-eyebrow"><%= kind === 'opening' ? 'JOB APPLICATION FORM' : 'INTERNSHIP APPLICATION FORM' %></span>
+          <h2>Apply for <%= item.title %></h2>
+          <p><%= kind === 'opening' ? 'Fill in your personal details, relevant work experience, and portfolio links to apply for this position.' : 'Fill in your personal details, college information, and preferred duration to apply for this internship program.' %></p>
+        </div>
+
+        <div class="rid-car-feedback" id="careerAppFeedback" hidden role="status" aria-live="polite"></div>
+
+        <form class="rid-car-form" id="careerRoleForm" novalidate>
+          <input type="hidden" name="applicationType" value="<%= kind === 'opening' ? 'job_opening' : 'internship' %>">
+          <input type="hidden" name="roleTitle" value="<%= item.title %>">
+
+          <div class="rid-car-form-grid">
+            <div class="rid-car-field">
+              <label for="appName">Full Name <span class="req">*</span></label>
+              <input type="text" id="appName" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="appEmail">Email Address <span class="req">*</span></label>
+              <input type="email" id="appEmail" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="appPhone">Phone / WhatsApp Number <span class="req">*</span></label>
+              <input type="tel" id="appPhone" name="phone" placeholder="+91 98XXXXXXXX" required>
+            </div>
+
+            <div class="rid-car-field">
+              <label for="appCity">Current City</label>
+              <input type="text" id="appCity" name="city" placeholder="e.g., Bhopal, MP">
+            </div>
+
+            <% if (kind === 'opening') { %>
+              <div class="rid-car-field">
+                <label for="appExperience">Total Work Experience <span class="req">*</span></label>
+                <select id="appExperience" name="experience" required>
+                  <option value="">Select experience level...</option>
+                  <option value="0 - 1 Year">0 - 1 Year</option>
+                  <option value="1 - 2 Years">1 - 2 Years</option>
+                  <option value="2 - 4 Years">2 - 4 Years</option>
+                  <option value="4+ Years">4+ Years</option>
+                </select>
+              </div>
+
+              <div class="rid-car-field">
+                <label for="appCompany">Current / Previous Company &amp; Role</label>
+                <input type="text" id="appCompany" name="currentCompany" placeholder="Company name & designation (or Freelance)">
+              </div>
+            <% } else { %>
+              <div class="rid-car-field">
+                <label for="appCollege">College / University &amp; Course <span class="req">*</span></label>
+                <input type="text" id="appCollege" name="college" placeholder="e.g., B.Tech CS, 6th Sem / Graduate" required>
+              </div>
+
+              <div class="rid-car-field">
+                <label for="appDuration">Preferred Internship Duration</label>
+                <select id="appDuration" name="duration">
+                  <option value="2 Months">2 Months</option>
+                  <option value="3 Months" selected>3 Months</option>
+                  <option value="6 Months">6 Months</option>
+                </select>
+              </div>
+            <% } %>
+
+            <div class="rid-car-field rid-car-field-full">
+              <label for="appPortfolio"><%= kind === 'opening' ? 'Portfolio / GitHub / LinkedIn Link' : 'GitHub / Project Demo Link (Optional)' %></label>
+              <input type="url" id="appPortfolio" name="portfolioUrl" placeholder="https://github.com/username or portfolio link">
+            </div>
+
+            <div class="rid-car-field rid-car-field-full">
+              <label for="appResume">Upload Resume (PDF, DOC, DOCX &bull; Max 5 MB) <span class="req">*</span></label>
+              <label class="rid-car-upload-box" for="appResume">
+                <input type="file" id="appResume" name="resume" accept=".pdf,.doc,.docx" required>
+                <span class="rid-car-upload-btn">Choose Resume File</span>
+                <span class="rid-car-upload-status">PDF, DOC or DOCX (Required &bull; Max 5 MB)</span>
+              </label>
+            </div>
+
+            <div class="rid-car-field rid-car-field-full">
+              <label for="appMessage"><%= kind === 'opening' ? 'Relevant Skills, Projects & Experience Summary' : 'Why Do You Want to Join This Internship?' %> <span class="req">*</span></label>
+              <textarea id="appMessage" name="message" rows="4" placeholder="<%= kind === 'opening' ? 'Briefly describe your hands-on skills, shipped projects, and availability...' : 'Tell us what fundamentals you know and what skills you want to build during this internship...' %>" required></textarea>
+            </div>
+          </div>
+
+          <div class="rid-car-form-footer">
+            <button type="submit" class="rid-srv-mockup-btn rid-car-submit-btn" id="appSubmitBtn">
+              <span><%= kind === 'opening' ? 'Submit Job Application' : 'Submit Internship Application' %></span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/career-form.js"></script>
+<script>
+(function () {
+  var openBtn = document.getElementById('openApplyFormBtn');
+  var applySection = document.getElementById('careerApplySection');
+  var nameInput = document.getElementById('appName');
+
+  if (openBtn && applySection) {
+    openBtn.addEventListener('click', function () {
+      applySection.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      applySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () {
+        if (nameInput) nameInput.focus();
+      }, 350);
+    });
+  }
+
+  window.initRidCareerForm({
+    formId: 'careerRoleForm',
+    feedbackId: 'careerAppFeedback',
+    submitBtnId: 'appSubmitBtn'
+  });
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

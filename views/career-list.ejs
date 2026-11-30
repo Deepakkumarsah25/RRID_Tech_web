@@ -1,0 +1,172 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<%
+  const carIcons = {
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    palette: '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+    bot: '<rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    trendingUp: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    server: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>',
+    megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>'
+  };
+%>
+
+<main class="rid-services-page rid-car-page" id="main" role="main">
+
+  <!-- 1. STICKY STUDIO ENGINEERING VIDEO HERO -->
+  <section class="rid-srvpage-hero" aria-label="<%= heroTitle %>">
+    <div class="rid-srvpage-hero-video-wrap" aria-hidden="true">
+      <video
+        class="rid-srvpage-hero-bg-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source src="/assets/videos/engineers-studio.mp4" type="video/mp4">
+      </video>
+      <div class="rid-srvpage-hero-overlay"></div>
+    </div>
+
+    <div class="rid-srvpage-container">
+      <div class="rid-srvpage-hero-content">
+        <h1 class="rid-srvpage-hero-title"><%= heroTitle %></h1>
+        <p class="rid-srvpage-hero-sub"><%= heroSubtitle %></p>
+
+        <div class="rid-srvpage-hero-actions">
+          <a class="rid-srvpage-hero-cta" href="#career-roles-grid">
+            <span>Browse Open Roles</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SCROLL SHEET: OVERVIEW BAND + ROLE CARDS -->
+  <div class="rid-srvpage-scroll-sheet">
+
+    <!-- OVERVIEW + METRICS BAND -->
+    <section class="rid-srvpage-overview-band" id="career-overview">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvpage-ov-grid">
+          <div class="rid-srvpage-ov-copy">
+            <span class="rid-srvpage-eyebrow"><%= overviewEyebrow %></span>
+            <h2><%= overviewHeadline %></h2>
+            <p class="rid-srvpage-ov-lead"><%= overviewLead %></p>
+            <p class="rid-srvpage-ov-sub"><%= overviewSublead %></p>
+          </div>
+
+          <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Delivery Metrics">
+            <% (overviewStats || []).forEach(function(stat) { %>
+              <div class="rid-srvpage-metric-box" role="listitem">
+                <div class="rid-srvpage-metric-num"><%= stat.number %></div>
+                <div class="rid-srvpage-metric-lbl"><%= stat.label %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE ROLES CARDS GRID -->
+    <section class="rid-srvd-section" id="career-roles-grid" aria-label="<%= heroTitle %> Roles">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvd-grid">
+          <% items.forEach(function(item, idx) { %>
+            <article class="rid-srv-mockup-card rid-srv-reveal" style="--reveal-delay: <%= (idx % 3) * 70 %>ms">
+              <a class="rid-srv-mockup-frame" href="<%= baseHref %>/<%= item.slug %>" aria-label="View required skills for <%= item.title %>">
+                <img
+                  src="<%= item.previewImage %>"
+                  alt="<%= item.title %>"
+                  class="rid-srv-mockup-img"
+                  loading="<%= idx < 3 ? 'eager' : 'lazy' %>"
+                >
+                <span class="rid-srv-mockup-badge"><%= item.department %></span>
+                <span class="rid-srv-mockup-num"><%= item.experience || item.duration %></span>
+              </a>
+
+              <div class="rid-srv-mockup-body">
+                <div class="rid-srv-mockup-header">
+                  <div class="rid-srv-mockup-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- carIcons[item.icon] || carIcons.code %></svg>
+                  </div>
+                  <h3 class="rid-srv-mockup-title"><%= item.title %></h3>
+                </div>
+
+                <p class="rid-srv-mockup-desc"><%= item.shortDesc %></p>
+
+                <div class="rid-srv-tech-pills">
+                  <% item.tags.forEach(function(tag) { %>
+                    <span class="rid-srv-tech-pill"><%= tag %></span>
+                  <% }); %>
+                </div>
+
+                <a class="rid-srv-mockup-btn" href="<%= baseHref %>/<%= item.slug %>">
+                  <span><%= ctaLabel %></span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<script>
+(function () {
+  document.querySelectorAll('a[href="#career-roles-grid"]').forEach(function (lnk) {
+    lnk.addEventListener('click', function (e) {
+      var target = document.getElementById('career-roles-grid');
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.rid-srv-mockup-card'));
+  cards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(function (card) { io.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('is-revealed'); });
+  }
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

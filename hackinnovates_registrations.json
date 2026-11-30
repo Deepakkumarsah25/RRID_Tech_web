@@ -1,0 +1,27 @@
+[
+  {
+    "id": "HACK-1796038899900",
+    "teamName": "lkjh",
+    "leader": {
+      "name": "pooja",
+      "rollNo": "21125555555",
+      "email": "pooja@gmail.com",
+      "phone": "9279554156"
+    },
+    "members": [
+      {
+        "name": "sdsfwew",
+        "rollNo": "3243243242"
+      },
+      {
+        "name": "dwrewq",
+        "rollNo": "3e242342"
+      }
+    ],
+    "selectedIdea": "12. Disaster SOS Geo-Beacon & Rescue Coordinator",
+    "college": "ppt",
+    "approachNote": "sdade",
+    "termsAccepted": true,
+    "createdAt": "2026-11-30T11:41:39.900Z"
+  }
+]
