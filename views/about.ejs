@@ -6,19 +6,25 @@
 
 <main class="rid-about-page" id="main" role="main">
 
-    <!-- 1. HIGH-TECH SPLIT HERO WITH UNIFIED AMBIENT CONSTELLATION ANIMATION -->
+    <!-- 1. HERO BANNER WITH BACKGROUND VIDEO -->
     <section class="rid-ab-hero-section">
-        <div class="rid-hero-bg-layer" aria-hidden="true">
-            <div class="rid-hero-grid-mesh"></div>
-            <div class="rid-hero-orb rid-hero-orb-1"></div>
-            <div class="rid-hero-orb rid-hero-orb-2"></div>
-            <div class="rid-hero-orb rid-hero-orb-3"></div>
-            <canvas class="rid-hero-canvas"></canvas>
+        <div class="rid-ab-hero-video-wrap" aria-hidden="true">
+            <video
+                class="rid-ab-hero-bg-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+            >
+                <source src="/assets/videos/video.mp4" type="video/mp4">
+            </video>
+            <div class="rid-ab-hero-video-overlay"></div>
         </div>
 
         <div class="rid-ab-container">
-            <div class="rid-ab-hero-split">
-                <!-- Left: Hero Headline & Value Proposition -->
+            <div class="rid-ab-hero-split rid-ab-hero-single">
+                <!-- Hero Headline -->
                 <div class="rid-ab-hero-copy">
                     <% if (about.hero.badge) { %>
                     <div class="rid-ab-pill-badge">
@@ -31,37 +37,42 @@
                         Architecting Scalable Software &amp; <span class="rid-ab-gradient-text">Transformative Products</span>
                     </h1>
                 </div>
+            </div>
+        </div>
+    </section>
 
-                <!-- Right: High-Tech Engineering Showcase Visual (Seamlessly Merged) -->
-                <div class="rid-ab-hero-visual">
-                    <div class="rid-ab-hero-img-card">
-                        <div class="rid-ab-hero-img-inner">
-                            <img 
-                                src="/assets/images/about-hero-engineers.jpg" 
-                                alt="RID Tech Software Engineering Team" 
-                                class="rid-ab-hero-img"
-                                loading="eager"
-                            />
-                            <div class="rid-ab-hero-img-overlay">
-                                <div class="rid-ab-hero-tag-pill">
-                                    <span class="rid-ab-hero-tag-dot"></span>
-                                    <span>INNOVATION STUDIO &bull; BHOPAL, MP</span>
-                                </div>
-                                <div class="rid-ab-hero-caption">
-                                    <h4>High-Velocity Engineering Squad</h4>
-                                    <p>Architecting scalable enterprise cloud systems &amp; digital products</p>
-                                </div>
-                            </div>
+    <div class="rid-ab-scroll-sheet">
+    <!-- 2. TCS-INSPIRED CORPORATE OVERVIEW & STUDIO ENGINEERING SHOWCASE -->
+    <section class="rid-ab-overview-band" id="company-overview">
+        <div class="rid-ab-container">
+            <div class="rid-ab-tcs-intro-grid">
+                <div class="rid-ab-tcs-narrative">
+                    <span class="rid-ab-tcs-eyebrow"><%= about.story.badge %> &bull; RID TECH PVT. LTD.</span>
+                    <h2 class="rid-ab-tcs-headline"><%= about.story.heading %></h2>
+                    <p class="rid-ab-tcs-lead"><%= about.story.paragraphs[0] %></p>
+                    <p class="rid-ab-tcs-sublead"><%= about.story.paragraphs[2] %></p>
+                </div>
+
+                <div class="rid-ab-tcs-metrics" aria-label="Company Impact Metrics">
+                    <% about.hero.stats.forEach(function(st) { %>
+                        <div class="rid-ab-tcs-metric-card">
+                            <span class="rid-ab-tcs-metric-num"><%= st.number %></span>
+                            <span class="rid-ab-tcs-metric-label"><%= st.label %></span>
                         </div>
-                    </div>
+                    <% }); %>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 2. STUDIO & CULTURE SHOWCASE (LEFT: HIGH-TECH VIDEO, RIGHT: ENGINEERING DETAILS) -->
     <section class="rid-ab-studio-section" id="studio-engineering">
         <div class="rid-ab-container">
+            <div class="rid-ab-tcs-section-head">
+                <span class="rid-ab-tcs-kicker"><%= about.videoShowcase.badge %></span>
+                <h2 class="rid-ab-studio-heading"><%= about.videoShowcase.heading %></h2>
+                <p class="rid-ab-studio-desc"><%= about.videoShowcase.subtitle %></p>
+            </div>
+
             <div class="rid-ab-studio-grid">
                 <!-- Left Column: Video Showcase Player -->
                 <div class="rid-ab-studio-media-col">
@@ -108,30 +119,85 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Engineering Details & Core Pillars -->
+                <!-- Right Column: TCS-Style Editorial Tabbed Company & Engineering Panel -->
                 <div class="rid-ab-studio-info-col">
-                    <h2 class="rid-ab-studio-heading"><%= about.videoShowcase.heading %></h2>
-                    <p class="rid-ab-studio-desc"><%= about.videoShowcase.subtitle %></p>
+                    <div class="rid-ab-tcs-tabs" role="tablist" aria-label="Company & Engineering Overview">
+                        <button type="button" class="rid-ab-tcs-tab is-active" role="tab" aria-selected="true" aria-controls="rid-tcs-panel-eng" data-ab-tab="eng">
+                            Engineering Standards
+                        </button>
+                        <button type="button" class="rid-ab-tcs-tab" role="tab" aria-selected="false" aria-controls="rid-tcs-panel-company" data-ab-tab="company">
+                            About Our Company
+                        </button>
+                        <button type="button" class="rid-ab-tcs-tab" role="tab" aria-selected="false" aria-controls="rid-tcs-panel-purpose" data-ab-tab="purpose">
+                            Mission &amp; Vision
+                        </button>
+                    </div>
 
-                    <!-- Key Engineering Pillars -->
-                    <div class="rid-ab-studio-pillars">
-                        <% about.videoShowcase.features.forEach(function(feat, idx) { %>
-                            <div class="rid-ab-pillar-item">
-                                <div class="rid-ab-pillar-icon-wrap">
-                                    <% if (idx === 0) { %>
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                                    <% } else if (idx === 1) { %>
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                                    <% } else { %>
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-                                    <% } %>
+                    <!-- Tab 1: Engineering Pillars -->
+                    <div class="rid-ab-tcs-panel is-active" id="rid-tcs-panel-eng" role="tabpanel">
+                        <div class="rid-ab-studio-pillars">
+                            <% about.videoShowcase.features.forEach(function(feat, idx) { %>
+                                <div class="rid-ab-pillar-item">
+                                    <div class="rid-ab-pillar-icon-wrap">
+                                        <% if (idx === 0) { %>
+                                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                        <% } else if (idx === 1) { %>
+                                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                                        <% } else { %>
+                                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                                        <% } %>
+                                    </div>
+                                    <div class="rid-ab-pillar-body">
+                                        <h4><%= feat.title %></h4>
+                                        <p><%= feat.desc %></p>
+                                    </div>
                                 </div>
+                            <% }); %>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Company Identity & Highlights -->
+                    <div class="rid-ab-tcs-panel" id="rid-tcs-panel-company" role="tabpanel" hidden>
+                        <div class="rid-ab-studio-pillars">
+                            <% about.story.highlights.forEach(function(hl) { %>
+                                <div class="rid-ab-pillar-item">
+                                    <div class="rid-ab-pillar-icon-wrap rid-ab-pillar-emoji"><%= hl.icon %></div>
+                                    <div class="rid-ab-pillar-body">
+                                        <h4><%= hl.title %></h4>
+                                        <p><%= hl.desc %></p>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Mission & Vision -->
+                    <div class="rid-ab-tcs-panel" id="rid-tcs-panel-purpose" role="tabpanel" hidden>
+                        <div class="rid-ab-studio-pillars">
+                            <div class="rid-ab-pillar-item">
+                                <div class="rid-ab-pillar-icon-wrap rid-ab-pillar-emoji"><%= about.missionVision.mission.icon %></div>
                                 <div class="rid-ab-pillar-body">
-                                    <h4><%= feat.title %></h4>
-                                    <p><%= feat.desc %></p>
+                                    <h4><%= about.missionVision.mission.title %></h4>
+                                    <p><%= about.missionVision.mission.desc %></p>
                                 </div>
                             </div>
-                        <% }); %>
+                            <div class="rid-ab-pillar-item">
+                                <div class="rid-ab-pillar-icon-wrap rid-ab-pillar-emoji"><%= about.missionVision.vision.icon %></div>
+                                <div class="rid-ab-pillar-body">
+                                    <h4><%= about.missionVision.vision.title %></h4>
+                                    <p><%= about.missionVision.vision.desc %></p>
+                                </div>
+                            </div>
+                            <div class="rid-ab-pillar-item">
+                                <div class="rid-ab-pillar-icon-wrap">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </div>
+                                <div class="rid-ab-pillar-body">
+                                    <h4>Studio Identity &mdash; <%= about.story.tagline %></h4>
+                                    <p><%= about.story.paragraphs[1] %></p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Action Button -->
@@ -146,8 +212,32 @@
         </div>
     </section>
 
+    <script>
+    (function () {
+        var tabs = document.querySelectorAll('.rid-ab-tcs-tab');
+        var panels = document.querySelectorAll('.rid-ab-tcs-panel');
+        if (!tabs.length) return;
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var target = tab.getAttribute('data-ab-tab');
+                tabs.forEach(function (t) {
+                    var active = t === tab;
+                    t.classList.toggle('is-active', active);
+                    t.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                panels.forEach(function (p) {
+                    var match = p.id === 'rid-tcs-panel-' + target;
+                    p.classList.toggle('is-active', match);
+                    if (match) p.removeAttribute('hidden');
+                    else p.setAttribute('hidden', '');
+                });
+            });
+        });
+    })();
+    </script>
+
     <!-- 3. COMPANY PHILOSOPHY & STORY (EDITORIAL HIGH-IMPACT LAYOUT) -->
-    <section class="rid-ab-story-section">
+    <section class="rid-ab-story-section" id="company-story">
         <div class="rid-ab-container">
             <div class="rid-ab-story-layout">
                 <div class="rid-ab-story-textual">
@@ -176,38 +266,74 @@
         </div>
     </section>
 
-    <!-- 4. MISSION & VISION BANNER -->
-    <section class="rid-ab-mv-banner">
+    <!-- 4. OUR MISSION & OUR VISION SHOWCASE -->
+    <section class="rid-ab-mv-banner" id="mission-vision">
         <div class="rid-ab-container">
+            <div class="rid-ab-mv-head">
+                <span class="rid-ab-mv-eyebrow">PURPOSE &amp; DIRECTION &bull; RID TECH PVT. LTD.</span>
+                <h2>Our Mission &amp; Our Vision</h2>
+                <p>Guided by disciplined software engineering and long-term partnerships from Indrapuri, Bhopal to clients worldwide.</p>
+            </div>
+
             <div class="rid-ab-mv-split">
-                <div class="rid-ab-mv-panel mv-mission">
-                    <div class="rid-ab-mv-icon"><%= about.missionVision.mission.icon %></div>
+                <article class="rid-ab-mv-panel mv-mission">
+                    <div class="rid-ab-mv-top">
+                        <div class="rid-ab-mv-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                        </div>
+                        <span class="rid-ab-mv-num">01 / MISSION</span>
+                    </div>
                     <div class="rid-ab-mv-info">
                         <h3><%= about.missionVision.mission.title %></h3>
                         <p><%= about.missionVision.mission.desc %></p>
                     </div>
-                </div>
-                <div class="rid-ab-mv-panel mv-vision">
-                    <div class="rid-ab-mv-icon"><%= about.missionVision.vision.icon %></div>
+                    <div class="rid-ab-mv-footer">
+                        <span>Bespoke Architecture</span>
+                        <span>&bull;</span>
+                        <span>Process Automation</span>
+                    </div>
+                </article>
+
+                <article class="rid-ab-mv-panel mv-vision">
+                    <div class="rid-ab-mv-top">
+                        <div class="rid-ab-mv-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                            </svg>
+                        </div>
+                        <span class="rid-ab-mv-num">02 / VISION</span>
+                    </div>
                     <div class="rid-ab-mv-info">
                         <h3><%= about.missionVision.vision.title %></h3>
                         <p><%= about.missionVision.vision.desc %></p>
                     </div>
-                </div>
+                    <div class="rid-ab-mv-footer">
+                        <span>Architectural Excellence</span>
+                        <span>&bull;</span>
+                        <span>Client-First Partnerships</span>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- 5. SPECIALIZED SOFTWARE CAPABILITIES SHOWCASE WITH REAL PROJECT VISUALS -->
-    <section class="rid-ab-caps-showcase">
+    <section class="rid-ab-caps-showcase" id="capabilities">
         <div class="rid-ab-container">
             <div class="rid-ab-center-heading">
                 <h2>What We Engineer to Client Requirements</h2>
             </div>
 
             <div class="rid-ab-caps-grid-dynamic">
-                <% about.capabilities.forEach(function(cap) { %>
-                    <div class="rid-ab-cap-mockup-card">
+                <% about.capabilities.forEach(function(cap, idx) { %>
+                    <div class="rid-ab-cap-mockup-card" id="cap-<%= idx %>">
                         <!-- Preview Mockup Image -->
                         <div class="rid-ab-mockup-frame">
                             <img src="<%= cap.image %>" alt="<%= cap.title %>" class="rid-ab-mockup-img" loading="lazy" onerror="this.src='/assets/images/placeholder.svg'" />
@@ -252,7 +378,7 @@
     </section>
 
     <!-- 6. 6-STEP AGILE ROADMAP (FLOWING CONNECTED PIPELINE - NOT BOXES) -->
-    <section class="rid-ab-pipeline-section">
+    <section class="rid-ab-pipeline-section" id="our-process">
         <div class="rid-ab-container">
             <div class="rid-ab-center-heading">
                 <h2>How We Build from Concept to Production Reality</h2>
@@ -308,7 +434,7 @@
     </section>
 
     <!-- 8. TECHNOLOGY STACK RUNNING MARQUEE -->
-    <section class="rid-ab-tech-section">
+    <section class="rid-ab-tech-section" id="tech-stack">
         <div class="rid-ab-container">
             <div class="rid-ab-tech-intro">
                 <span class="rid-ab-section-tag">OUR TECHNOLOGY STACK</span>
@@ -329,7 +455,7 @@
     </section>
 
     <!-- 9. WHY CHOOSE RID TECH (CLEAN MINIMALIST 4-PILLAR SUITE) -->
-    <section class="rid-ab-why-section">
+    <section class="rid-ab-why-section" id="why-choose-us">
         <div class="rid-ab-container">
             <div class="rid-ab-center-heading">
                 <h2>Why Visionary Companies Partner With Us</h2>
@@ -399,6 +525,7 @@
             </div>
         </div>
     </section>
+    </div>
 
 </main>
 

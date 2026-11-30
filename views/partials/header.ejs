@@ -1,3 +1,625 @@
+<<<<<<< HEAD
+<%
+  const currentPage = (typeof page !== 'undefined' && page) ? page : '';
+  const svgIcons = {
+    building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+    book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    palette: '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+    server: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+    heartPulse: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+    graduationCap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    shoppingBag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    landmark: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+    sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    folderKanban: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4M12 10v2M16 10v6"/>',
+    award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+    quote: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    fileText: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/>',
+    terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+    sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    bot: '<rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/>',
+    megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    trendingUp: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    share2: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    checkSquare: '<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+    plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>'
+  };
+
+  const navMenus = [
+    {
+      id: 'about',
+      label: 'About Us',
+      activePages: ['about'],
+      overviewHref: '/about',
+      columns: [
+        {
+          heading: 'Company Identity',
+          items: [
+            { title: 'Company Overview', desc: 'Specialized IT engineering studio in Bhopal, India.', href: '/about', icon: 'building' },
+            { title: 'Our Story', desc: 'Bridging ambitious business vision with clean execution.', href: '/about#company-story', icon: 'book' },
+            { title: 'Mission & Vision', desc: 'Scalable digital software empowering modern growth.', href: '/about#mission-vision', icon: 'compass' }
+          ]
+        },
+        {
+          heading: 'Leadership & Values',
+          items: [
+            { title: 'Our Team', desc: 'Meet our founders, solution architects & engineers.', href: '/about#our_team', icon: 'users' },
+            { title: 'Why Choose Us', desc: '100% bespoke code, full IP ownership & guaranteed SLAs.', href: '/about#why-choose-us', icon: 'shield' }
+          ]
+        }
+      ],
+      promo: {
+        tag: 'INSIDE RID TECH',
+        title: 'You Envision. We Engineer.',
+        desc: 'Delivering enterprise software, clean architecture, and long-term digital reliability worldwide.',
+        stats: ['500+ Projects Delivered', '99.9% Uptime SLA'],
+        ctaText: 'Explore About Us',
+        ctaHref: '/about'
+      }
+    },
+    {
+      id: 'services',
+      label: 'Services',
+      layout: 'services-enterprise',
+      activePages: ['services'],
+      overviewHref: '/services',
+      columns: [
+        {
+          id: 'product-engineering',
+          heading: 'Product Engineering',
+          items: [
+            { title: 'Web Development', desc: 'High-performance websites, business portals and scalable web applications.', href: '/services/web-development', icon: 'globe' },
+            { title: 'Mobile App Development', desc: 'Native and cross-platform Android and iOS mobile applications.', href: '/services/mobile-app-development', icon: 'smartphone' },
+            { title: 'Custom Software Development', desc: 'Tailored software solutions for business operations and automation.', href: '/services/custom-software-development', icon: 'code' },
+            { title: 'E-commerce Development', desc: 'Scalable online stores and complete e-commerce platforms.', href: '/services/ecommerce-development', icon: 'shoppingBag' },
+            { title: 'Enterprise Application Development', desc: 'Advanced ERP, CRM and enterprise management systems.', href: '/services/enterprise-application-development', icon: 'building' },
+            { title: 'SaaS Development', desc: 'Cloud-based software products and subscription platforms.', href: '/services/saas-development', icon: 'layers' }
+          ]
+        },
+        {
+          id: 'design-cloud-intelligence',
+          heading: 'Design, Cloud & Intelligence',
+          items: [
+            { title: 'UI/UX Design', desc: 'Modern interfaces, user experiences and conversion-focused designs.', href: '/services/ui-ux-design', icon: 'palette' },
+            { title: 'AI & Machine Learning', desc: 'Intelligent applications, predictive systems and AI-powered solutions.', href: '/services/ai-machine-learning', icon: 'cpu' },
+            { title: 'AI & Business Automation', desc: 'Smart bots, automated workflows and intelligent business processes.', href: '/services/ai-business-automation', icon: 'bot' },
+            { title: 'Cloud Solutions', desc: 'Cloud infrastructure, hosting and scalable cloud applications.', href: '/services/cloud-solutions', icon: 'cloud' },
+            { title: 'Backend & API Development', desc: 'Secure APIs, microservices and scalable backend architecture.', href: '/services/backend-api-development', icon: 'server' },
+            { title: 'DevOps & Deployment', desc: 'CI/CD pipelines, server management and automated deployments.', href: '/services/devops-deployment', icon: 'wrench' }
+          ]
+        },
+        {
+          id: 'digital-growth-marketing',
+          heading: 'Digital Growth & Marketing',
+          items: [
+            { title: 'Digital Marketing', desc: 'Complete digital strategies to grow your online business.', href: '/services/digital-marketing', icon: 'megaphone' },
+            { title: 'Search Engine Optimization (SEO)', desc: 'Improve search visibility, organic traffic and website rankings.', href: '/services/seo', icon: 'trendingUp' }
+          ]
+        },
+        {
+          id: 'franchise',
+          heading: 'Franchise',
+          items: [
+            { title: 'RID Tech Franchise', desc: 'Partner with RID Tech to launch an IT services and digital solutions center.', href: '/services/rid-tech-franchise', icon: 'building' },
+            { title: 'Franchise Inquiry', desc: 'Connect with our team to discuss partnership details and onboarding.', href: '/services/franchise-inquiry', icon: 'briefcase' },
+            { title: 'Partner Technical Support', desc: 'Ongoing project delivery guidance and operational platform assistance.', href: '/services/partner-technical-support', icon: 'headphones' },
+            { title: 'About RID Tech Studio', desc: 'Explore our engineering studio, capabilities and leadership team.', href: '/services/about-rid-tech-studio', icon: 'users' }
+          ]
+        }
+      ],
+      exploreBanner: {
+        heading: 'Explore All Our Services',
+        desc: 'Discover technology solutions designed to help businesses innovate, grow and succeed.',
+        ctaText: 'Explore All Services',
+        ctaHref: '/services'
+      }
+    },
+    {
+      id: 'industries',
+      label: 'Industries',
+      activePages: ['industries'],
+      overviewHref: '/industries',
+      columns: [
+        {
+          heading: 'Core Sectors',
+          items: [
+            { title: 'Healthcare', desc: 'Compliant digital portals, scheduling & care systems.', href: '/industries/healthcare', icon: 'heartPulse' },
+            { title: 'Education', desc: 'E-learning portals, LMS workflows & campus tools.', href: '/industries/education', icon: 'graduationCap' },
+            { title: 'E-commerce & Retail', desc: 'High-conversion storefronts, checkout & order engines.', href: '/industries/ecommerce-retail', icon: 'shoppingBag' }
+          ]
+        },
+        {
+          heading: 'Commercial & Enterprise',
+          items: [
+            { title: 'Finance & Business', desc: 'Automated billing, analytics & secure admin suites.', href: '/industries/finance-business', icon: 'landmark' },
+            { title: 'Agriculture', desc: 'Field mobility apps, supply tracking & rural tech.', href: '/industries/agriculture', icon: 'sprout' },
+            { title: 'Enterprise Solutions', desc: 'Cross-platform automation & resilient infrastructure.', href: '/industries/enterprise-solutions', icon: 'layers' }
+          ]
+        }
+      ],
+      promo: {
+        tag: 'DOMAIN EXPERTISE',
+        title: 'Software Aligned With Your Sector',
+        desc: 'Custom software tailored to your compliance, concurrency, and operational workflows.',
+        stats: ['98% Client Satisfaction', 'Dedicated NDA Scope'],
+        ctaText: 'Explore All Industries',
+        ctaHref: '/industries'
+      }
+    },
+    {
+      id: 'technologies',
+      label: 'Technologies',
+      activePages: [],
+      overviewHref: '/about#tech-stack',
+      columns: [
+        {
+          heading: 'Application Stack',
+          items: [
+            { title: 'Frontend Technologies', desc: 'React, Next.js, TypeScript & modern web interfaces.', href: '/about#tech-stack', icon: 'globe' },
+            { title: 'Backend Technologies', desc: 'Node.js, Express, Python & clean API microservices.', href: '/about#tech-stack', icon: 'code' },
+            { title: 'Mobile Technologies', desc: 'Flutter, React Native, Swift (iOS) & Kotlin.', href: '/about#cap-1', icon: 'smartphone' }
+          ]
+        },
+        {
+          heading: 'Data, AI & Operations',
+          items: [
+            { title: 'Database & Cloud', desc: 'MongoDB, PostgreSQL, AWS & Google Cloud clusters.', href: '/about#cap-2', icon: 'database' },
+            { title: 'AI & Machine Learning', desc: 'LLM integrations, intelligent assistants & pipelines.', href: '/about#cap-4', icon: 'cpu' },
+            { title: 'DevOps & Tools', desc: 'Docker, Kubernetes, GitHub Actions & CI/CD.', href: '/about#studio-engineering', icon: 'wrench' }
+          ]
+        }
+      ],
+      promo: {
+        tag: 'MODERN STACK',
+        title: 'Battle-Tested Enterprise Tech',
+        desc: 'We architect future-proof systems using fast runtimes, typed codebases, and automated testing.',
+        stats: ['Cloud-Native First', 'Bank-Grade Security'],
+        ctaText: 'Explore Tech Stack',
+        ctaHref: '/about#tech-stack'
+      }
+    },
+    {
+      id: 'our-work',
+      label: 'Our Work',
+      activePages: ['projects'],
+      overviewHref: '/projects',
+      columns: [
+        {
+          heading: 'Portfolio & Proof',
+          items: [
+            { title: 'Our Projects', desc: 'Explore shipped web, mobile & SaaS platforms.', href: '/projects', icon: 'folderKanban' },
+            { title: 'Case Studies', desc: 'Architecture highlights, uptime SLAs & speed metrics.', href: '/projects#featured-projects', icon: 'layers' }
+          ]
+        },
+        {
+          heading: 'Clients & Reviews',
+          items: [
+            { title: 'Our Clients', desc: 'Featured public, commercial & startup deployments.', href: '/#our_projects', icon: 'award' },
+            { title: 'Client Testimonials', desc: 'Feedback from engineering & executive partners.', href: '/#client_reviews', icon: 'quote' }
+          ]
+        }
+      ],
+      promo: {
+        tag: 'PROVEN OUTCOMES',
+        title: 'Production Systems Delivering ROI',
+        desc: 'See live platforms serving high-concurrency traffic across web and mobile ecosystems.',
+        stats: ['99.98% Uptime SLA', '< 1.2s Load Speeds'],
+        ctaText: 'View All Projects',
+        ctaHref: '/projects'
+      }
+    },
+    {
+      id: 'insights',
+      label: 'Insights',
+      activePages: ['insights'],
+      overviewHref: '/insights/technology-blog',
+      columns: [
+        {
+          heading: 'Engineering & Updates',
+          items: [
+            { title: 'Technology & Blog', desc: 'Architecture walkthroughs, AI demos & video insights.', href: '/insights/technology-blog', icon: 'fileText' },
+            { title: 'Latest News', desc: 'Recent platform launches & digital milestones.', href: '/projects#featured-projects', icon: 'newspaper' }
+          ]
+        },
+        {
+          heading: 'Guides & Research',
+          items: [
+            { title: 'Event Gallery', desc: 'Studio moments, product launches & event photo news.', href: '/insights/event-gallery', icon: 'award' },
+            { title: 'Research & Innovation', desc: 'Next-gen AI automation & multi-platform engineering.', href: '/#platform-engine', icon: 'sparkles' }
+          ]
+        }
+      ],
+      promo: {
+        tag: 'ENGINEERING HUB',
+        title: 'How RID Tech Builds Software',
+        desc: 'Explore our development lifecycle from architecture scoping and Figma prototyping to 24/7 SLAs.',
+        stats: ['6-Step Agile Process', 'Continuous Delivery'],
+        ctaText: 'See Our Process',
+        ctaHref: '/about#our-process'
+      }
+    },
+    {
+      id: 'careers',
+      label: 'Careers',
+      activePages: ['careers'],
+      overviewHref: '/careers/current-openings',
+      columns: [
+        {
+          heading: 'Grow With RID Tech',
+          items: [
+            { title: 'Join Our Team', desc: 'Submit your engineering or creative profile directly.', href: '/careers/join-team', icon: 'users' },
+            { title: 'Current Openings', desc: 'Explore active job roles, required skills & apply.', href: '/careers/current-openings', icon: 'briefcase' },
+            { title: 'Internship Programs', desc: 'Hands-on mentorship on production full-stack software.', href: '/careers/internship-programs', icon: 'rocket' },
+            { title: 'HackInnovates', desc: 'Register a 3-member squad & select from 20 build ideas.', href: '/careers/hackinnovates', icon: 'sparkles' }
+          ]
+        }
+      ],
+      promo: {
+        tag: 'CAREERS AT RID TECH',
+        title: 'Engineer Real-World Products',
+        desc: 'Work directly with senior architects on production web, mobile, cloud, and AI platforms.',
+        stats: ['Bhopal Studio Hub', 'Direct Mentorship'],
+        ctaText: 'Explore Openings',
+        ctaHref: '/careers/current-openings'
+      }
+    }
+  ];
+%>
+
+<header class="fd-header <%= currentPage === 'home' ? 'rid-header-home' : 'rid-header-inner-page' %>" id="rid-site-header">
+  <div class="fd-header-inner">
+    <a class="fd-logo" href="/" aria-label="RID Tech Pvt Ltd Home">
+      <img src="/assets/rid-theme-logo.svg" alt="RID Tech Pvt Ltd" />
+    </a>
+
+    <div class="fd-header-right">
+      <nav class="fd-nav" aria-label="Primary Navigation">
+        <ul class="fd-nav-menu" id="rid-desktop-nav-menu">
+          <li class="fd-nav-item">
+            <a
+              class="fd-nav-link<%= currentPage === 'home' ? ' fd-nav-active' : '' %>"
+              href="/"
+              <%= currentPage === 'home' ? 'aria-current="page"' : '' %>
+            >Home</a>
+          </li>
+
+          <% navMenus.forEach(function(menu) {
+               const isSectionActive = menu.activePages.indexOf(currentPage) !== -1;
+          %>
+            <li class="fd-nav-item rid-has-mega" data-mega-id="<%= menu.id %>">
+              <button
+                type="button"
+                class="fd-nav-link rid-nav-trigger<%= isSectionActive ? ' fd-nav-active' : '' %>"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="rid-mega-<%= menu.id %>"
+                data-mega-trigger="<%= menu.id %>"
+                data-lzl-clk-nodef="*"
+              >
+                <span><%= menu.label %></span>
+                <svg class="rid-nav-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div
+                class="rid-megamenu<%= menu.layout === 'services-enterprise' ? ' rid-megamenu--services' : '' %>"
+                id="rid-mega-<%= menu.id %>"
+                role="region"
+                aria-label="<%= menu.label %> Navigation"
+              >
+                <% if (menu.layout === 'services-enterprise') { %>
+                  <div class="rid-srv-surface">
+                    <div class="rid-srv-matrix">
+                      <% menu.columns.forEach(function(col) { %>
+                        <section class="rid-srv-cat" aria-label="<%= col.heading %>">
+                          <div class="rid-mm-col-title rid-srv-cat-heading"><%= col.heading %></div>
+                          <ul class="rid-srv-grid">
+                            <% col.items.forEach(function(item) { %>
+                              <li>
+                                <a class="rid-srv-card" href="<%= item.href %>">
+                                  <span class="rid-mm-icon rid-srv-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons[item.icon] || svgIcons.code %></svg>
+                                  </span>
+                                  <span class="rid-mm-text">
+                                    <span class="rid-mm-title rid-srv-title"><%= item.title %></span>
+                                    <span class="rid-mm-desc rid-srv-desc"><%= item.desc %></span>
+                                  </span>
+                                </a>
+                              </li>
+                            <% }); %>
+                          </ul>
+                        </section>
+                      <% }); %>
+                    </div>
+
+                    <div class="rid-srv-explore-bar">
+                      <div class="rid-srv-explore-copy">
+                        <h4 class="rid-srv-explore-title"><%= menu.exploreBanner.heading %></h4>
+                        <p class="rid-srv-explore-desc"><%= menu.exploreBanner.desc %></p>
+                      </div>
+                      <a class="rid-srv-explore-btn" href="<%= menu.exploreBanner.ctaHref %>">
+                        <span><%= menu.exploreBanner.ctaText %></span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="5" y1="12" x2="19" y2="12"></line>
+                          <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                <% } else { %>
+                  <div class="rid-mm-surface<%= menu.columns.length === 1 ? ' rid-mm-surface--compact' : '' %>">
+                    <div class="rid-mm-cols<%= menu.columns.length === 1 ? ' rid-mm-cols--single' : '' %>">
+                      <% menu.columns.forEach(function(col) { %>
+                        <div class="rid-mm-col">
+                          <div class="rid-mm-col-title"><%= col.heading %></div>
+                          <ul class="rid-mm-links">
+                            <% col.items.forEach(function(item) { %>
+                              <li>
+                                <a class="rid-mm-link" href="<%= item.href %>">
+                                  <span class="rid-mm-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons[item.icon] || svgIcons.code %></svg>
+                                  </span>
+                                  <span class="rid-mm-text">
+                                    <span class="rid-mm-title"><%= item.title %></span>
+                                    <span class="rid-mm-desc"><%= item.desc %></span>
+                                  </span>
+                                  <svg class="rid-mm-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                  </svg>
+                                </a>
+                              </li>
+                            <% }); %>
+                          </ul>
+                        </div>
+                      <% }); %>
+                    </div>
+
+                    <div class="rid-mm-promo">
+                      <span class="rid-mm-promo-tag"><%= menu.promo.tag %></span>
+                      <h4 class="rid-mm-promo-title"><%= menu.promo.title %></h4>
+                      <p class="rid-mm-promo-desc"><%= menu.promo.desc %></p>
+                      <div class="rid-mm-promo-stats">
+                        <% menu.promo.stats.forEach(function(st) { %>
+                          <span class="rid-mm-stat-pill"><%= st %></span>
+                        <% }); %>
+                      </div>
+                      <a class="rid-mm-promo-cta" href="<%= menu.promo.ctaHref %>">
+                        <span><%= menu.promo.ctaText %></span>
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="5" y1="12" x2="19" y2="12"></line>
+                          <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                <% } %>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+      </nav>
+
+      <!-- Right-Side Preserved 9-Dot Launcher -->
+      <div class="rid-nav-utilities">
+        <div class="fd-apps-launcher">
+          <button
+            aria-expanded="false"
+            aria-controls="fd-apps-popover"
+            aria-label="Quick Apps &amp; Services"
+            class="fd-apps-btn"
+            data-lzl-clk-nodef="*"
+            id="fd-apps-toggle"
+            type="button"
+          >
+            <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 20 20" width="20">
+              <circle cx="4" cy="4" r="1.75"></circle>
+              <circle cx="10" cy="4" r="1.75"></circle>
+              <circle cx="16" cy="4" r="1.75"></circle>
+              <circle cx="4" cy="10" r="1.75"></circle>
+              <circle cx="10" cy="10" r="1.75"></circle>
+              <circle cx="16" cy="10" r="1.75"></circle>
+              <circle cx="4" cy="16" r="1.75"></circle>
+              <circle cx="10" cy="16" r="1.75"></circle>
+              <circle cx="16" cy="16" r="1.75"></circle>
+            </svg>
+          </button>
+          <div class="fd-apps-popover" id="fd-apps-popover" role="menu" aria-label="Quick Apps">
+            <div class="fd-apps-header">Explore RID Tech Products</div>
+            <div class="fd-apps-grid">
+              <a class="fd-apps-item" href="/about#cap-0" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.globe %></svg></span>
+                <span class="fd-apps-label">All India Test</span>
+              </a>
+              <a class="fd-apps-item" href="/about#cap-1" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.smartphone %></svg></span>
+                <span class="fd-apps-label">Courses</span>
+              </a>
+              <a class="fd-apps-item" href="/projects#featured-projects" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.shoppingBag %></svg></span>
+                <span class="fd-apps-label">News</span>
+              </a>
+              <a class="fd-apps-item" href="/about#cap-4" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.cpu %></svg></span>
+                <span class="fd-apps-label">AI Solutions</span>
+              </a>
+              <a class="fd-apps-item" href="/about#cap-3" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.database %></svg></span>
+                <span class="fd-apps-label">ResearchPapers</span>
+              </a>
+              <a class="fd-apps-item" href="/about#tech-stack" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.code %></svg></span>
+                <span class="fd-apps-label">Tech Notes</span>
+              </a>
+              <a class="fd-apps-item" href="/projects" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.folderKanban %></svg></span>
+                <span class="fd-apps-label">Projects</span>
+              </a>
+              <a class="fd-apps-item" href="/about" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.users %></svg></span>
+                <span class="fd-apps-label">About Us</span>
+              </a>
+              <a class="fd-apps-item" href="/contact" role="menuitem">
+                <span class="fd-apps-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.quote %></svg></span>
+                <span class="fd-apps-label">Contact Us</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <div class="rid-mobile-bar-actions">
+        <button
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="fd-mobile-menu"
+          class="fd-mobile-toggle"
+          data-lzl-clk-nodef="*"
+          id="fd-mobile-toggle"
+          type="button"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="fd-mobile-overlay" id="fd-mobile-overlay" aria-hidden="true"></div>
+
+<!-- Responsive Slide-In Mobile Navigation -->
+<nav class="fd-mobile-menu" id="fd-mobile-menu" aria-label="Mobile Navigation" aria-hidden="true">
+  <div class="fd-mobile-header">
+    <a class="rid-mobile-brand" href="/" aria-label="RID Tech Home">
+      <img src="/assets/rid-theme-logo.svg" alt="RID Tech Pvt Ltd" />
+    </a>
+    <button
+      aria-label="Close navigation menu"
+      class="fd-mobile-close"
+      data-lzl-clk-nodef="*"
+      id="fd-mobile-close"
+      type="button"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="fd-mobile-nav">
+    <ul class="fd-mobile-list">
+      <li class="fd-mobile-item">
+        <a class="fd-mobile-link<%= currentPage === 'home' ? ' is-active' : '' %>" href="/">
+          <span>Home</span>
+        </a>
+      </li>
+
+      <% navMenus.forEach(function(menu) { %>
+        <li class="fd-mobile-item rid-mob-accordion-item">
+          <button
+            type="button"
+            class="fd-mobile-accordion-toggle rid-mob-acc-btn"
+            aria-expanded="false"
+            aria-controls="rid-mob-panel-<%= menu.id %>"
+            data-lzl-clk-nodef="*"
+          >
+            <span><%= menu.label %></span>
+            <svg class="rid-mob-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="fd-mobile-accordion-content rid-mob-acc-panel" id="rid-mob-panel-<%= menu.id %>">
+            <% if (menu.layout === 'services-enterprise') { %>
+              <div class="rid-mob-srv-categories">
+                <% menu.columns.forEach(function(col, catIdx) {
+                     const subPanelId = 'rid-mob-srv-' + col.id;
+                %>
+                  <div class="rid-mob-subacc-item">
+                    <button
+                      type="button"
+                      class="rid-mob-subacc-btn<%= catIdx === 0 ? ' fd-open' : '' %>"
+                      aria-expanded="<%= catIdx === 0 ? 'true' : 'false' %>"
+                      aria-controls="<%= subPanelId %>"
+                      data-lzl-clk-nodef="*"
+                    >
+                      <span><%= col.heading %></span>
+                      <svg class="rid-mob-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="rid-mob-subacc-panel<%= catIdx === 0 ? ' fd-open' : '' %>" id="<%= subPanelId %>">
+                      <ul class="fd-mobile-sublist rid-mob-srv-sublist">
+                        <% col.items.forEach(function(item) { %>
+                          <li class="fd-mobile-subitem rid-mob-srv-item">
+                            <a href="<%= item.href %>">
+                              <span class="rid-mob-subicon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons[item.icon] || svgIcons.code %></svg>
+                              </span>
+                              <span class="rid-mob-srv-text">
+                                <span class="rid-mob-srv-title"><%= item.title %></span>
+                                <span class="rid-mob-srv-desc"><%= item.desc %></span>
+                              </span>
+                            </a>
+                          </li>
+                        <% }); %>
+                      </ul>
+                    </div>
+                  </div>
+                <% }); %>
+                <a class="rid-mob-explore-all" href="<%= menu.exploreBanner.ctaHref %>">
+                  <span><%= menu.exploreBanner.ctaText %></span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            <% } else { %>
+              <ul class="fd-mobile-sublist">
+                <% menu.columns.forEach(function(col) { %>
+                  <li class="rid-mob-subcat"><%= col.heading %></li>
+                  <% col.items.forEach(function(item) { %>
+                    <li class="fd-mobile-subitem">
+                      <a href="<%= item.href %>">
+                        <span class="rid-mob-subicon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons[item.icon] || svgIcons.code %></svg>
+                        </span>
+                        <span><%= item.title %></span>
+                      </a>
+                    </li>
+                  <% }); %>
+                <% }); %>
+              </ul>
+            <% } %>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+  </div>
+=======
 <header class="fd-header">
 <div class="fd-header-inner">
 <a class="fd-logo" href="/" style="text-decoration:none;display:flex;align-items:center;padding:0 !important;">
@@ -752,88 +1374,5 @@
 </li>
 </ul>
 </div>
+>>>>>>> 6605a2556d2c8d6bbb10cec3325c1ebedb7990a1
 </nav>
-<script type="o/js-lzl">
-            
-    document.addEventListener('DOMContentLoaded', function() {
-        // --- Kill Old Headers ---
-        function killOldHeaders() {
-            const selectors = [
-                '#site-header', '.oceanwp-header', '#site-header-inner',
-                '.elementor-location-header', '#top-bar-wrap', '#site-navigation-wrap',
-                '.oceanwp-sticky-header-holder', 'div[data-elementor-type="header"]'
-            ];
-            selectors.forEach(sel => {
-                document.querySelectorAll(sel).forEach(el => {
-                    if (!el.closest('.fd-header')) el.remove();
-                });
-            });
-        }
-        killOldHeaders();
-        setTimeout(killOldHeaders, 100);
-        setTimeout(killOldHeaders, 500);
-
-        // --- Desktop Megamenu Tab Logic ---
-        const tabs = document.querySelectorAll('#fd-mm-tabs .fd-mm-tab');
-        const panels = document.querySelectorAll('#fd-mm-panels .fd-mm-panel');
-
-        tabs.forEach(tab => {
-            tab.addEventListener('mouseenter', () => {
-                const panelId = tab.getAttribute('data-panel');
-                
-                tabs.forEach(t => t.classList.remove('fd-active'));
-                tab.classList.add('fd-active');
-                
-                panels.forEach(p => {
-                    p.classList.remove('fd-active');
-                    if (p.id === 'fd-panel-' + panelId) {
-                        p.classList.add('fd-active');
-                    }
-                });
-            });
-        });
-
-        // --- Mobile Menu Logic ---
-        const mobileToggle = document.getElementById('fd-mobile-toggle');
-        const mobileClose = document.getElementById('fd-mobile-close');
-        const mobileOverlay = document.getElementById('fd-mobile-overlay');
-        const mobileMenu = document.getElementById('fd-mobile-menu');
-
-        function openMobileMenu() {
-            mobileOverlay.classList.add('fd-open');
-            mobileMenu.classList.add('fd-open');
-            document.body.classList.add('fd-menu-open');
-        }
-
-        function closeMobileMenu() {
-            mobileOverlay.classList.remove('fd-open');
-            mobileMenu.classList.remove('fd-open');
-            document.body.classList.remove('fd-menu-open');
-        }
-
-        if (mobileToggle) mobileToggle.addEventListener('click', openMobileMenu);
-        if (mobileClose) mobileClose.addEventListener('click', closeMobileMenu);
-        if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
-
-        // --- Mobile Services Accordion ---
-        const servicesToggle = document.getElementById('fd-services-toggle');
-        const servicesContent = document.getElementById('fd-services-content');
-
-        if (servicesToggle && servicesContent) {
-            servicesToggle.addEventListener('click', () => {
-                servicesToggle.classList.toggle('fd-open');
-                servicesContent.classList.toggle('fd-open');
-            });
-        }
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.fd-mobile-link, .fd-mobile-subitem a').forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
-        });
-    });
-    
-        </script>
-
-<div class="site clr" id="outer-wrap">
-<a class="skip-link screen-reader-text" href="#main">Skip to content</a>
-<div class="clr" id="wrap">

@@ -1,85 +1,262 @@
 /**
- * navbar-scroll.js
- * Handles theme-matched transparent-to-frosted-navy scroll transition,
- * active route highlighting, and 9-dot quick app launcher popover.
+ * RID Tech Enterprise Navbar Controller
+ * Manages transparent-to-navy sticky scroll transition, interactive mega menus,
+ * and the 9-dot quick launcher.
  */
 (function () {
+    'use strict';
+
     var SCROLL_THRESHOLD = 24;
+    var HOVER_OPEN_DELAY = 75;
+    var HOVER_CLOSE_DELAY = 140;
+
+    function getHeader() {
+        return document.querySelector('.fd-header');
+    }
 
     function updateNavbarState() {
-        var header = document.querySelector('.fd-header');
+        var header = getHeader();
         if (!header) return;
         var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
-        if (scrollTop > SCROLL_THRESHOLD) {
-            header.classList.add('is-scrolled');
-        } else {
-            header.classList.remove('is-scrolled');
-        }
+        header.classList.toggle('is-scrolled', scrollTop > SCROLL_THRESHOLD);
+    }
+
+    function syncOverlayState() {
+        var header = getHeader();
+        if (!header) return;
+        var hasMega = Boolean(document.querySelector('.rid-has-mega.is-open'));
+        var appsPopover = document.getElementById('fd-apps-popover');
+        var hasApps = Boolean(appsPopover && appsPopover.classList.contains('fd-apps-open'));
+        header.classList.toggle('rid-has-open-overlay', hasMega || hasApps);
     }
 
     function highlightActiveNavLink() {
-        var pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
-        var links = document.querySelectorAll('.fd-nav-link');
+        var path = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+        var links = document.querySelectorAll('.fd-header .fd-nav-link[href]');
         links.forEach(function (link) {
-            link.classList.remove('fd-nav-active');
             var href = link.getAttribute('href') || '';
-            if (!href || href.indexOf('#') !== -1) return;
-            var normalized = href.replace(/\/+$/, '') || '/';
-            if (normalized === pathname) {
+            var cleanHref = href.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/';
+            var isMatch = (cleanHref === '/' && path === '/') || (cleanHref !== '/' && path === cleanHref);
+            if (isMatch) {
                 link.classList.add('fd-nav-active');
+                link.setAttribute('aria-current', 'page');
             }
         });
     }
 
-    function initAppsLauncher() {
-        if (window.__ridAppsLauncherInit) return;
-        window.__ridAppsLauncherInit = true;
+    function initEnterpriseNavigation() {
+        if (window.__ridNavbarInitialized) return;
+        window.__ridNavbarInitialized = true;
+
+        var megaItems = Array.prototype.slice.call(document.querySelectorAll('.rid-has-mega'));
+        var megaTriggers = Array.prototype.slice.call(document.querySelectorAll('.rid-nav-trigger'));
+        var appsBtn = document.getElementById('fd-apps-toggle');
+        var appsPopover = document.getElementById('fd-apps-popover');
+
+        var openTimer = null;
+        var closeTimer = null;
+        var activeMegaItem = null;
+
+        function clearTimers() {
+            if (openTimer) {
+                clearTimeout(openTimer);
+                openTimer = null;
+            }
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+        }
+
+        function closeAllMegas() {
+            clearTimers();
+            megaItems.forEach(function (item) {
+                item.classList.remove('is-open');
+                var btn = item.querySelector('.rid-nav-trigger');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+            activeMegaItem = null;
+            syncOverlayState();
+        }
+
+        function openMega(item) {
+            if (!item) return;
+            clearTimers();
+            if (activeMegaItem && activeMegaItem !== item) {
+                activeMegaItem.classList.remove('is-open');
+                var prevBtn = activeMegaItem.querySelector('.rid-nav-trigger');
+                if (prevBtn) prevBtn.setAttribute('aria-expanded', 'false');
+            }
+            closeAppsPopover();
+            item.classList.add('is-open');
+            var btn = item.querySelector('.rid-nav-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+            activeMegaItem = item;
+            syncOverlayState();
+        }
+
+        function closeAppsPopover() {
+            if (!appsPopover || !appsBtn) return;
+            appsPopover.classList.remove('fd-apps-open');
+            appsBtn.setAttribute('aria-expanded', 'false');
+            syncOverlayState();
+        }
+
+        function toggleAppsPopover() {
+            if (!appsPopover || !appsBtn) return;
+            var willOpen = !appsPopover.classList.contains('fd-apps-open');
+            if (willOpen) {
+                closeAllMegas();
+                appsPopover.classList.add('fd-apps-open');
+                appsBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                closeAppsPopover();
+            }
+            syncOverlayState();
+        }
+
+        megaItems.forEach(function (item) {
+            var trigger = item.querySelector('.rid-nav-trigger');
+
+            item.addEventListener('mouseenter', function () {
+                if (window.innerWidth < 1024) return;
+                clearTimers();
+                if (activeMegaItem === item) return;
+                var delay = activeMegaItem ? 25 : HOVER_OPEN_DELAY;
+                openTimer = setTimeout(function () {
+                    openMega(item);
+                }, delay);
+            });
+
+            item.addEventListener('mouseleave', function () {
+                if (window.innerWidth < 1024) return;
+                clearTimers();
+                closeTimer = setTimeout(function () {
+                    if (activeMegaItem === item) {
+                        closeAllMegas();
+                    }
+                }, HOVER_CLOSE_DELAY);
+            });
+
+            if (trigger) {
+                trigger.addEventListener('keydown', function (e) {
+                    var idx = megaTriggers.indexOf(trigger);
+                    if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        var next = megaTriggers[(idx + 1) % megaTriggers.length];
+                        if (next) next.focus();
+                    } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        var prev = megaTriggers[(idx - 1 + megaTriggers.length) % megaTriggers.length];
+                        if (prev) prev.focus();
+                    } else if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        openMega(item);
+                        var firstLink = item.querySelector('.rid-mm-link, .rid-srv-card');
+                        if (firstLink) firstLink.focus();
+                    } else if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (item.classList.contains('is-open')) {
+                            closeAllMegas();
+                        } else {
+                            openMega(item);
+                        }
+                    }
+                });
+            }
+
+            item.querySelectorAll('.rid-mm-link, .rid-mm-promo-cta, .rid-srv-card, .rid-srv-explore-btn').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    closeAllMegas();
+                    handleSamePageHashScroll(e, a);
+                });
+            });
+        });
+
+        function handleSamePageHashScroll(e, anchor) {
+            try {
+                var url = new URL(anchor.href, window.location.origin);
+                var currentPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+                var targetPath = (url.pathname || '/').replace(/\/+$/, '') || '/';
+                if (url.origin === window.location.origin && targetPath === currentPath && url.hash) {
+                    var targetEl = document.getElementById(url.hash.slice(1));
+                    if (targetEl) {
+                        e.preventDefault();
+                        history.pushState(null, '', url.pathname + url.hash);
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {}
+        }
 
         window.addEventListener('click', function (e) {
-            if (!e.target || typeof e.target.closest !== 'function') return;
-            var launcher = document.querySelector('.fd-apps-launcher');
-            var toggleBtn = e.target.closest('#fd-apps-toggle');
-
-            if (toggleBtn && launcher) {
+            var clickedTrigger = e.target.closest('.rid-nav-trigger');
+            if (clickedTrigger) {
                 e.preventDefault();
                 e.stopPropagation();
-                var isOpen = launcher.classList.toggle('fd-open');
-                toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                var parentItem = clickedTrigger.closest('.rid-has-mega');
+                if (parentItem && parentItem.classList.contains('is-open')) {
+                    closeAllMegas();
+                } else {
+                    openMega(parentItem);
+                }
                 return;
             }
 
-            if (launcher && launcher.classList.contains('fd-open') && !e.target.closest('.fd-apps-popover')) {
-                launcher.classList.remove('fd-open');
-                var btn = document.getElementById('fd-apps-toggle');
-                if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (e.target.closest('#fd-apps-toggle')) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleAppsPopover();
+                return;
+            }
+
+            if (!e.target.closest('.rid-has-mega') && !e.target.closest('.rid-megamenu')) {
+                if (activeMegaItem) closeAllMegas();
+            }
+            if (appsPopover && appsPopover.classList.contains('fd-apps-open') && !e.target.closest('.fd-apps-launcher')) {
+                closeAppsPopover();
             }
         }, true);
 
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
-                var launcher = document.querySelector('.fd-apps-launcher');
-                var btn = document.getElementById('fd-apps-toggle');
-                if (launcher) launcher.classList.remove('fd-open');
-                if (btn) btn.setAttribute('aria-expanded', 'false');
+                var focusTrigger = activeMegaItem ? activeMegaItem.querySelector('.rid-nav-trigger') : null;
+                if (activeMegaItem) {
+                    closeAllMegas();
+                    if (focusTrigger) focusTrigger.focus();
+                }
+                if (appsPopover && appsPopover.classList.contains('fd-apps-open')) {
+                    closeAppsPopover();
+                    if (appsBtn) appsBtn.focus();
+                }
             }
         });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth < 1024 && activeMegaItem) {
+                closeAllMegas();
+            }
+        });
+
+        window.__ridCloseDesktopOverlays = function () {
+            closeAllMegas();
+            closeAppsPopover();
+        };
     }
 
-    updateNavbarState();
-    highlightActiveNavLink();
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
-            updateNavbarState();
-            highlightActiveNavLink();
-            initAppsLauncher();
-        });
-    } else {
+    function boot() {
+        updateNavbarState();
         highlightActiveNavLink();
-        initAppsLauncher();
+        initEnterpriseNavigation();
     }
 
     window.addEventListener('scroll', updateNavbarState, { passive: true });
-    window.addEventListener('load', updateNavbarState);
+    window.addEventListener('load', boot);
     window.addEventListener('pageshow', updateNavbarState);
+
+    if (document.readyState !== 'loading') {
+        boot();
+    } else {
+        document.addEventListener('DOMContentLoaded', boot);
+    }
 })();

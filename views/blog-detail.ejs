@@ -1,0 +1,130 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="rid-services-page rid-ins-detail-page" id="main" role="main">
+
+  <!-- 1. BLOG CONTENT + AUTO-PLAYING VIDEO PLAYER -->
+  <section class="rid-ins-detail-hero" id="blog-video-player-section">
+    <div class="rid-srvpage-container">
+      <a class="rid-ins-back-link" href="/insights/technology-blog">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back to Technology &amp; Blog</span>
+      </a>
+
+      <div class="rid-ins-blog-layout">
+        <div class="rid-ins-blog-copy">
+          <div class="rid-ins-detail-meta">
+            <span class="rid-ins-pill-accent"><%= blog.tag %></span>
+            <span class="rid-ins-pill-muted"><%= blog.duration %></span>
+          </div>
+
+          <h1 class="rid-ins-detail-title"><%= blog.title %></h1>
+          <p class="rid-ins-detail-lead"><%= blog.lead %></p>
+
+          <div class="rid-ins-highlights-box">
+            <h2>Technical Key Takeaways</h2>
+            <ul>
+              <% blog.keyTakeaways.forEach(function(point) { %>
+                <li><%= point %></li>
+              <% }); %>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rid-ins-video-player-card">
+          <div class="rid-ins-video-frame">
+            <video
+              id="blogMainVideo"
+              src="<%= blog.videoSrc %>"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="auto"
+            ></video>
+          </div>
+          <div class="rid-ins-video-bar">
+            <span class="rid-ins-video-status">
+              <span class="rid-ins-live-dot" aria-hidden="true"></span>
+              Playing Blog Video
+            </span>
+            <button type="button" class="rid-ins-sound-btn" id="blogSoundToggle">
+              Unmute Audio
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. OTHER TECHNOLOGY BLOG VIDEOS -->
+  <section class="rid-ins-gallery-section" id="more-blog-videos" aria-label="More Technology Blog Videos">
+    <div class="rid-srvpage-container">
+      <div class="rid-srvd-grid">
+        <% allBlogs.filter(function(b) { return b.slug !== blog.slug; }).slice(0, 3).forEach(function(item) { %>
+          <article class="rid-srv-mockup-card">
+            <a class="rid-srv-mockup-frame" href="/insights/technology-blog/<%= item.slug %>" aria-label="Watch <%= item.title %>">
+              <img src="<%= item.coverImage %>" alt="<%= item.title %>" class="rid-srv-mockup-img" loading="lazy">
+              <span class="rid-srv-mockup-badge"><%= item.tag %></span>
+              <span class="rid-ins-play-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                </svg>
+              </span>
+            </a>
+
+            <div class="rid-srv-mockup-body">
+              <div class="rid-srv-mockup-header">
+                <div class="rid-srv-mockup-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </div>
+                <h3 class="rid-srv-mockup-title"><%= item.title %></h3>
+              </div>
+              <p class="rid-srv-mockup-desc"><%= item.shortDesc %></p>
+              <a class="rid-srv-mockup-btn" href="/insights/technology-blog/<%= item.slug %>">
+                <span>Watch Blog Video</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var v = document.getElementById('blogMainVideo');
+  var btn = document.getElementById('blogSoundToggle');
+  if (!v) return;
+
+  var p = v.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(function () {});
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      v.muted = !v.muted;
+      btn.textContent = v.muted ? 'Unmute Audio' : 'Mute Audio';
+    });
+  }
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
