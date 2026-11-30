@@ -1,7 +1,6 @@
 /**
  * serviceController.js
-<<<<<<< HEAD
- * Controller for rendering the dedicated /services page.
+ * Controller for rendering the dedicated /services overview and /services/:slug detail pages.
  */
 
 const siteModel = require('../models/siteModel');
@@ -29,29 +28,6 @@ const serviceController = {
             category: match.category,
             service: match.service,
             overviewStats: serviceModel.overviewStats
-=======
- * Controller for rendering each of the 7 dedicated Service pages with deep-linked sub-services.
- */
-
-const serviceModel = require('../models/serviceModel');
-const siteModel = require('../models/siteModel');
-
-const serviceController = {
-    renderService: (req, res, next) => {
-        const slug = req.params.slug;
-        const service = serviceModel.getServiceBySlug(slug);
-
-        if (!service) {
-            return next();
-        }
-
-        res.render('service', {
-            page: 'services',
-            pageTitle: `${service.title} | RID Tech Pvt Ltd`,
-            site: siteModel,
-            service: service,
-            allServices: serviceModel.getAllServices()
->>>>>>> 6605a2556d2c8d6bbb10cec3325c1ebedb7990a1
         });
     }
 };
