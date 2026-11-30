@@ -16,7 +16,7 @@ const siteModel = require('./models/siteModel');
 connectDB();
 
 const app = express();
-const DEFAULT_PORT = process.env.PORT || 3000;
+const DEFAULT_PORT = process.env.PORT || 3005;
 
 // Set EJS as view engine
 app.set('view engine', 'ejs');
