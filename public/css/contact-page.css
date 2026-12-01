@@ -506,4 +506,7 @@
     .rid-cu-submit-btn {
         width: 100%;
     }
+    .rid-cu-steps-strip {
+        display: none;
+    }
 }

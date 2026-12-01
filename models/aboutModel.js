@@ -268,7 +268,7 @@ const aboutModel = {
         buttonText: 'Start Your Project Inquiry',
         buttonUrl: '/contact',
         whatsappText: 'Chat on WhatsApp',
-        whatsappUrl: 'https://wa.me/918240740018?text=Hello%20RID%20Tech%20team%2C%20I%20have%20a%20project%20inquiry.'
+        whatsappUrl: 'https://wa.me/919202707903?text=Hello%20RID%20Tech%20team%2C%20I%20have%20a%20project%20inquiry.'
     }
 };
 

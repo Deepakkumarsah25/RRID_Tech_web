@@ -385,6 +385,10 @@ body.fd-menu-open {
         width: min(370px, calc(100vw - 32px));
     }
 
+    .rid-megamenu--three {
+        width: min(920px, calc(100vw - 32px));
+    }
+
     .rid-has-mega.is-open > .rid-megamenu {
         opacity: 1;
         visibility: visible;
@@ -421,6 +425,10 @@ body.fd-menu-open {
     .rid-mm-cols--single {
         grid-template-columns: minmax(0, 1fr);
         padding: 16px 18px 18px;
+    }
+
+    .rid-mm-cols--three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .rid-mm-col-title {

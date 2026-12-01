@@ -33,34 +33,34 @@ const contactModel = {
         {
             icon: 'phone',
             title: 'Phone Consultation',
-            value: '+91 8240740018',
+            value: '+91- 9202707903',
             sub: 'Mon - Sat: 9:00 AM - 7:00 PM IST',
             actionText: 'Call Now',
-            actionUrl: 'tel:8240740018'
+            actionUrl: 'tel:+919202707903'
         },
         {
             icon: 'message',
             title: 'WhatsApp Chat',
-            value: '+91 8240740018',
+            value: '+91- 9202707903',
             sub: 'Instant reply for quick inquiries',
             actionText: 'Chat on WhatsApp',
-            actionUrl: 'https://wa.me/918240740018?text=Hello%20RID%20Tech%20team%2C%20I%20have%20a%20project%20inquiry.'
+            actionUrl: 'https://wa.me/919202707903?text=Hello%20RID%20Tech%20team%2C%20I%20have%20a%20project%20inquiry.'
         },
         {
             icon: 'mail',
             title: 'Email Us',
-            value: 'contact@ridtech.in',
+            value: 'ridorg.in@gmail.com',
             sub: 'Detailed scope & RFP submissions',
             actionText: 'Send Email',
-            actionUrl: 'mailto:contact@ridtech.in'
+            actionUrl: 'mailto:ridorg.in@gmail.com'
         },
         {
             icon: 'map-pin',
             title: 'Headquarters',
-            value: 'Indrapuri, Bhopal, MP',
+            value: '51 Indrapuri, Sector C. Jubali Gate, Near Croma, Bhel, Bhopal, Huzur, Madhya Pradesh, India, (402022)',
             sub: 'Global remote & on-premise solutions',
             actionText: 'Get Directions',
-            actionUrl: 'https://maps.google.com'
+            actionUrl: 'https://maps.google.com/?q=51+Indrapuri,+Sector+C,+Jubali+Gate,+Near+Croma,+Bhel,+Bhopal,+Madhya+Pradesh+402022'
         }
     ],
 

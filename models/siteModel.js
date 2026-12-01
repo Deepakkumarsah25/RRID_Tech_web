@@ -11,12 +11,12 @@ const siteModel = {
         faviconUrl: '/assets/rid-logo.svg'
     },
     contact: {
-        phone: '+91 8240740018',
-        phoneRaw: '8240740018',
-        whatsapp: 'https://wa.me/918240740018?text=Hello%20RID%20Tech%2C%20I%20am%20interested%20in%20your%20services.',
-        email: 'contact@ridtech.in',
-        supportEmail: 'support@ridtech.in',
-        address: 'Indrapuri, Bhopal, MP',
+        phone: '+91- 9202707903',
+        phoneRaw: '9202707903',
+        whatsapp: 'https://wa.me/919202707903?text=Hello%20RID%20Tech%2C%20I%20am%20interested%20in%20your%20services.',
+        email: 'ridorg.in@gmail.com',
+        supportEmail: 'ridorg.in@gmail.com',
+        address: '51 Indrapuri, Sector C. Jubali Gate, Near Croma, Bhel, Bhopal, Huzur, Madhya Pradesh, India, (402022)',
         workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM IST'
     },
     navigation: [
@@ -27,7 +27,7 @@ const siteModel = {
         { title: 'Contact Us', url: '/contact', id: 'contact' }
     ],
     socialLinks: [
-        { platform: 'WhatsApp', url: 'https://wa.me/918240740018?text=Hello%20RID%20Tech%20team', icon: 'whatsapp' },
+        { platform: 'WhatsApp', url: 'https://wa.me/919202707903?text=Hello%20RID%20Tech%20team', icon: 'whatsapp' },
         { platform: 'Instagram', url: 'https://instagram.com', icon: 'instagram' },
         { platform: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin' },
         { platform: 'YouTube', url: 'https://youtube.com', icon: 'youtube' }

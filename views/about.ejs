@@ -398,6 +398,32 @@
                     </div>
                 <% }); %>
             </div>
+
+            <!-- Mobile Right-to-Left Continuous Marquee -->
+            <div class="rid-ab-pipeline-marquee" aria-label="Build Process Carousel">
+                <div class="rid-ab-pipeline-track-mob">
+                    <% about.process.forEach(function(pr) { %>
+                        <div class="rid-ab-pipe-card-mob">
+                            <div class="rid-ab-pipe-card-top">
+                                <span class="rid-ab-pipe-step-pill">STEP <%= pr.step %></span>
+                                <span class="rid-ab-pipe-icon-mob"><%= pr.icon %></span>
+                            </div>
+                            <h4><%= pr.title %></h4>
+                            <p><%= pr.desc %></p>
+                        </div>
+                    <% }); %>
+                    <% about.process.forEach(function(pr) { %>
+                        <div class="rid-ab-pipe-card-mob" aria-hidden="true">
+                            <div class="rid-ab-pipe-card-top">
+                                <span class="rid-ab-pipe-step-pill">STEP <%= pr.step %></span>
+                                <span class="rid-ab-pipe-icon-mob"><%= pr.icon %></span>
+                            </div>
+                            <h4><%= pr.title %></h4>
+                            <p><%= pr.desc %></p>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
         </div>
     </section>
 

@@ -16,14 +16,7 @@ const technologyController = {
         if (!match) {
             return res.redirect('/technologies');
         }
-        res.render('technology-detail', {
-            page: 'technologies',
-            pageTitle: `${match.technology.title} Documentation | RID Tech Pvt Ltd`,
-            site: siteModel,
-            category: match.category,
-            technology: match.technology,
-            overviewStats: technologyModel.overviewStats
-        });
+        return res.redirect(`/technologies#${match.technology.slug}`);
     }
 };
 

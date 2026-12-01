@@ -207,6 +207,7 @@
                     if (targetEl) {
                         e.preventDefault();
                         history.pushState(null, '', url.pathname + url.hash);
+                        window.dispatchEvent(new Event('hashchange'));
                         targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                 }

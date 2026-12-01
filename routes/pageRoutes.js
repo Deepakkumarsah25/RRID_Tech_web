@@ -9,7 +9,6 @@ const router = express.Router();
 const homeController = require('../controllers/homeController');
 const aboutController = require('../controllers/aboutController');
 const serviceController = require('../controllers/serviceController');
-const industryController = require('../controllers/industryController');
 const technologyController = require('../controllers/technologyController');
 const insightsController = require('../controllers/insightsController');
 const careerController = require('../controllers/careerController');
@@ -25,11 +24,6 @@ router.get('/about', aboutController.renderAbout);
 router.get('/services', serviceController.renderServices);
 router.get('/services/:slug', serviceController.renderServiceDetail);
 router.get('/service', (req, res) => res.redirect(301, '/services'));
-
-// Industries page routes
-router.get('/industries', industryController.renderIndustries);
-router.get('/industries/:slug', industryController.renderIndustryDetail);
-router.get('/industry', (req, res) => res.redirect(301, '/industries'));
 
 // Technologies & Engineering Documentation routes
 router.get('/technologies', technologyController.renderTechnologies);

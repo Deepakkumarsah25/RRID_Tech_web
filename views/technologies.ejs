@@ -11,14 +11,170 @@
     code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
     database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
     cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
-    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'
   };
+
+  const techDomains = [
+    {
+      slug: 'frontend-technologies',
+      num: '01',
+      label: 'Web Interfaces & UI',
+      title: 'Frontend Technologies',
+      icon: 'globe',
+      summary: 'Fast, responsive, and SEO-friendly web interfaces engineered for SaaS dashboards, enterprise portals, and high-converting storefronts.',
+      highlights: [
+        'Sub-second page loads with SSR/ISR & code splitting',
+        'Mobile-first responsive design systems & accessibility',
+        'Real-time dashboards, charts & interactive workflows'
+      ],
+      tools: [
+        { name: 'React 19', role: 'Component UI' },
+        { name: 'Next.js', role: 'SSR & App Router' },
+        { name: 'TypeScript', role: 'Type Safety' },
+        { name: 'Tailwind CSS', role: 'Design System' },
+        { name: 'Redux / Zustand', role: 'State Management' },
+        { name: 'Vite', role: 'Fast Bundling' }
+      ]
+    },
+    {
+      slug: 'backend-technologies',
+      num: '02',
+      label: 'APIs & Microservices',
+      title: 'Backend Technologies',
+      icon: 'code',
+      summary: 'Modular, secure, and scalable server architectures powering REST/GraphQL APIs, authentication, payments, and background automation.',
+      highlights: [
+        'Clean MVC & service-layered API architecture',
+        'JWT/OAuth2 role-based security & rate limiting',
+        'Payment gateways, webhooks & async job queues'
+      ],
+      tools: [
+        { name: 'Node.js LTS', role: 'Runtime' },
+        { name: 'Express.js', role: 'Web Framework' },
+        { name: 'Python / FastAPI', role: 'High-Speed APIs' },
+        { name: 'GraphQL & REST', role: 'API Contracts' },
+        { name: 'Redis', role: 'Caching & Queues' },
+        { name: 'JWT / OAuth2', role: 'Auth & Security' }
+      ]
+    },
+    {
+      slug: 'mobile-technologies',
+      num: '03',
+      label: 'iOS & Android Apps',
+      title: 'Mobile Technologies',
+      icon: 'smartphone',
+      summary: 'Native and cross-platform mobile applications with smooth 60fps animations, offline-first sync, and reliable push notifications.',
+      highlights: [
+        'Single-codebase iOS & Android delivery with native feel',
+        'Biometric auth, deep linking & real-time GPS/tracking',
+        'App Store & Play Store compliance & release pipelines'
+      ],
+      tools: [
+        { name: 'Flutter', role: 'Cross-Platform' },
+        { name: 'React Native', role: 'JS Native Apps' },
+        { name: 'Swift (iOS)', role: 'Native Apple' },
+        { name: 'Kotlin', role: 'Native Android' },
+        { name: 'Firebase', role: 'Push & Sync' },
+        { name: 'SQLite / Hive', role: 'Offline Storage' }
+      ]
+    },
+    {
+      slug: 'database-cloud',
+      num: '04',
+      label: 'Storage & Infrastructure',
+      title: 'Database & Cloud',
+      icon: 'database',
+      summary: 'High-availability databases and cloud infrastructure designed for zero-downtime scaling, automated backups, and low-latency delivery.',
+      highlights: [
+        'Indexed relational & NoSQL schemas tuned for scale',
+        'Multi-region cloud hosting, CDN & object storage',
+        'Automated daily backups & point-in-time recovery'
+      ],
+      tools: [
+        { name: 'MongoDB', role: 'NoSQL Clusters' },
+        { name: 'PostgreSQL', role: 'Relational SQL' },
+        { name: 'AWS', role: 'EC2, S3 & RDS' },
+        { name: 'Google Cloud', role: 'Cloud Run & GKE' },
+        { name: 'Cloudflare', role: 'CDN & Edge WAF' },
+        { name: 'Prisma / Mongoose', role: 'Data Modeling' }
+      ]
+    },
+    {
+      slug: 'ai-machine-learning',
+      num: '05',
+      label: 'Intelligent Systems',
+      title: 'AI & Machine Learning',
+      icon: 'cpu',
+      summary: 'Practical AI integrations—from RAG knowledge assistants and smart document OCR to workflow automation and predictive analytics.',
+      highlights: [
+        'Custom LLM chatbots & internal knowledge search (RAG)',
+        'Automated document parsing, OCR & data extraction',
+        'Guardrails, evaluation & cost-controlled AI routing'
+      ],
+      tools: [
+        { name: 'Gemini & OpenAI', role: 'LLM APIs' },
+        { name: 'LangChain', role: 'AI Orchestration' },
+        { name: 'Vector DBs', role: 'Semantic Search' },
+        { name: 'Python ML', role: 'Scikit-Learn' },
+        { name: 'OCR & NLP', role: 'Doc Intelligence' },
+        { name: 'FastAPI AI', role: 'Model Serving' }
+      ]
+    },
+    {
+      slug: 'devops-tools',
+      num: '06',
+      label: 'Automation & Reliability',
+      title: 'DevOps & Tools',
+      icon: 'wrench',
+      summary: 'Automated CI/CD pipelines, containerized deployments, and proactive observability so every release ships safely without downtime.',
+      highlights: [
+        'Containerized environments across dev, staging & prod',
+        'Automated testing, linting & zero-downtime rollouts',
+        'Real-time uptime alerts, logs & performance metrics'
+      ],
+      tools: [
+        { name: 'Docker', role: 'Containers' },
+        { name: 'Kubernetes', role: 'Orchestration' },
+        { name: 'GitHub Actions', role: 'CI/CD Pipelines' },
+        { name: 'Nginx', role: 'Reverse Proxy' },
+        { name: 'Linux / PM2', role: 'Process Ops' },
+        { name: 'Grafana & Sentry', role: 'Observability' }
+      ]
+    }
+  ];
+
+  const principles = [
+    {
+      icon: 'zap',
+      title: 'Performance First',
+      desc: 'Every layer is tuned for fast response times, lean bundles, and smooth user experiences on both desktop and mobile networks.'
+    },
+    {
+      icon: 'shield',
+      title: 'Security by Design',
+      desc: 'Encrypted data flows, strict input validation, role-based access control, and hardened cloud configurations built in from day one.'
+    },
+    {
+      icon: 'cloud',
+      title: 'Built to Scale',
+      desc: 'Modular services and cloud-native databases that handle growing traffic and new product features without costly rewrites.'
+    },
+    {
+      icon: 'layers',
+      title: 'Clean Handover',
+      desc: 'Well-structured repositories, environment templates, and clear architecture so your team retains 100% ownership.'
+    }
+  ];
 %>
 
-<main class="rid-services-page" id="main" role="main">
+<main class="rid-services-page rid-tech-onepage" id="main" role="main">
 
-  <!-- 1. STICKY FULL-BLEED TECHNOLOGY VIDEO HERO (MATCHES SERVICES HERO) -->
-  <section class="rid-srvpage-hero rid-srv-section-hero" aria-label="Technologies & Documentation Hero">
+  <!-- 1. STICKY FULL-BLEED TECHNOLOGY VIDEO HERO (FRONTEND VIDEO) -->
+  <section class="rid-srvpage-hero rid-srv-section-hero" aria-label="Technologies Hero">
     <div class="rid-srvpage-hero-video-wrap" aria-hidden="true">
       <video
         class="rid-srvpage-hero-bg-video"
@@ -35,19 +191,22 @@
 
     <div class="rid-srvpage-container">
       <div class="rid-srvpage-hero-content">
-        <span class="rid-srvpage-hero-badge">ENGINEERING DOCUMENTATION &amp; TECH STACK</span>
+        <span class="rid-srvpage-hero-badge">MODERN ENGINEERING STACK</span>
         <h1 class="rid-srvpage-hero-title">
-          Enterprise <span class="rid-srvpage-accent">Technology Stack</span> &amp; Build Docs
+          Technology Stack Built for <span class="rid-srvpage-accent">Speed &amp; Scale</span>
         </h1>
-        <p class="rid-srvpage-hero-sub"><%= techData.hero.subtitle %></p>
+        <p class="rid-srvpage-hero-sub">We combine proven frontend, backend, mobile, cloud, AI, and DevOps technologies to build reliable software that grows with your business.</p>
 
-        <div class="rid-srvpage-hero-actions">
+        <div class="rid-srvpage-hero-actions rid-tech-hero-btns">
           <a class="rid-srvpage-hero-cta" href="/contact#query-form">
-            <span>Discuss Your Architecture</span>
+            <span>Start a Project</span>
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
+          </a>
+          <a class="rid-tech-doc-jump-btn" href="#tech-stack-directory">
+            <span>Explore Our Stack &darr;</span>
           </a>
         </div>
       </div>
@@ -57,14 +216,14 @@
   <!-- 2. CURTAIN SCROLL SHEET -->
   <div class="rid-srvpage-scroll-sheet">
 
+    <!-- OVERVIEW + METRICS -->
     <section class="rid-srvpage-overview-band" id="tech-overview">
       <div class="rid-srvpage-container">
         <div class="rid-srvpage-ov-grid">
           <div class="rid-srvpage-ov-copy">
-            <span class="rid-srvpage-eyebrow"><%= techData.overview.eyebrow %></span>
-            <h2><%= techData.overview.headline %></h2>
-            <p class="rid-srvpage-ov-lead"><%= techData.overview.lead %></p>
-            <p class="rid-srvpage-ov-sub"><%= techData.overview.sublead %></p>
+            <span class="rid-srvpage-eyebrow">ENGINEERING CAPABILITIES</span>
+            <h2>Right Tools for Every Layer of Your Product</h2>
+            <p class="rid-srvpage-ov-lead">Rather than forcing one framework onto every problem, we select battle-tested technologies matched to your product goals, concurrency needs, and long-term maintainability.</p>
           </div>
 
           <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Engineering Metrics">
@@ -79,63 +238,143 @@
       </div>
     </section>
 
-    <% techData.categories.forEach(function(cat) { %>
-      <section class="rid-srvpage-section rid-srvpage-theme-<%= cat.theme %>" id="<%= cat.id %>">
-        <div class="rid-srvpage-container">
-          <header class="rid-srvpage-sec-head">
-            <span class="rid-srvpage-eyebrow"><%= cat.eyebrow %></span>
-            <h2 class="rid-srvpage-sec-title"><%= cat.title %></h2>
-            <p class="rid-srvpage-sec-sub"><%= cat.subtitle %></p>
-          </header>
+    <!-- CLEAN PILL NAVIGATION + TECH STACK SECTIONS -->
+    <section class="rid-tech-showcase-band" id="tech-stack-directory" aria-label="Technology Stack Directory">
+      <div class="rid-srvpage-container">
 
-          <div class="rid-srvpage-cards-grid rid-srvpage-cols-3">
-            <% cat.items.forEach(function(item, itemIdx) { %>
-              <article
-                class="rid-srv-mockup-card rid-srv-reveal"
-                id="<%= item.slug %>"
-                style="--reveal-delay: <%= (itemIdx % 3) * 70 %>ms"
-              >
-                <a class="rid-srv-mockup-frame" href="<%= item.ctaHref %>" aria-label="Explore <%= item.title %> Documentation">
-                  <img
-                    src="<%= item.previewImage %>"
-                    alt="<%= item.title %> — RID Tech Preview"
-                    class="rid-srv-mockup-img"
-                    loading="lazy"
-                  >
-                  <span class="rid-srv-mockup-badge"><%= item.videoSrc.includes('devopsaidata') ? 'AI, Data & DevOps' : 'App Engineering' %></span>
-                  <span class="rid-srv-mockup-num"><%= cat.index %>.<%= itemIdx + 1 %></span>
-                </a>
-
-                <div class="rid-srv-mockup-body">
-                  <div class="rid-srv-mockup-header">
-                    <div class="rid-srv-mockup-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- techIcons[item.icon] || techIcons.code %></svg>
-                    </div>
-                    <h3 class="rid-srv-mockup-title"><%= item.title %></h3>
-                  </div>
-
-                  <p class="rid-srv-mockup-desc"><%= item.desc %></p>
-
-                  <div class="rid-srv-tech-pills">
-                    <% item.tags.forEach(function(tag) { %>
-                      <span class="rid-srv-tech-pill"><%= tag %></span>
-                    <% }); %>
-                  </div>
-
-                  <a class="rid-srv-mockup-btn" href="<%= item.ctaHref %>">
-                    <span><%= item.ctaText %></span>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </article>
+        <!-- Compact Pill Bar (matches clean bottom pill bar style) -->
+        <div class="rid-tech-pill-nav" role="navigation" aria-label="Quick Jump to Technology">
+          <span class="rid-tech-switcher-label">Jump to Stack:</span>
+          <div class="rid-tech-switcher-links">
+            <% techDomains.forEach(function(dom, idx) { %>
+              <a
+                href="#<%= dom.slug %>"
+                class="rid-tech-nav-pill<%= idx === 0 ? ' is-current' : '' %>"
+                data-tech-pill="<%= dom.slug %>"
+              ><%= dom.title %></a>
             <% }); %>
           </div>
         </div>
-      </section>
-    <% }); %>
+
+        <!-- 6 Clean Tech Domain Panels -->
+        <div class="rid-tech-domain-list">
+          <% techDomains.forEach(function(dom) { %>
+            <article class="rid-tech-domain-card" id="<%= dom.slug %>">
+              <div class="rid-tech-domain-info">
+                <div class="rid-tech-domain-head">
+                  <span class="rid-tech-domain-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><%- techIcons[dom.icon] || techIcons.code %></svg>
+                  </span>
+                  <div>
+                    <span class="rid-tech-domain-num"><%= dom.num %> &bull; <%= dom.label %></span>
+                    <h2 class="rid-tech-domain-title"><%= dom.title %></h2>
+                  </div>
+                </div>
+
+                <p class="rid-tech-domain-summary"><%= dom.summary %></p>
+
+                <ul class="rid-tech-domain-highlights">
+                  <% dom.highlights.forEach(function(hl) { %>
+                    <li>
+                      <span class="rid-tech-hl-dot" aria-hidden="true"></span>
+                      <span><%= hl %></span>
+                    </li>
+                  <% }); %>
+                </ul>
+              </div>
+
+              <div class="rid-tech-tools-panel">
+                <span class="rid-tech-tools-heading">Core Stack &amp; Frameworks</span>
+                <div class="rid-tech-tools-grid">
+                  <% dom.tools.forEach(function(tool) { %>
+                    <div class="rid-tech-tool-tile">
+                      <span class="rid-tech-tool-name"><%= tool.name %></span>
+                      <span class="rid-tech-tool-role"><%= tool.role %></span>
+                    </div>
+                  <% }); %>
+                </div>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ENGINEERING PRINCIPLES -->
+    <section class="rid-tech-principles-band" aria-label="Engineering Principles">
+      <div class="rid-srvpage-container">
+        <header class="rid-tech-principles-head">
+          <span class="rid-srvpage-eyebrow">HOW WE ENGINEER</span>
+          <h2>Built for Reliability, Security &amp; Long-Term Growth</h2>
+        </header>
+
+        <div class="rid-tech-principles-grid">
+          <% principles.forEach(function(pr) { %>
+            <div class="rid-tech-principle-card">
+              <span class="rid-tech-principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- techIcons[pr.icon] || techIcons.zap %></svg>
+              </span>
+              <h3><%= pr.title %></h3>
+              <p><%= pr.desc %></p>
+            </div>
+          <% }); %>
+        </div>
+
+        <!-- Mobile Right-to-Left Continuous Marquee -->
+        <div class="rid-tech-principles-marquee" aria-label="Engineering Principles Carousel">
+          <div class="rid-tech-principles-track">
+            <% principles.forEach(function(pr) { %>
+              <div class="rid-tech-principle-card rid-tech-principle-card--mob">
+                <span class="rid-tech-principle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- techIcons[pr.icon] || techIcons.zap %></svg>
+                </span>
+                <h3><%= pr.title %></h3>
+                <p><%= pr.desc %></p>
+              </div>
+            <% }); %>
+            <% principles.forEach(function(pr) { %>
+              <div class="rid-tech-principle-card rid-tech-principle-card--mob" aria-hidden="true">
+                <span class="rid-tech-principle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- techIcons[pr.icon] || techIcons.zap %></svg>
+                </span>
+                <h3><%= pr.title %></h3>
+                <p><%= pr.desc %></p>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA + QUICK TECH PILLS -->
+    <section class="rid-tech-switcher-band" aria-label="Start a Project">
+      <div class="rid-srvpage-container">
+        <div class="rid-tech-cta-banner">
+          <div class="rid-tech-cta-copy">
+            <span class="rid-tech-cta-eyebrow">LET'S BUILD TOGETHER</span>
+            <h3>Need Help Choosing the Right Tech Stack?</h3>
+            <p>Share your product idea with our architects and get a clear recommendation on stack, timeline, and delivery.</p>
+          </div>
+          <a class="rid-srvpage-hero-cta" href="/contact#query-form">
+            <span>Discuss Your Project</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="rid-tech-switcher-inner">
+          <span class="rid-tech-switcher-label">Jump to Stack:</span>
+          <div class="rid-tech-switcher-links">
+            <% techDomains.forEach(function(dom) { %>
+              <a href="#<%= dom.slug %>" data-tech-pill="<%= dom.slug %>"><%= dom.title %></a>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </div>
 
@@ -143,28 +382,44 @@
 
 <script>
 (function () {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.rid-srv-mockup-card'));
-  cards.forEach(function (card) {
-    card.addEventListener('mousemove', function (e) {
-      var rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-    });
-  });
+  function scrollToTarget(targetEl) {
+    if (!targetEl) return;
+    var headerEl = document.getElementById('rid-site-header');
+    var headerOffset = headerEl ? headerEl.offsetHeight + 10 : 94;
+    var y = targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
 
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          io.unobserve(entry.target);
+  var jumpBtn = document.querySelector('.rid-tech-doc-jump-btn');
+  if (jumpBtn) {
+    jumpBtn.addEventListener('click', function (e) {
+      var href = jumpBtn.getAttribute('href') || '';
+      var id = href.replace(/^#/, '');
+      var target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      scrollToTarget(target);
+    });
+  }
+
+  var pills = Array.prototype.slice.call(document.querySelectorAll('[data-tech-pill]'));
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function (e) {
+      var slug = pill.getAttribute('data-tech-pill');
+      var target = slug ? document.getElementById(slug) : null;
+      if (!target) return;
+      e.preventDefault();
+      pills.forEach(function (p) {
+        if (p.classList.contains('rid-tech-nav-pill')) {
+          p.classList.toggle('is-current', p.getAttribute('data-tech-pill') === slug);
         }
       });
-    }, { threshold: 0.12 });
-    cards.forEach(function (card) { io.observe(card); });
-  } else {
-    cards.forEach(function (card) { card.classList.add('is-revealed'); });
-  }
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + slug);
+      }
+      scrollToTarget(target);
+    });
+  });
 })();
 </script>
 
