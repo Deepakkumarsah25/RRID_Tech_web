@@ -51,19 +51,12 @@
     <section class="rid-portfolio-section" id="featured-projects">
         <div class="rid-proj-container">
             
-            <!-- Section Header & Category Filter Tabs -->
+            <!-- Category Filter Tabs & Simple One-Line Heading -->
             <div class="rid-port-header-wrap">
                 <div class="rid-port-header-left">
-                    <div class="rid-port-badge">
-                        <span class="rid-port-pulse-dot"></span>
-                        <span>PRODUCTION-GRADE CASE STUDIES</span>
-                    </div>
                     <h2 class="rid-port-main-heading">
-                        Featured Client Products &amp; <span class="rid-port-heading-gradient">Software in Action</span>
+                        Client &amp; <span class="rid-port-heading-gradient">Recent Projects</span>
                     </h2>
-                    <p class="rid-port-subheading">
-                        Explore our track record of custom web applications, native mobile apps, and high-concurrency broadcast platforms engineered for verified production impact.
-                    </p>
                 </div>
 
                 <!-- Interactive Category Filter -->
@@ -80,40 +73,22 @@
                 </div>
             </div>
 
-            <!-- Alternating Editorial Case Study Rows (Non-Generic Asymmetric Layout) -->
+            <!-- Alternating Editorial Case Study Rows (Sticky Stacking Cards) -->
             <div class="rid-portfolio-list" id="portfolio-list">
+                <% const cardBgs = ['#ffffff', '#f8fafc', '#f0f7ff', '#f8faff', '#f4f9ff', '#ffffff']; %>
                 <% portfolio.projects.forEach(function(item, index) { 
                     const isEven = (index % 2 === 1);
                 %>
                     <article class="rid-case-row <%= isEven ? 'rid-case-reversed' : '' %>" 
                              data-category="<%= item.category %>" 
-                             id="project-<%= item.id %>">
+                             id="project-<%= item.id %>"
+                             style="--i:<%= index %>;--card-bg:<%= cardBgs[index % cardBgs.length] %>">
 
-                        <!-- Visual Column (Browser Window or Mobile Frame) -->
+                        <!-- Visual Column (Clean Device Preview) -->
                         <div class="rid-case-visual-col">
                             <div class="rid-device-frame <%= item.deviceType === 'mobile' ? 'frame-mobile-app' : 'frame-desktop-browser' %>">
-                                
-                                <!-- Frame Top Chrome -->
-                                <div class="rid-frame-chrome">
-                                    <div class="rid-frame-dots" aria-hidden="true">
-                                        <span class="rid-dot dot-red"></span>
-                                        <span class="rid-dot dot-yellow"></span>
-                                        <span class="rid-dot dot-green"></span>
-                                    </div>
-                                    <div class="rid-frame-url">
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                                        <span><%= item.displayUrl %></span>
-                                    </div>
-                                    <% if (item.isLive) { %>
-                                        <span class="rid-frame-live-chip">
-                                            <span class="rid-live-dot"></span> LIVE
-                                        </span>
-                                    <% } else { %>
-                                        <span class="rid-frame-tech-chip"><%= item.category === 'mobile' ? 'APP' : 'PORTAL' %></span>
-                                    <% } %>
-                                </div>
 
-                                <!-- Screen Preview with Interactive Zoom & Shine -->
+                                <!-- Screen Preview (Directly Clickable When Live URL Exists) -->
                                 <div class="rid-screen-viewport">
                                     <% if (item.liveUrl) { %>
                                         <a href="<%= item.liveUrl %>" target="_blank" rel="noopener noreferrer" class="rid-screen-link" aria-label="Visit live <%= item.title %>">
@@ -121,12 +96,6 @@
                                                  alt="<%= item.title %> preview" 
                                                  class="rid-screen-img" 
                                                  loading="lazy" />
-                                            <div class="rid-screen-overlay">
-                                                <span class="rid-overlay-btn">
-                                                    Launch Live Site 
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                                </span>
-                                            </div>
                                         </a>
                                     <% } else { %>
                                         <div class="rid-screen-static">
@@ -134,12 +103,6 @@
                                                  alt="<%= item.title %> preview" 
                                                  class="rid-screen-img" 
                                                  loading="lazy" />
-                                            <div class="rid-screen-overlay">
-                                                <span class="rid-overlay-btn">
-                                                    Production Application
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                                </span>
-                                            </div>
                                         </div>
                                     <% } %>
                                 </div>
@@ -158,24 +121,21 @@
                             <h3 class="rid-case-title"><%= item.title %></h3>
                             <h4 class="rid-case-subtitle"><%= item.subtitle %></h4>
 
-                            <p class="rid-case-desc"><%= item.description %></p>
-
-                            <!-- Key Technical Highlights Tags -->
-                            <div class="rid-case-tags">
-                                <% item.tags.forEach(function(tag) { %>
-                                    <span class="rid-case-tag"><%= tag %></span>
+                            <!-- Point-Wise Engineering Highlights -->
+                            <ul class="rid-case-points">
+                                <%
+                                    const casePoints = (item.highlights && item.highlights.length)
+                                        ? item.highlights
+                                        : String(item.description || '')
+                                            .split(/\.\s+/)
+                                            .map(s => s.replace(/\.$/, '').trim())
+                                            .filter(Boolean)
+                                            .slice(0, 5);
+                                %>
+                                <% casePoints.forEach(function(pt) { %>
+                                    <li><%= pt %></li>
                                 <% }); %>
-                            </div>
-
-                            <!-- Performance & Engineering Metrics -->
-                            <div class="rid-case-metrics-grid">
-                                <% item.metrics.forEach(function(m) { %>
-                                    <div class="rid-case-metric-item">
-                                        <span class="rid-metric-val"><%= m.value %></span>
-                                        <span class="rid-metric-lbl"><%= m.label %></span>
-                                    </div>
-                                <% }); %>
-                            </div>
+                            </ul>
 
                             <!-- Action CTAs -->
                             <div class="rid-case-actions">
@@ -184,27 +144,22 @@
                                        target="_blank" 
                                        rel="noopener noreferrer" 
                                        class="rid-case-btn-primary">
-                                        <span>Visit Live Website</span>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <span>See Live</span>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                             <polyline points="15 3 21 3 21 9"></polyline>
                                             <line x1="10" y1="14" x2="21" y2="3"></line>
                                         </svg>
                                     </a>
+                                    <a href="/contact?service=<%= encodeURIComponent(item.categoryLabel) %>" class="rid-case-btn-secondary">
+                                        <span>Let's Build &gt;</span>
+                                    </a>
                                 <% } else { %>
                                     <a href="/contact?project=<%= encodeURIComponent(item.title) %>" 
                                        class="rid-case-btn-primary">
-                                        <span>Request App Demo &amp; Architecture</span>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                                            <polyline points="12 5 19 12 12 19"></polyline>
-                                        </svg>
+                                        <span>Let's Build &gt;</span>
                                     </a>
                                 <% } %>
-
-                                <a href="/contact?service=<%= encodeURIComponent(item.categoryLabel) %>" class="rid-case-btn-secondary">
-                                    <span>Inquire Similar Solution</span>
-                                </a>
                             </div>
                         </div>
 
@@ -244,11 +199,47 @@
 <%- include('partials/footer') %>
 <%- include('partials/scripts') %>
 
-<!-- Client-side Interactive Filter Script -->
+<!-- Client-side Interactive Filter & Sticky Card Stack Script -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const filterBtns = document.querySelectorAll('.rid-filter-btn');
-    const caseRows = document.querySelectorAll('.rid-case-row');
+    const caseRows = Array.from(document.querySelectorAll('.rid-case-row'));
+    const portfolioSection = document.getElementById('featured-projects');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = v => Math.max(0, Math.min(1, v));
+
+    function getVisibleRows() {
+        return caseRows.filter(row => row.style.display !== 'none');
+    }
+
+    function reindexVisibleRows() {
+        getVisibleRows().forEach((row, idx) => {
+            row.style.setProperty('--i', idx);
+            row.style.setProperty('--d', '0');
+            row.style.setProperty('--tilt', idx % 2 === 0 ? '-1.6deg' : '1.6deg');
+        });
+    }
+
+    function stackTick() {
+        if (reduceMotion || !portfolioSection) return;
+        const secRect = portfolioSection.getBoundingClientRect();
+        if (secRect.bottom <= -100 || secRect.top >= window.innerHeight + 100) return;
+
+        const visible = getVisibleRows();
+        visible.forEach((card, idx) => {
+            const rc = card.getBoundingClientRect();
+            const nextCard = visible[idx + 1];
+            let t = 0;
+            if (nextCard) {
+                t = clamp((rc.bottom - nextCard.getBoundingClientRect().top) / Math.max(1, rc.height - 18));
+            }
+            const q = t.toFixed(2);
+            if (card.__q !== q) {
+                card.__q = q;
+                card.style.setProperty('--d', q);
+            }
+        });
+    }
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', function() {
@@ -262,24 +253,34 @@ document.addEventListener('DOMContentLoaded', function() {
             this.classList.add('rid-filter-active');
             this.setAttribute('aria-selected', 'true');
 
-            // Filter items with smooth transition
+            // Filter items with smooth transition and re-index stack order
             caseRows.forEach(row => {
                 const rowCat = row.getAttribute('data-category');
                 if (filter === 'all' || rowCat === filter) {
                     row.style.display = 'grid';
                     setTimeout(() => {
                         row.style.opacity = '1';
-                        row.style.transform = 'translateY(0)';
                     }, 20);
                 } else {
                     row.style.opacity = '0';
-                    row.style.transform = 'translateY(16px)';
                     setTimeout(() => {
                         row.style.display = 'none';
+                        reindexVisibleRows();
+                        stackTick();
                     }, 250);
                 }
             });
+
+            setTimeout(() => {
+                reindexVisibleRows();
+                stackTick();
+            }, 30);
         });
     });
+
+    reindexVisibleRows();
+    stackTick();
+    window.addEventListener('scroll', stackTick, { passive: true });
+    window.addEventListener('resize', stackTick);
 });
 </script>

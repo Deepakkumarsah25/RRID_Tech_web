@@ -512,8 +512,8 @@ const careerModel = {
     },
 
     hackInnovates: {
-        eyebrow: 'CAREERS & INNOVATION • RID TECH HACKINNOVATES',
-        headline: 'HackInnovates: Register Your 3-Member Squad & Pick Your Challenge',
+        eyebrow: 'CAREERS & INNOVATION • RID TECH HACKINNOVATE',
+        headline: 'HackInnovate: Register Your 3-Member Squad & Pick Your Challenge',
         lead: 'Form a team of 1 Team Leader and 2 Team Members, choose from 20 real-world engineering & AI problem statements, review the Terms & Conditions, and submit your entry.',
         ideas: [
             { num: '01', domain: 'EdTech', title: 'Smart Campus Attendance & QR/Face Check-In', desc: 'Real-time classroom attendance tracker with instant absentee alerts and faculty reports.' },

@@ -57,6 +57,10 @@ const projectSchema = new mongoose.Schema({
         type: String,
         trim: true
     }],
+    highlights: [{
+        type: String,
+        trim: true
+    }],
     metrics: [{
         label: String,
         value: String

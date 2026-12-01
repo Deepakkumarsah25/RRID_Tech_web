@@ -13,9 +13,24 @@ const projectController = {
         try {
             const dbProjects = await Project.find({}).sort({ order: 1 }).lean();
             if (dbProjects && dbProjects.length > 0) {
+                const staticById = new Map(projectModel.projects.map(p => [p.id, p]));
+                const staticByTitle = new Map(projectModel.projects.map(p => [(p.title || '').toLowerCase(), p]));
+                const mergedProjects = dbProjects.map((p, idx) => {
+                    const fallback =
+                        staticById.get(p.id) ||
+                        staticByTitle.get((p.title || '').toLowerCase()) ||
+                        projectModel.projects[idx];
+                    return {
+                        ...(fallback || {}),
+                        ...p,
+                        highlights: (p.highlights && p.highlights.length)
+                            ? p.highlights
+                            : (fallback && fallback.highlights ? fallback.highlights : undefined)
+                    };
+                });
                 portfolio = {
                     categories: projectModel.categories,
-                    projects: dbProjects
+                    projects: mergedProjects
                 };
             }
         } catch (e) {

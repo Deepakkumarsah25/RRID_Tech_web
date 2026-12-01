@@ -1,0 +1,34 @@
+<%- include('partials/head') %>
+<link rel="stylesheet" href="/css/hackathon.css">
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<main class="hk-page" id="main" role="main" style="padding:130px 0 80px;">
+  <div class="hk-wrap" style="max-width:480px;">
+    <section class="hk-section">
+      <h1 class="hk-sec-title">Hackathon Admin Login</h1>
+      <p class="hk-sec-sub">Sign in with your RID Tech administrator credentials.</p>
+
+      <% if (error) { %>
+        <div class="hk-alert hk-alert-error" role="alert"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="/hackathon/admin/login">
+        <div class="hk-field" style="margin-bottom:14px;">
+          <label for="adminEmail">Admin Email</label>
+          <input id="adminEmail" name="email" type="email" required autocomplete="username" placeholder="admin@ridtech.in" />
+        </div>
+        <div class="hk-field" style="margin-bottom:18px;">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="hk-btn-primary" style="width:100%;">Sign In</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
