@@ -10,6 +10,7 @@ const { connectDB, getStatus } = require('./config/db');
 
 const pageRoutes = require('./routes/pageRoutes');
 const contactRoutes = require('./routes/contactRoutes');
+const hackathonRoutes = require('./routes/hackathonRoutes');
 const siteModel = require('./models/siteModel');
 
 // Initialize MongoDB Connection
@@ -41,6 +42,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Mount application routes
+app.use('/', hackathonRoutes);
 app.use('/', pageRoutes);
 app.use('/', contactRoutes);
 

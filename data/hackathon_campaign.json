@@ -1,0 +1,59 @@
+{
+  "slug": "default",
+  "title": "RID Tech HackInnovate 2026",
+  "tagline": "RESEARCH. INNOVATE. DISCOVERY.",
+  "description": "An intensive 4–5 hour offline on-campus hackathon where student teams collaborate with industry mentors to build working prototypes for real-world challenges revealed live at the institute.",
+  "theme": "Applied Software Engineering, Smart Campus & Practical AI",
+  "eventDate": "TBA — Coming Soon",
+  "venue": "RID Tech, Indrapuri",
+  "whatsappGroupUrl": "https://wa.me/918240740018?text=Hello%20RID%20Tech%2C%20I%20want%20to%20join%20the%20Hackathon%20WhatsApp%20group.",
+  "registrationDeadline": "Open Until Slots Fill",
+  "registrationStatus": "open",
+  "minTeamSize": 1,
+  "maxTeamSize": 3,
+  "duration": "4–5 Hours",
+  "prizePool": "₹5,000",
+  "prizes": [
+    {
+      "rank": "First Prize",
+      "reward": "₹2,500 + Trophy"
+    },
+    {
+      "rank": "Second Prize",
+      "reward": "₹1,500 + Trophy"
+    },
+    {
+      "rank": "Third Prize",
+      "reward": "₹1,000 + Trophy"
+    }
+  ],
+  "mentors": [],
+  "guidelines": [
+    "Team size must be between 1 and 3 members (including the team leader).",
+    "Physical participation at the institute venue is mandatory.",
+    "Only the broad theme is announced beforehand; the actual problem statement is revealed live on event day.",
+    "Teams must complete their prototype within the allotted 4–5 hour build window.",
+    "Mentors provide guidance and architectural feedback only—they do not write code or build projects for teams.",
+    "Judges’ evaluation and decisions are final."
+  ],
+  "problemStatement": "",
+  "problemStatementPublished": false,
+  "winnersPublished": false,
+  "winners": {
+    "first": {
+      "teamId": "",
+      "teamName": "",
+      "remark": ""
+    },
+    "second": {
+      "teamId": "",
+      "teamName": "",
+      "remark": ""
+    },
+    "third": {
+      "teamId": "",
+      "teamName": "",
+      "remark": ""
+    }
+  }
+}
