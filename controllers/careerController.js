@@ -95,7 +95,7 @@ const careerController = {
     renderHackInnovates: (req, res) => {
         res.render('career-hackinnovates', {
             page: 'careers',
-            pageTitle: 'HackInnovates | Team Registration & Problem Statements - RID Tech',
+            pageTitle: 'HackInnovate | Team Registration & Problem Statements - RID Tech',
             site: siteModel,
             hackData: careerModel.hackInnovates,
             overviewStats: careerModel.overviewStats
