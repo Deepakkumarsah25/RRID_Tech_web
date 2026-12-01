@@ -415,48 +415,6 @@ const serviceModel = {
                         ['globe', 'Local Launch Readiness Check', 'Pre-launch review of digital listings, contact points, and portfolio materials.', 'Step 08', 'Launch Prep'],
                         ['headphones', 'Dedicated Launch Coordination', 'Guided support through your initial client pitches and early project kickoffs.', 'Step 09', 'Go-Live']
                     ])
-                },
-                {
-                    slug: 'partner-technical-support',
-                    icon: 'headphones',
-                    title: 'Partner Technical Support',
-                    desc: 'Ongoing project delivery guidance and operational platform assistance from our multidisciplinary engineering squad.',
-                    tags: ['Delivery Guidance', 'Architecture Review', 'Team Support'],
-                    ctaText: 'View 9 Deliverables',
-                    ctaHref: '/services/partner-technical-support',
-                    contactHref: '/contact#query-form',
-                    cards: makeCards([
-                        ['headphones', 'Technical Pre-Sales Consultation', 'Have lead engineers join client calls to answer architecture, stack, and feasibility questions.', 'Pre-Sales Help', 'Advisory'],
-                        ['compass', 'Custom Effort & Timeline Estimation', 'Accurate scope breakdowns and sprint estimates so partner quotes stay realistic and dependable.', 'Scope Sizing', 'Planning'],
-                        ['code', 'Full-Stack Production Delivery', 'End-to-end engineering executed cleanly by frontend, backend, mobile, and QA specialists.', 'Build Execution', 'Engineering'],
-                        ['palette', 'Interactive Prototype Preparation', 'Clickable Figma previews helping partners win client confidence before full development starts.', 'Client Previews', 'Design'],
-                        ['checkSquare', 'Pre-Release QA & Security Checks', 'Structured testing across functional edge cases, mobile views, and performance prior to delivery.', 'QA Sign-Off', 'Quality'],
-                        ['cloud', 'Domain, SSL & Hosting Provisioning', 'Smooth deployment configuration, DNS updates, and SSL activation handled for client handoff.', 'Go-Live Ops', 'Cloud'],
-                        ['server', 'Maintenance & Feature Extensions', 'Ongoing support for post-launch enhancements, bug fixes, and server health checks.', 'Post-Launch SLA', 'Retainer'],
-                        ['layers', 'Transparent Sprint Progress Visibility', 'Staging preview links keeping partners informed at every milestone for smooth client demos.', 'Staging Links', 'Visibility'],
-                        ['shield', 'Confidential & Dependable Partnership', 'Clean NDAs and white-glove technical coordination backing every partner engagement.', 'Trusted Ops', 'Governance']
-                    ])
-                },
-                {
-                    slug: 'about-rid-tech-studio',
-                    icon: 'users',
-                    title: 'About RID Tech Studio',
-                    desc: 'Explore our Indrapuri, Bhopal engineering studio, multidisciplinary team, shipped projects, and core capabilities.',
-                    tags: ['Studio Overview', 'Leadership Team', 'Tech Stack'],
-                    ctaText: 'View 9 Deliverables',
-                    ctaHref: '/services/about-rid-tech-studio',
-                    contactHref: '/about',
-                    cards: makeCards([
-                        ['building', 'Indrapuri, Bhopal Engineering Hub', 'Operating from our development studio in Bhopal, Madhya Pradesh serving clients worldwide.', 'Headquarters', 'Location'],
-                        ['users', 'Multidisciplinary Leadership & Team', 'Solution architects, full-stack developers, UI/UX designers, and AI engineers working in sync.', 'Core Squad', 'People'],
-                        ['code', '100% Bespoke Development Culture', 'Writing clean, modular code tailored specifically to each client’s workflows rather than rigid templates.', 'Zero Templates', 'Craft'],
-                        ['layers', 'Proven Web, Mobile & Campaign Delivery', 'Track record spanning public advocacy portals, native mobile apps, and corporate platforms.', 'Shipped Work', 'Portfolio'],
-                        ['cpu', 'Modern Enterprise Tech Stack', 'Production mastery across React, Next.js, Node.js, Python, Flutter, Docker, MongoDB, and AWS.', 'Modern Stack', 'Technology'],
-                        ['palette', 'Human-Centered Design Thinking', 'Balancing visual clarity, fast rendering, and effortless usability in every digital product.', 'UX Craft', 'Design'],
-                        ['checkSquare', 'Sprint-Based Agile Process', '2-week delivery cycles moving smoothly from discovery and prototyping to QA and launch.', 'Agile Rhythm', 'Process'],
-                        ['shield', 'Strict NDA & Full Code Ownership', 'Protecting client IP and delivering clean, documented repositories from day one.', 'Full Ownership', 'Trust'],
-                        ['headphones', 'Long-Term Engineering Partnerships', 'Focused on building lasting software products backed by responsive ongoing technical support.', 'Partner Mindset', 'Commitment']
-                    ])
                 }
             ]
         }
@@ -528,9 +486,7 @@ const serviceModel = {
         'digital-marketing': '/assets/images/Sharp.webp',
         'seo': '/assets/images/Freshofresh.webp',
         'rid-tech-franchise': '/assets/images/about-hero-engineers.jpg',
-        'franchise-inquiry': '/assets/images/image-2.jpg',
-        'partner-technical-support': '/assets/images/projects-hero-user.jpg',
-        'about-rid-tech-studio': '/assets/images/project-ridtech.png'
+        'franchise-inquiry': '/assets/images/image-2.jpg'
     };
 
     var categoryFilterLabels = {

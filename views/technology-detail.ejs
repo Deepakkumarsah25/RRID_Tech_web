@@ -1,0 +1,413 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<%
+  const techIcons = {
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    shoppingBag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+    bot: '<rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    server: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    trendingUp: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    checkSquare: '<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+    plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>'
+  };
+%>
+
+<main class="rid-services-page rid-srvdetail-page" id="main" role="main">
+
+  <!-- 1. STICKY TECHNOLOGY HERO VIDEO (EXACT SAME VIDEO BEHAVIOR & THEME AS SERVICES) -->
+  <section class="rid-srvpage-hero rid-srv-section-hero" aria-label="<%= technology.title %>">
+    <div class="rid-srvpage-hero-video-wrap" aria-hidden="true">
+      <video
+        class="rid-srvpage-hero-bg-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source src="<%= technology.videoSrc %>" type="video/mp4">
+      </video>
+      <div class="rid-srvpage-hero-overlay"></div>
+    </div>
+
+    <div class="rid-srvpage-container">
+      <div class="rid-srvpage-hero-content">
+        <span class="rid-srvpage-hero-badge"><%= category.title %> • DOCUMENTATION</span>
+        <h1 class="rid-srvpage-hero-title"><%= technology.title %></h1>
+        <p class="rid-srvpage-hero-sub"><%= technology.desc %></p>
+
+        <div class="rid-srvpage-hero-actions rid-tech-hero-btns">
+          <a class="rid-srvpage-hero-cta" href="<%= technology.contactHref %>">
+            <span>Discuss the Project</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a class="rid-tech-doc-jump-btn" href="#tech-documentation">
+            <span>Read Build Documentation &darr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CURTAIN SCROLL SHEET: OVERVIEW + DOCUMENTATION + WHAT WE BUILD MODULES -->
+  <div class="rid-srvpage-scroll-sheet">
+
+    <!-- OVERVIEW + METRICS + CORE TOOLS -->
+    <section class="rid-srvpage-overview-band" id="technology-overview" aria-label="Technology Overview">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvpage-ov-grid">
+          <div class="rid-srvpage-ov-copy">
+            <span class="rid-srvpage-eyebrow"><%= technology.overview.eyebrow %></span>
+            <h2><%= technology.overview.headline %></h2>
+            <p class="rid-srvpage-ov-lead"><%= technology.overview.lead %></p>
+            <p class="rid-srvpage-ov-sub"><%= technology.overview.sublead %></p>
+
+            <div class="rid-tech-stack-chip-row" aria-label="Core Technologies Used">
+              <% (technology.stackTools || []).forEach(function(tool) { %>
+                <span class="rid-tech-stack-chip"><%= tool %></span>
+              <% }); %>
+            </div>
+          </div>
+
+          <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Delivery Metrics">
+            <% (overviewStats || []).forEach(function(stat) { %>
+              <div class="rid-srvpage-metric-box" role="listitem">
+                <div class="rid-srvpage-metric-num"><%= stat.number %></div>
+                <div class="rid-srvpage-metric-lbl"><%= stat.label %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRUCTURED ENGINEERING DOCUMENTATION: WHAT WE BUILD & HOW IT WORKS -->
+    <section class="rid-tech-doc-section" id="tech-documentation" aria-label="<%= technology.title %> Documentation">
+      <div class="rid-srvpage-container">
+        <header class="rid-tech-doc-header">
+          <span class="rid-srvpage-eyebrow">TECHNICAL DOCUMENTATION &bull; WHAT WE BUILD</span>
+          <h2 class="rid-tech-doc-title">How We Use <%= technology.title %> &amp; Systems We Build</h2>
+          <p class="rid-tech-doc-subtitle">Structured reference covering production systems built with this stack, our 4-stage engineering blueprint, and quality gates.</p>
+        </header>
+
+        <!-- Documentation Sub-Block A: What We Build Reference Table / Cards -->
+        <div class="rid-tech-doc-block">
+          <div class="rid-tech-doc-block-head">
+            <span class="rid-tech-doc-step-tag">DOC 01</span>
+            <h3>Production Solutions Built Using <%= technology.title %></h3>
+          </div>
+
+          <div class="rid-tech-matrix-grid">
+            <% (technology.documentation.whatWeBuildMatrix || []).forEach(function(row, rIdx) { %>
+              <article class="rid-tech-matrix-card">
+                <div class="rid-tech-matrix-top">
+                  <span class="rid-tech-matrix-idx">0<%= rIdx + 1 %></span>
+                  <h4><%= row.solution %></h4>
+                </div>
+                <div class="rid-tech-matrix-meta">
+                  <span class="rid-tech-meta-label">Primary Stack Used</span>
+                  <p class="rid-tech-meta-val"><%= row.stack %></p>
+                </div>
+                <div class="rid-tech-matrix-meta">
+                  <span class="rid-tech-meta-label">What We Deliver in Production</span>
+                  <p class="rid-tech-meta-output"><%= row.output %></p>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        </div>
+
+        <!-- Documentation Sub-Block B: Architecture Workflow Blueprint -->
+        <div class="rid-tech-doc-block">
+          <div class="rid-tech-doc-block-head">
+            <span class="rid-tech-doc-step-tag">DOC 02</span>
+            <h3>Engineering Architecture Blueprint</h3>
+          </div>
+
+          <div class="rid-tech-arch-grid">
+            <% (technology.documentation.architectureSteps || []).forEach(function(item) { %>
+              <article class="rid-tech-arch-card">
+                <span class="rid-tech-arch-num">STEP <%= item.step %></span>
+                <h4><%= item.title %></h4>
+                <p><%= item.detail %></p>
+              </article>
+            <% }); %>
+          </div>
+        </div>
+
+        <!-- Documentation Sub-Block C: Production Standards & SLA Checklist -->
+        <div class="rid-tech-doc-block rid-tech-standards-box">
+          <div class="rid-tech-doc-block-head">
+            <span class="rid-tech-doc-step-tag">DOC 03</span>
+            <h3>Production Readiness &amp; Quality Checklist</h3>
+          </div>
+          <ul class="rid-tech-standards-list">
+            <% (technology.documentation.standards || []).forEach(function(std) { %>
+              <li>
+                <span class="rid-tech-check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span><%= std %></span>
+              </li>
+            <% }); %>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 INTERACTIVE "WHAT WE BUILD" DELIVERABLE CARDS -->
+    <section class="rid-srvd-section" id="tech-build-cards" aria-label="Deliverable Modules Built with <%= technology.title %>">
+      <div class="rid-srvpage-container">
+        <header class="rid-srvd-head-row" style="margin-bottom: 32px;">
+          <div>
+            <span class="rid-srvpage-eyebrow">LIVE SOLUTION MODULES</span>
+            <h2 class="rid-srvpage-sec-title">What You Can Build With Our <%= technology.title %> Team</h2>
+          </div>
+        </header>
+
+        <div class="rid-srvd-grid" id="techDetailCardsGrid">
+          <% technology.cards.forEach(function(card, idx) { %>
+            <article
+              class="rid-srv-mockup-card rid-srv-reveal"
+              data-card-index="<%= idx %>"
+              style="--reveal-delay: <%= (idx % 3) * 70 %>ms"
+            >
+              <div
+                class="rid-srv-mockup-frame rid-srv-inspect-trigger"
+                role="button"
+                tabindex="0"
+                aria-label="Inspect <%= card.title %> details"
+                data-card-index="<%= idx %>"
+              >
+                <img
+                  src="<%= card.image %>"
+                  alt="<%= card.title %> — RID Tech Preview"
+                  class="rid-srv-mockup-img"
+                  loading="<%= idx < 3 ? 'eager' : 'lazy' %>"
+                >
+                <span class="rid-srv-mockup-badge"><%= card.spec %></span>
+                <span class="rid-srv-mockup-num"><%= card.num %></span>
+                <span class="rid-srv-mockup-inspect-pill" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  Quick Inspect
+                </span>
+              </div>
+
+              <div class="rid-srv-mockup-body">
+                <div class="rid-srv-mockup-header">
+                  <div class="rid-srv-mockup-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- techIcons[card.icon] || techIcons.code %></svg>
+                  </div>
+                  <h3 class="rid-srv-mockup-title"><%= card.title %></h3>
+                </div>
+
+                <p class="rid-srv-mockup-desc"><%= card.desc %></p>
+
+                <a class="rid-srv-mockup-btn" href="<%= technology.contactHref %>">
+                  <span>Build With This Stack</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL TECHNOLOGY STACKS QUICK SWITCHER -->
+    <section class="rid-tech-switcher-band" aria-label="Switch Technology Documentation">
+      <div class="rid-srvpage-container">
+        <div class="rid-tech-switcher-inner">
+          <span class="rid-tech-switcher-label">Explore Other Technology Docs:</span>
+          <div class="rid-tech-switcher-links">
+            <a href="/technologies/frontend-technologies" class="<%= technology.slug === 'frontend-technologies' ? 'is-current' : '' %>">Frontend Technologies</a>
+            <a href="/technologies/backend-technologies" class="<%= technology.slug === 'backend-technologies' ? 'is-current' : '' %>">Backend Technologies</a>
+            <a href="/technologies/mobile-technologies" class="<%= technology.slug === 'mobile-technologies' ? 'is-current' : '' %>">Mobile Technologies</a>
+            <a href="/technologies/database-cloud" class="<%= technology.slug === 'database-cloud' ? 'is-current' : '' %>">Database &amp; Cloud</a>
+            <a href="/technologies/ai-machine-learning" class="<%= technology.slug === 'ai-machine-learning' ? 'is-current' : '' %>">AI &amp; Machine Learning</a>
+            <a href="/technologies/devops-tools" class="<%= technology.slug === 'devops-tools' ? 'is-current' : '' %>">DevOps &amp; Tools</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- INTERACTIVE QUICK INSPECT MODAL -->
+  <div class="rid-srv-modal-backdrop" id="techInspectModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="techModalTitle">
+    <div class="rid-srv-modal-dialog">
+      <button type="button" class="rid-srv-modal-close" id="techModalClose" aria-label="Close module preview">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="rid-srv-modal-media">
+        <img id="techModalImg" src="" alt="">
+        <span class="rid-srv-mockup-badge" id="techModalSpec"></span>
+      </div>
+
+      <div class="rid-srv-modal-content">
+        <div class="rid-srv-modal-meta">
+          <span class="rid-srv-modal-num" id="techModalNum">01</span>
+          <span class="rid-srv-modal-group"><%= technology.title %></span>
+          <span class="rid-srv-modal-tag" id="techModalTag"></span>
+        </div>
+
+        <h3 class="rid-srv-modal-title" id="techModalTitle"></h3>
+        <p class="rid-srv-modal-desc" id="techModalDesc"></p>
+
+        <ul class="rid-srv-modal-checklist">
+          <li>Built following RID Tech modular architecture &amp; clean documentation</li>
+          <li>Cross-device QA tested across desktop, tablet, and phone viewports</li>
+          <li>Full repository handover &amp; deployment documentation included</li>
+        </ul>
+
+        <div class="rid-srv-modal-actions">
+          <div class="rid-srv-modal-nav">
+            <button type="button" class="rid-srv-modal-step" id="techModalPrev" aria-label="Previous module">&larr; Prev</button>
+            <button type="button" class="rid-srv-modal-step" id="techModalNext" aria-label="Next module">Next &rarr;</button>
+          </div>
+          <a class="rid-srv-mockup-btn" href="<%= technology.contactHref %>">
+            <span>Build With This Stack</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script id="techCardsPayload" type="application/json"><%- JSON.stringify(technology.cards) %></script>
+<script>
+(function () {
+  var cardsGrid = document.getElementById('techDetailCardsGrid');
+  if (!cardsGrid) return;
+
+  var cards = Array.prototype.slice.call(cardsGrid.querySelectorAll('.rid-srv-mockup-card'));
+  cards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(function (card) { io.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('is-revealed'); });
+  }
+
+  var payloadEl = document.getElementById('techCardsPayload');
+  var cardsData = [];
+  try { cardsData = JSON.parse(payloadEl ? payloadEl.textContent : '[]'); } catch (e) {}
+
+  var modal = document.getElementById('techInspectModal');
+  var modalClose = document.getElementById('techModalClose');
+  var modalPrev = document.getElementById('techModalPrev');
+  var modalNext = document.getElementById('techModalNext');
+  var modalImg = document.getElementById('techModalImg');
+  var modalSpec = document.getElementById('techModalSpec');
+  var modalNum = document.getElementById('techModalNum');
+  var modalTag = document.getElementById('techModalTag');
+  var modalTitle = document.getElementById('techModalTitle');
+  var modalDesc = document.getElementById('techModalDesc');
+  var currentModalIdx = 0;
+
+  function renderModal(idx) {
+    if (!cardsData.length) return;
+    currentModalIdx = (idx + cardsData.length) % cardsData.length;
+    var c = cardsData[currentModalIdx];
+    modalImg.src = c.image;
+    modalImg.alt = c.title;
+    modalSpec.textContent = c.spec;
+    modalNum.textContent = c.num;
+    modalTag.textContent = c.tag;
+    modalTitle.textContent = c.title;
+    modalDesc.textContent = c.desc;
+  }
+
+  function openModal(idx) {
+    renderModal(idx);
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    if (modalClose) modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+  }
+
+  document.querySelectorAll('.rid-srv-inspect-trigger').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      openModal(parseInt(trigger.getAttribute('data-card-index'), 10) || 0);
+    });
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(parseInt(trigger.getAttribute('data-card-index'), 10) || 0);
+      }
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modalPrev) modalPrev.addEventListener('click', function () { renderModal(currentModalIdx - 1); });
+  if (modalNext) modalNext.addEventListener('click', function () { renderModal(currentModalIdx + 1); });
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') renderModal(currentModalIdx - 1);
+    if (e.key === 'ArrowRight') renderModal(currentModalIdx + 1);
+  });
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

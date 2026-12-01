@@ -170,8 +170,7 @@ body.fd-menu-open {
 .fd-mobile-toggle:focus-visible,
 .fd-apps-btn:focus-visible,
 .fd-nav-link:focus-visible,
-.rid-mm-link:focus-visible,
-.rid-mm-promo-cta:focus-visible {
+.rid-mm-link:focus-visible {
     outline: 2px solid #3B82F6 !important;
     outline-offset: 2px !important;
 }
@@ -225,7 +224,7 @@ body.fd-menu-open {
     }
 
     .fd-header .fd-nav-item {
-        position: static !important;
+        position: relative !important;
         height: 100% !important;
         display: flex !important;
         align-items: center !important;
@@ -369,51 +368,59 @@ body.fd-menu-open {
         display: block;
         position: absolute;
         top: 100%;
-        left: 50%;
-        width: min(1080px, calc(100vw - 32px));
-        padding-top: 8px; /* Hover bridge between trigger and surface */
+        left: 0;
+        width: min(640px, calc(100vw - 32px));
+        padding-top: 0;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transform: translateX(-50%) translateY(8px);
-        transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                    visibility 0.2s ease;
+        transform: translateY(6px);
+        transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                    visibility 0.18s ease;
         z-index: 100005;
+    }
+
+    .rid-megamenu--compact {
+        width: min(370px, calc(100vw - 32px));
     }
 
     .rid-has-mega.is-open > .rid-megamenu {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        transform: translateX(-50%) translateY(0);
+        transform: translateY(0);
     }
 
     .rid-mm-surface {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 295px;
-        background: var(--rid-navy);
-        border: 1px solid var(--rid-border-blue);
-        border-radius: 14px;
-        box-shadow: 0 24px 56px rgba(2, 8, 24, 0.62);
+        display: block;
+        background: linear-gradient(180deg, #071B42 0%, #0A214E 100%);
+        border: 1px solid rgba(59, 130, 246, 0.32);
+        border-top: 1px solid rgba(59, 130, 246, 0.22);
+        border-radius: 0 0 14px 14px;
+        box-shadow: 0 22px 52px rgba(2, 8, 24, 0.65), 0 0 0 1px rgba(59, 130, 246, 0.06);
         overflow: hidden;
     }
 
     .rid-mm-surface--compact {
-        width: min(760px, 100%);
-        margin: 0 auto;
-        grid-template-columns: minmax(0, 1fr) 285px;
+        width: 100%;
     }
 
     .rid-mm-cols {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
-        padding: 24px 26px;
+        padding: 20px 22px 22px;
+    }
+
+    .rid-mm-col + .rid-mm-col {
+        border-left: 1px solid var(--rid-border-subtle);
+        padding-left: 20px;
     }
 
     .rid-mm-cols--single {
         grid-template-columns: minmax(0, 1fr);
+        padding: 16px 18px 18px;
     }
 
     .rid-mm-col-title {
@@ -421,8 +428,8 @@ body.fd-menu-open {
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--rid-text-muted);
-        padding: 0 10px 10px;
+        color: #93C5FD;
+        padding: 0 10px 8px;
         margin-bottom: 8px;
         border-bottom: 1px solid var(--rid-border-subtle);
     }
@@ -593,13 +600,20 @@ body.fd-menu-open {
      * Enterprise 4-Category Services Mega Menu
      * ----------------------------------------------------------------- */
     .rid-megamenu--services {
+        left: 50%;
         width: min(1240px, calc(100vw - 32px));
+        transform: translateX(-50%) translateY(6px);
+    }
+
+    .rid-has-mega.is-open > .rid-megamenu--services {
+        transform: translateX(-50%) translateY(0);
     }
 
     .rid-srv-surface {
-        background: var(--rid-navy);
-        border: 1px solid var(--rid-border-blue);
-        border-radius: 14px;
+        background: linear-gradient(180deg, #071B42 0%, #0A214E 100%);
+        border: 1px solid rgba(59, 130, 246, 0.32);
+        border-top: 1px solid rgba(59, 130, 246, 0.22);
+        border-radius: 0 0 14px 14px;
         box-shadow: 0 26px 64px rgba(2, 8, 24, 0.68);
         overflow: hidden;
         max-height: calc(100vh - 102px);
