@@ -18,7 +18,7 @@
     padding-left: clamp(24px, 5.5vw, 85px) !important;
     padding-right: clamp(20px, 4vw, 40px) !important;
     padding-top: 96px !important;
-    min-height: 760px !important;
+    min-height: clamp(640px, 88vh, 840px) !important;
     box-sizing: border-box !important;
 }
 
@@ -146,7 +146,7 @@
     visibility: visible !important;
 }
 
-/* Responsive Overrides (Keep strictly Left Aligned even on mobile/tablets) */
+/* Responsive Overrides (Match About & Services tall video height across tablet & phone) */
 @media (max-width: 991px) {
     .elementor-876 .elementor-element.elementor-element-b1f2161,
     .elementor-element.elementor-element-b1f2161 {
@@ -154,11 +154,11 @@
         align-items: flex-start !important;
         justify-content: center !important;
         text-align: left !important;
-        padding-top: 130px !important;
-        padding-bottom: 60px !important;
+        padding-top: 112px !important;
+        padding-bottom: 56px !important;
         padding-left: 24px !important;
         padding-right: 20px !important;
-        min-height: auto !important;
+        min-height: clamp(540px, 74vh, 720px) !important;
     }
 
     .elementor-876 .elementor-element.elementor-element-3c10e02,
@@ -174,6 +174,15 @@
     .elementor-element.elementor-element-cda2bed h1,
     .elementor-element.elementor-element-bd11d13 p {
         text-align: left !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .elementor-876 .elementor-element.elementor-element-b1f2161,
+    .elementor-element.elementor-element-b1f2161 {
+        min-height: clamp(520px, 74vh, 660px) !important;
+        padding-top: 104px !important;
+        padding-bottom: 48px !important;
     }
 }
 

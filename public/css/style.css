@@ -2492,6 +2492,31 @@ footer.elementor-515 {
     backdrop-filter: blur(8px);
 }
 
+.rid-f-contact-plain {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.rid-f-contact-plain p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.rid-f-contact-plain a {
+    color: rgba(255, 255, 255, 0.9) !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+    word-break: break-word;
+}
+
+.rid-f-contact-plain a:hover {
+    color: #38bdf8 !important;
+}
+
 .rid-f-nl-label {
     display: block;
     font-size: 12px;
@@ -2517,12 +2542,16 @@ footer.elementor-515 {
 
 .rid-f-nl-form input {
     flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
+    min-width: 0;
+    width: 100%;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
     color: #ffffff;
     font-size: 13px;
     font-family: inherit;
+    padding: 6px 8px 6px 0 !important;
 }
 
 .rid-f-nl-form input::placeholder {
@@ -2565,11 +2594,43 @@ footer.elementor-515 {
     gap: 20px;
     flex-wrap: wrap;
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.rid-footer-bottom-centered {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
 }
 
 .rid-f-copy {
     margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.rid-f-bottom-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    font-size: 13px;
+}
+
+.rid-f-bottom-links a {
+    color: rgba(255, 255, 255, 0.82) !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.rid-f-bottom-links a:hover {
+    color: #38bdf8 !important;
+}
+
+.rid-f-bottom-links span {
+    color: rgba(255, 255, 255, 0.4);
 }
 
 /* Radar Ping System Status Indicator */
@@ -2659,20 +2720,35 @@ footer.elementor-515 {
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+    .rid-footer-main {
+        padding: 48px 0 36px;
+    }
     .rid-footer-cta-inner {
         flex-direction: column;
         align-items: flex-start;
         gap: 24px;
     }
     .rid-footer-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 18px;
+    }
+    .rid-f-col-brand,
+    .rid-f-col-contact {
+        grid-column: 1 / -1;
+    }
+    .rid-f-list {
+        gap: 10px;
+    }
+    .rid-f-list a {
+        font-size: 13px;
+        line-height: 1.45;
     }
     .rid-footer-bottom-inner {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
     }
 }
 

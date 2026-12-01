@@ -10,6 +10,7 @@ const homeController = require('../controllers/homeController');
 const aboutController = require('../controllers/aboutController');
 const serviceController = require('../controllers/serviceController');
 const industryController = require('../controllers/industryController');
+const technologyController = require('../controllers/technologyController');
 const insightsController = require('../controllers/insightsController');
 const careerController = require('../controllers/careerController');
 const projectController = require('../controllers/projectController');
@@ -29,6 +30,11 @@ router.get('/service', (req, res) => res.redirect(301, '/services'));
 router.get('/industries', industryController.renderIndustries);
 router.get('/industries/:slug', industryController.renderIndustryDetail);
 router.get('/industry', (req, res) => res.redirect(301, '/industries'));
+
+// Technologies & Engineering Documentation routes
+router.get('/technologies', technologyController.renderTechnologies);
+router.get('/technologies/:slug', technologyController.renderTechnologyDetail);
+router.get('/technology', (req, res) => res.redirect(301, '/technologies'));
 
 // Insights routes (Event & Gallery + Technology & Blog)
 router.get('/insights/event-gallery', insightsController.renderEventGallery);
