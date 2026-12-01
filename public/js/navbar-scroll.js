@@ -79,6 +79,29 @@
             syncOverlayState();
         }
 
+        function positionMega(item) {
+            if (!item) return;
+            var mega = item.querySelector('.rid-megamenu');
+            if (!mega || mega.classList.contains('rid-megamenu--services')) return;
+
+            mega.style.left = '';
+            mega.style.right = '';
+
+            var itemRect = item.getBoundingClientRect();
+            var megaWidth = mega.offsetWidth || 640;
+            var vw = window.innerWidth;
+            var margin = 16;
+
+            // Center the dropdown directly beneath the hovered nav item, clamped to viewport
+            var itemCenter = itemRect.left + (itemRect.width / 2);
+            var idealViewportLeft = itemCenter - (megaWidth / 2);
+            var maxViewportLeft = Math.max(margin, vw - margin - megaWidth);
+            var clampedViewportLeft = Math.max(margin, Math.min(idealViewportLeft, maxViewportLeft));
+
+            mega.style.left = (clampedViewportLeft - itemRect.left) + 'px';
+            mega.style.right = 'auto';
+        }
+
         function openMega(item) {
             if (!item) return;
             clearTimers();
@@ -88,6 +111,7 @@
                 if (prevBtn) prevBtn.setAttribute('aria-expanded', 'false');
             }
             closeAppsPopover();
+            positionMega(item);
             item.classList.add('is-open');
             var btn = item.querySelector('.rid-nav-trigger');
             if (btn) btn.setAttribute('aria-expanded', 'true');
@@ -165,7 +189,7 @@
                 });
             }
 
-            item.querySelectorAll('.rid-mm-link, .rid-mm-promo-cta, .rid-srv-card, .rid-srv-explore-btn').forEach(function (a) {
+            item.querySelectorAll('.rid-mm-link, .rid-srv-card, .rid-srv-explore-btn').forEach(function (a) {
                 a.addEventListener('click', function (e) {
                     closeAllMegas();
                     handleSamePageHashScroll(e, a);
@@ -235,6 +259,8 @@
         window.addEventListener('resize', function () {
             if (window.innerWidth < 1024 && activeMegaItem) {
                 closeAllMegas();
+            } else if (activeMegaItem) {
+                positionMega(activeMegaItem);
             }
         });
 
