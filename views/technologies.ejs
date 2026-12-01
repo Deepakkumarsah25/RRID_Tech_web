@@ -1,0 +1,172 @@
+<%- include('partials/head') %>
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('partials/header') %>
+
+<%
+  const techIcons = {
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
+  };
+%>
+
+<main class="rid-services-page" id="main" role="main">
+
+  <!-- 1. STICKY FULL-BLEED TECHNOLOGY VIDEO HERO (MATCHES SERVICES HERO) -->
+  <section class="rid-srvpage-hero rid-srv-section-hero" aria-label="Technologies & Documentation Hero">
+    <div class="rid-srvpage-hero-video-wrap" aria-hidden="true">
+      <video
+        class="rid-srvpage-hero-bg-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source src="/assets/videos/fronbackmobile.mp4" type="video/mp4">
+      </video>
+      <div class="rid-srvpage-hero-overlay"></div>
+    </div>
+
+    <div class="rid-srvpage-container">
+      <div class="rid-srvpage-hero-content">
+        <span class="rid-srvpage-hero-badge">ENGINEERING DOCUMENTATION &amp; TECH STACK</span>
+        <h1 class="rid-srvpage-hero-title">
+          Enterprise <span class="rid-srvpage-accent">Technology Stack</span> &amp; Build Docs
+        </h1>
+        <p class="rid-srvpage-hero-sub"><%= techData.hero.subtitle %></p>
+
+        <div class="rid-srvpage-hero-actions">
+          <a class="rid-srvpage-hero-cta" href="/contact#query-form">
+            <span>Discuss Your Architecture</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CURTAIN SCROLL SHEET -->
+  <div class="rid-srvpage-scroll-sheet">
+
+    <section class="rid-srvpage-overview-band" id="tech-overview">
+      <div class="rid-srvpage-container">
+        <div class="rid-srvpage-ov-grid">
+          <div class="rid-srvpage-ov-copy">
+            <span class="rid-srvpage-eyebrow"><%= techData.overview.eyebrow %></span>
+            <h2><%= techData.overview.headline %></h2>
+            <p class="rid-srvpage-ov-lead"><%= techData.overview.lead %></p>
+            <p class="rid-srvpage-ov-sub"><%= techData.overview.sublead %></p>
+          </div>
+
+          <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Engineering Metrics">
+            <% (techData.overviewStats || []).forEach(function(stat) { %>
+              <div class="rid-srvpage-metric-box" role="listitem">
+                <div class="rid-srvpage-metric-num"><%= stat.number %></div>
+                <div class="rid-srvpage-metric-lbl"><%= stat.label %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <% techData.categories.forEach(function(cat) { %>
+      <section class="rid-srvpage-section rid-srvpage-theme-<%= cat.theme %>" id="<%= cat.id %>">
+        <div class="rid-srvpage-container">
+          <header class="rid-srvpage-sec-head">
+            <span class="rid-srvpage-eyebrow"><%= cat.eyebrow %></span>
+            <h2 class="rid-srvpage-sec-title"><%= cat.title %></h2>
+            <p class="rid-srvpage-sec-sub"><%= cat.subtitle %></p>
+          </header>
+
+          <div class="rid-srvpage-cards-grid rid-srvpage-cols-3">
+            <% cat.items.forEach(function(item, itemIdx) { %>
+              <article
+                class="rid-srv-mockup-card rid-srv-reveal"
+                id="<%= item.slug %>"
+                style="--reveal-delay: <%= (itemIdx % 3) * 70 %>ms"
+              >
+                <a class="rid-srv-mockup-frame" href="<%= item.ctaHref %>" aria-label="Explore <%= item.title %> Documentation">
+                  <img
+                    src="<%= item.previewImage %>"
+                    alt="<%= item.title %> — RID Tech Preview"
+                    class="rid-srv-mockup-img"
+                    loading="lazy"
+                  >
+                  <span class="rid-srv-mockup-badge"><%= item.videoSrc.includes('devopsaidata') ? 'AI, Data & DevOps' : 'App Engineering' %></span>
+                  <span class="rid-srv-mockup-num"><%= cat.index %>.<%= itemIdx + 1 %></span>
+                </a>
+
+                <div class="rid-srv-mockup-body">
+                  <div class="rid-srv-mockup-header">
+                    <div class="rid-srv-mockup-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- techIcons[item.icon] || techIcons.code %></svg>
+                    </div>
+                    <h3 class="rid-srv-mockup-title"><%= item.title %></h3>
+                  </div>
+
+                  <p class="rid-srv-mockup-desc"><%= item.desc %></p>
+
+                  <div class="rid-srv-tech-pills">
+                    <% item.tags.forEach(function(tag) { %>
+                      <span class="rid-srv-tech-pill"><%= tag %></span>
+                    <% }); %>
+                  </div>
+
+                  <a class="rid-srv-mockup-btn" href="<%= item.ctaHref %>">
+                    <span><%= item.ctaText %></span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        </div>
+      </section>
+    <% }); %>
+
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.rid-srv-mockup-card'));
+  cards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(function (card) { io.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('is-revealed'); });
+  }
+})();
+</script>
+
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

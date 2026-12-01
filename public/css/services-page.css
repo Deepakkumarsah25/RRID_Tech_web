@@ -2207,3 +2207,335 @@
         padding: 18px 16px;
     }
 }
+
+/* ==========================================================================
+ * Technology & Engineering Documentation Pages (/technologies & /technologies/:slug)
+ * ========================================================================== */
+.rid-tech-hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.rid-tech-doc-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    background: rgba(15, 23, 42, 0.48);
+    color: #E2E8F0 !important;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+}
+
+.rid-tech-doc-jump-btn:hover {
+    background: rgba(37, 99, 235, 0.28);
+    border-color: #60A5FA;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+}
+
+.rid-tech-stack-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.rid-tech-stack-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1E40AF;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.rid-tech-doc-section {
+    padding: 68px 0;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.rid-tech-doc-header {
+    max-width: 780px;
+    margin-bottom: 38px;
+}
+
+.rid-tech-doc-title {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    color: #0F172A;
+    margin: 8px 0 10px;
+    line-height: 1.2;
+}
+
+.rid-tech-doc-subtitle {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+}
+
+.rid-tech-doc-block {
+    margin-bottom: 36px;
+}
+
+.rid-tech-doc-block:last-child {
+    margin-bottom: 0;
+}
+
+.rid-tech-doc-block-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.rid-tech-doc-step-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #0F172A;
+    color: #38BDF8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.rid-tech-doc-block-head h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0;
+}
+
+.rid-tech-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.rid-tech-matrix-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rid-tech-matrix-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.rid-tech-matrix-idx {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563EB, #0EA5E9);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+}
+
+.rid-tech-matrix-top h4 {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 2px 0 0;
+    line-height: 1.35;
+}
+
+.rid-tech-matrix-meta {
+    padding-top: 10px;
+    border-top: 1px dashed #E2E8F0;
+}
+
+.rid-tech-meta-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2563EB;
+    margin-bottom: 4px;
+}
+
+.rid-tech-meta-val,
+.rid-tech-meta-output {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #334155;
+    margin: 0;
+}
+
+.rid-tech-arch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.rid-tech-arch-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #2563EB;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.rid-tech-arch-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #2563EB;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+.rid-tech-arch-card h4 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 8px;
+    line-height: 1.35;
+}
+
+.rid-tech-arch-card p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+}
+
+.rid-tech-standards-box {
+    background: #FFFFFF;
+    border: 1px solid #DBEAFE;
+    border-radius: 16px;
+    padding: 24px 26px;
+}
+
+.rid-tech-standards-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+}
+
+.rid-tech-standards-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1E293B;
+    font-weight: 600;
+}
+
+.rid-tech-check-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #DCFCE7;
+    color: #15803D;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+}
+
+.rid-tech-switcher-band {
+    padding: 28px 0 42px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+}
+
+.rid-tech-switcher-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rid-tech-switcher-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #475569;
+}
+
+.rid-tech-switcher-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rid-tech-switcher-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #0F172A !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.rid-tech-switcher-links a:hover,
+.rid-tech-switcher-links a.is-current {
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF !important;
+}
+
+@media (max-width: 1024px) {
+    .rid-tech-arch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .rid-tech-doc-section {
+        padding: 46px 0;
+    }
+
+    .rid-tech-matrix-grid,
+    .rid-tech-arch-grid,
+    .rid-tech-standards-list {
+        grid-template-columns: 1fr;
+    }
+
+    .rid-tech-matrix-card,
+    .rid-tech-standards-box {
+        padding: 18px 16px;
+    }
+
+    .rid-tech-doc-jump-btn {
+        padding: 11px 18px;
+        font-size: 13.5px;
+    }
+}
