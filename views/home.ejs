@@ -1789,32 +1789,45 @@ body {
 }
 
 .tile {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
     background: var(--tb, #ffffff);
-    box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.18);
     display: grid;
     place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    border: 1.5px solid rgba(226, 232, 240, 0.9);
     transition: transform 0.25s ease;
 }
 
 .tile:hover {
-    transform: scale(1.15);
+    transform: scale(1.18);
 }
 
 .tile svg {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     fill: var(--tg, #ffffff);
 }
 
 .tile img {
-    width: 24px;
-    height: 24px;
+    width: 32px;
+    height: 32px;
     object-fit: contain;
     display: block;
+    transform: scale(1.12);
+}
+
+.ft-stack-line {
+    margin: -6px 0 22px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.ft-stack-line strong {
+    color: #0f172a;
 }
 
 /* Center Core Hub */
@@ -1856,6 +1869,12 @@ body {
     position: absolute;
     inset: 0;
     pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .ft-to {
+        display: none !important;
+    }
 }
 
 .ts {
@@ -4349,6 +4368,7 @@ footer.elementor-515 {
                 <span class="ft-lb">ONE TECH PARTNER. EVERY PLATFORM.</span>
                 <h2>WE RUN THE PLATFORMS. YOU RUN THE BUSINESS.</h2>
                 <p class="ft-sub">Full-stack web architecture, mobile applications, cloud infrastructure, and 24/7 technical monitoring &mdash; engineered and maintained by RID Tech Pvt Ltd around the clock.</p>
+                <p class="ft-stack-line"><strong>Core Stack:</strong> React &bull; Next.js &bull; Node.js &bull; Python &bull; TypeScript &bull; Flutter &bull; Laravel &bull; PHP &bull; AWS &amp; Cloud &bull; Docker &bull; PostgreSQL &amp; MongoDB</p>
                 <div class="ft-ctas">
                     <a class="ft-btn" id="ftGo" href="#contact_us">START A PROJECT &#x2197;</a>
                     <a class="ft-mail" href="mailto:ridorg.in@gmail.com">ridorg.in@gmail.com</a>
@@ -4371,121 +4391,6 @@ footer.elementor-515 {
         </div>
     </div>
 </section>
-
-<!-- ==========================================================================
-     SECTION: REVIEWS & CLIENT TESTIMONIALS (RID Tech)
-     Modern Enterprise Cards | Unclickable & Informative | Fully Responsive
-     ========================================================================== -->
-<!-- ==========================================================================
-     SECTION: REVIEWS & CLIENT TESTIMONIALS (RID Tech)
-     Compact Horizontal Scrollable Slider | Unclickable Cards | Fully Responsive
-     ========================================================================== -->
-<section class="rid-testimonials-section" id="client_reviews">
-    <div class="rid-t-container">
-        
-        <!-- Header Row: Title & Subtitle on Left, Controls on Right -->
-        <div class="rid-t-header-row">
-            <div class="rid-t-header-left">
-                <div class="rid-t-pill">
-                    <span class="rid-t-pill-dot"></span>
-                    <span>CLIENT REVIEWS</span>
-                </div>
-                <h2 class="rid-t-title">
-                    Trusted by Founders & <span class="rid-t-title-gradient">Enterprise Leaders</span>
-                </h2>
-                <p class="rid-t-subtitle">
-                    Real feedback from visionary CTOs and product teams engineered by RID Tech.
-                </p>
-            </div>
-
-            <div class="rid-t-header-right">
-                <div class="rid-t-rating-chip" title="5.0 Rating based on enterprise deliveries">
-                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                    <span><strong>5.0 / 5.0</strong> (100+ Projects)</span>
-                </div>
-                <div class="rid-t-nav-btns">
-                    <button type="button" class="rid-t-nav-btn" id="ridTPrev" aria-label="Previous Testimonial">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-                    </button>
-                    <button type="button" class="rid-t-nav-btn" id="ridTNext" aria-label="Next Testimonial">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Horizontal Scrollable Slider Track -->
-        <div class="rid-t-slider-wrap">
-            <div class="rid-t-track" id="ridTestimonialsTrack">
-                <% (home.testimonials || []).forEach(function(item) { %>
-                    <div class="rid-t-card">
-                        <!-- Top Star Rating + Scope Tag -->
-                        <div class="rid-t-card-top">
-                            <div class="rid-t-card-stars" aria-label="<%= item.rating %> out of 5 stars">
-                                <% for(let i=0; i < (item.rating || 5); i++) { %>
-                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                                <% } %>
-                            </div>
-                            <span class="rid-t-tag"><%= item.tag || 'Verified Client' %></span>
-                        </div>
-
-                        <!-- Quote -->
-                        <div class="rid-t-quote-wrap">
-                            <svg class="rid-t-quote-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path></svg>
-                            <p class="rid-t-quote">"<%= item.quote %>"</p>
-                        </div>
-
-                        <!-- Author Details -->
-                        <div class="rid-t-author-wrap">
-                            <div class="rid-t-avatar" style="background: <%= item.avatarBg || 'linear-gradient(135deg, #2563eb, #1d4ed8)' %>">
-                                <span><%= item.initials || 'CL' %></span>
-                                <div class="rid-t-avatar-badge" title="Verified Client">
-                                    <svg width="9" height="9" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                                </div>
-                            </div>
-                            <div class="rid-t-author-info">
-                                <h4 class="rid-t-name"><%= item.author %></h4>
-                                <p class="rid-t-role"><%= item.role %></p>
-                                <p class="rid-t-scope">
-                                    <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                                    <span><%= item.project %></span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                <% }); %>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<script>
-(function() {
-    function initTestimonialsSlider() {
-        var track = document.getElementById('ridTestimonialsTrack');
-        var prev = document.getElementById('ridTPrev');
-        var next = document.getElementById('ridTNext');
-        if (!track || !prev || !next) return;
-
-        var scrollStep = 380;
-        prev.addEventListener('click', function(e) {
-            e.preventDefault();
-            track.scrollBy({ left: -scrollStep, behavior: 'smooth' });
-        });
-        next.addEventListener('click', function(e) {
-            e.preventDefault();
-            track.scrollBy({ left: scrollStep, behavior: 'smooth' });
-        });
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initTestimonialsSlider);
-    } else {
-        initTestimonialsSlider();
-    }
-})();
-</script>
-
 
 <section class="rid-query-section" id="contact_us">
     <!-- Ambient Background Lighting & Tech Grid -->
@@ -6138,7 +6043,11 @@ var ElementorProFrontendConfig = {"ajaxurl":"\/api\/contact","nonce":"1c1f12c414
             { name: 'Flutter', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg', c: '#0284c7', bg: '#ffffff' },
             { name: 'Laravel', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg', c: '#ef4444', bg: '#ffffff' },
             { name: 'Docker', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg', c: '#2563eb', bg: '#ffffff' },
-            { name: 'MongoDB', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg', c: '#16a34a', bg: '#ffffff' }
+            { name: 'MongoDB', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg', c: '#16a34a', bg: '#ffffff' },
+            { name: 'AWS', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', c: '#f59e0b', bg: '#ffffff' },
+            { name: 'TypeScript', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg', c: '#2563eb', bg: '#ffffff' },
+            { name: 'PHP', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg', c: '#6366f1', bg: '#ffffff' },
+            { name: 'PostgreSQL', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', c: '#0284c7', bg: '#ffffff' }
         ];
         if ($('#ftR2')) {
             $('#ftR2').innerHTML = TECH.map((t, i) => `<div class="arm" style="--a:${-90 + i * (360 / TECH.length)}deg;--c:${t.c};--F:${(3.2 + (i % 3) * .55).toFixed(2)}s;--dl:${-(i * .83).toFixed(2)}s"><i class="pu"></i><div class="ftl"><div class="tc"><span class="tile" title="${t.name}" style="--tb:${t.bg}"><img src="${t.src}" alt="${t.name}" loading="lazy"></span></div></div></div>`).join('');
@@ -6168,6 +6077,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"\/api\/contact","nonce":"1c1f12c414
         let mi = 0;
 
         function toast() {
+            if (window.innerWidth <= 768) return;
             const to = $('#ftTo');
             if (!to || to.children.length > 3) return;
             const m = MSG[mi % MSG.length]
