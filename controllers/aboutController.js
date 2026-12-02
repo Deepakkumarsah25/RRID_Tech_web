@@ -1,23 +1,25 @@
 /**
  * aboutController.js
- * Controller for rendering the About Us page with MongoDB Atlas data.
+ * Controller for rendering the About Us page with MongoDB Atlas CMS data.
  */
 
 const AboutContent = require('../models/AboutContent');
 const siteModel = require('../models/siteModel');
 const aboutModel = require('../models/aboutModel');
+const cmsStore = require('../models/cmsStore');
 
 const aboutController = {
     renderAbout: async (req, res) => {
         let about = { ...aboutModel };
         try {
+            about = await cmsStore.getSection('about');
             const dbAbout = await AboutContent.findOne({}).lean();
             if (dbAbout) {
-                about = { 
-                    ...aboutModel, 
+                about = {
+                    ...about,
                     ...dbAbout,
                     videoShowcase: {
-                        ...aboutModel.videoShowcase,
+                        ...(about.videoShowcase || {}),
                         ...(dbAbout.videoShowcase || {})
                     }
                 };

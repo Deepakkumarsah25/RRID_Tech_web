@@ -1,19 +1,22 @@
 const siteModel = require('../models/siteModel');
-const insightsModel = require('../models/insightsModel');
+const cmsStore = require('../models/cmsStore');
 
 const insightsController = {
-    renderEventGallery: (req, res) => {
+    renderEventGallery: async (req, res) => {
+        const data = await cmsStore.getSection('insights');
         res.render('event-gallery', {
             page: 'insights',
             pageTitle: 'Event & Gallery | RID Tech Pvt Ltd Insights',
             site: siteModel,
-            gallery: insightsModel.eventGallery,
-            overviewStats: insightsModel.overviewStats
+            gallery: data.eventGallery,
+            overviewStats: data.overviewStats
         });
     },
 
-    renderEventDetail: (req, res) => {
-        const eventItem = insightsModel.findEventBySlug(req.params.slug);
+    renderEventDetail: async (req, res) => {
+        const data = await cmsStore.getSection('insights');
+        const clean = String(req.params.slug || '').toLowerCase().trim();
+        const eventItem = (data.eventGallery.items || []).find((i) => i.slug === clean) || null;
         if (!eventItem) {
             return res.redirect('/insights/event-gallery');
         }
@@ -22,22 +25,25 @@ const insightsController = {
             pageTitle: `${eventItem.title} | RID Tech Event & Gallery`,
             site: siteModel,
             event: eventItem,
-            allEvents: insightsModel.eventGallery.items
+            allEvents: data.eventGallery.items
         });
     },
 
-    renderTechnologyBlog: (req, res) => {
+    renderTechnologyBlog: async (req, res) => {
+        const data = await cmsStore.getSection('insights');
         res.render('technology-blog', {
             page: 'insights',
             pageTitle: 'Technology & Blog | RID Tech Pvt Ltd Insights',
             site: siteModel,
-            blogData: insightsModel.technologyBlog,
-            overviewStats: insightsModel.overviewStats
+            blogData: data.technologyBlog,
+            overviewStats: data.overviewStats
         });
     },
 
-    renderBlogDetail: (req, res) => {
-        const blogItem = insightsModel.findBlogBySlug(req.params.slug);
+    renderBlogDetail: async (req, res) => {
+        const data = await cmsStore.getSection('insights');
+        const clean = String(req.params.slug || '').toLowerCase().trim();
+        const blogItem = (data.technologyBlog.items || []).find((i) => i.slug === clean) || null;
         if (!blogItem) {
             return res.redirect('/insights/technology-blog');
         }
@@ -46,7 +52,7 @@ const insightsController = {
             pageTitle: `${blogItem.title} | RID Tech Technology & Blog`,
             site: siteModel,
             blog: blogItem,
-            allBlogs: insightsModel.technologyBlog.items
+            allBlogs: data.technologyBlog.items
         });
     }
 };
