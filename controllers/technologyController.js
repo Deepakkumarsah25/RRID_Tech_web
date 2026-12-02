@@ -1,18 +1,20 @@
 const siteModel = require('../models/siteModel');
-const technologyModel = require('../models/technologyModel');
+const cmsStore = require('../models/cmsStore');
 
 const technologyController = {
-    renderTechnologies: (req, res) => {
+    renderTechnologies: async (req, res) => {
+        const techData = await cmsStore.getSection('technologies');
         res.render('technologies', {
             page: 'technologies',
             pageTitle: 'Technologies & Engineering Documentation | RID Tech Pvt Ltd',
             site: siteModel,
-            techData: technologyModel
+            techData: techData
         });
     },
 
-    renderTechnologyDetail: (req, res) => {
-        const match = technologyModel.findBySlug(req.params.slug);
+    renderTechnologyDetail: async (req, res) => {
+        const techData = await cmsStore.getSection('technologies');
+        const match = cmsStore.findItemBySlug(techData.categories, req.params.slug, 'technology');
         if (!match) {
             return res.redirect('/technologies');
         }

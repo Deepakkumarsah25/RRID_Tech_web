@@ -40,13 +40,41 @@
     plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>'
   };
 
-  const navMenus = [
+  const _hdr = (typeof cmsNavbar !== 'undefined' && cmsNavbar && Array.isArray(cmsNavbar.navMenus))
+    ? cmsNavbar
+    : null;
+  const navLogoUrl = (_hdr && _hdr.logoUrl) ? _hdr.logoUrl : '/assets/rid-theme-logo.svg';
+  const navLogoAlt = (_hdr && _hdr.logoAlt) ? _hdr.logoAlt : 'RID Tech Pvt Ltd';
+  const navHomeLabel = (_hdr && _hdr.homeLabel) ? _hdr.homeLabel : 'Home';
+  const rawNavMenus = _hdr ? _hdr.navMenus : [
     {
       id: 'about',
       label: 'About Us',
-      isDirectLink: true,
-      href: '/about',
-      activePages: ['about']
+      activePages: ['about'],
+      overviewHref: '/about',
+      columns: [
+        {
+          heading: 'Company Identity',
+          items: [
+            { title: 'Company Overview', desc: 'Specialized IT engineering studio in Bhopal, India.', href: '/about', icon: 'building' },
+            { title: 'Our Story', desc: 'Bridging ambitious business vision with clean execution.', href: '/about#company-story', icon: 'book' }
+          ]
+        },
+        {
+          heading: 'Leadership & Values',
+          items: [
+            { title: 'Our Team', desc: 'Meet our founders, solution architects & engineers.', href: '/about#our_team', icon: 'users' },
+            { title: 'Why Choose Us', desc: '100% bespoke code, full IP ownership & guaranteed SLAs.', href: '/about#why-choose-us', icon: 'shield' }
+          ]
+        },
+        {
+          heading: 'Purpose & Process',
+          items: [
+            { title: 'Mission & Vision', desc: 'Scalable digital software empowering modern growth.', href: '/about#mission-vision', icon: 'compass' },
+            { title: 'Studio & Process', desc: 'Explore our Bhopal studio & 6-step agile build pipeline.', href: '/about#studio-engineering', icon: 'layers' }
+          ]
+        }
+      ]
     },
     {
       id: 'services',
@@ -139,12 +167,38 @@
       ]
     }
   ];
+
+  const _carVis = (typeof cmsCareersVisibility !== 'undefined' && cmsCareersVisibility)
+    ? cmsCareersVisibility
+    : { joinTeam: true, currentOpenings: true, internships: true, hackInnovates: true };
+
+  function isCareerSubItemVisible(item) {
+    const h = String((item && item.href) || '').toLowerCase();
+    if (h.indexOf('/careers/join-team') !== -1) return _carVis.joinTeam !== false;
+    if (h.indexOf('/careers/current-openings') !== -1) return _carVis.currentOpenings !== false;
+    if (h.indexOf('/careers/internship') !== -1) return _carVis.internships !== false;
+    if (h.indexOf('/hackathon') !== -1 || h.indexOf('/careers/hackinnovates') !== -1) return _carVis.hackInnovates !== false;
+    return true;
+  }
+
+  const navMenus = rawNavMenus.map(function(menu) {
+    if (!menu || menu.id !== 'careers' || !Array.isArray(menu.columns)) return menu;
+    const filteredCols = menu.columns
+      .map(function(col) {
+        return Object.assign({}, col, { items: (col.items || []).filter(isCareerSubItemVisible) });
+      })
+      .filter(function(col) { return col.items.length > 0; });
+    if (!filteredCols.length) {
+      return { id: 'careers', label: menu.label || 'Careers', isDirectLink: true, href: '/careers/current-openings', activePages: menu.activePages || ['careers'] };
+    }
+    return Object.assign({}, menu, { columns: filteredCols });
+  });
 %>
 
 <header class="fd-header <%= currentPage === 'home' ? 'rid-header-home' : 'rid-header-inner-page' %>" id="rid-site-header">
   <div class="fd-header-inner">
-    <a class="fd-logo" href="/" aria-label="RID Tech Pvt Ltd Home">
-      <img src="/assets/rid-theme-logo.svg" alt="RID Tech Pvt Ltd" />
+    <a class="fd-logo" href="/" aria-label="<%= navLogoAlt %> Home">
+      <img src="<%= navLogoUrl %>" alt="<%= navLogoAlt %>" />
     </a>
 
     <div class="fd-header-right">
@@ -155,7 +209,7 @@
               class="fd-nav-link<%= currentPage === 'home' ? ' fd-nav-active' : '' %>"
               href="/"
               <%= currentPage === 'home' ? 'aria-current="page"' : '' %>
-            >Home</a>
+            ><%= navHomeLabel %></a>
           </li>
 
           <% navMenus.forEach(function(menu) {
@@ -363,8 +417,8 @@
 <!-- Responsive Slide-In Mobile Navigation -->
 <nav class="fd-mobile-menu" id="fd-mobile-menu" aria-label="Mobile Navigation" aria-hidden="true">
   <div class="fd-mobile-header">
-    <a class="rid-mobile-brand" href="/" aria-label="RID Tech Home">
-      <img src="/assets/rid-theme-logo.svg" alt="RID Tech Pvt Ltd" />
+    <a class="rid-mobile-brand" href="/" aria-label="<%= navLogoAlt %> Home">
+      <img src="<%= navLogoUrl %>" alt="<%= navLogoAlt %>" />
     </a>
     <button
       aria-label="Close navigation menu"
@@ -384,7 +438,7 @@
     <ul class="fd-mobile-list">
       <li class="fd-mobile-item">
         <a class="fd-mobile-link<%= currentPage === 'home' ? ' is-active' : '' %>" href="/">
-          <span>Home</span>
+          <span><%= navHomeLabel %></span>
         </a>
       </li>
 

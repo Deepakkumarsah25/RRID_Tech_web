@@ -618,6 +618,12 @@
 
       lastSavedRegistration = data.registration;
       form.style.display = 'none';
+      const successBanner = successBox.querySelector('.hk-alert-success');
+      if (successBanner) {
+        successBanner.textContent = data.emailSent
+          ? ('Registration confirmed! A confirmation email has been sent to ' + data.registration.leaderEmail + '.')
+          : 'Registration confirmed! Save your Team ID for on-campus check-in.';
+      }
       document.getElementById('hkSuccessTeamId').textContent = data.registration.teamId;
       renderSummary(document.getElementById('hkSuccessSummary'), data.registration);
       successBox.style.display = 'block';

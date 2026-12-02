@@ -6,6 +6,8 @@
 const crypto = require('crypto');
 const siteModel = require('../models/siteModel');
 const hackathonModel = require('../models/hackathonModel');
+const cmsStore = require('../models/cmsStore');
+const { sendHackInnovateConfirmationEmail } = require('../utils/hackEmailService');
 
 const COOKIE_NAME = 'rid_hack_admin';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
@@ -137,6 +139,15 @@ const hackathonController = {
     // Public Hackathon Page
     renderHackathon: async (req, res) => {
         try {
+            const careersData = await cmsStore.getSection('careers');
+            if (careersData && careersData.visibility && careersData.visibility.hackInnovates === false) {
+                return res.status(404).render('404', {
+                    page: 'careers',
+                    pageTitle: 'HackInnovate Unavailable | RID Tech',
+                    site: siteModel,
+                    path: req.originalUrl
+                });
+            }
             const campaign = await hackathonModel.getPublicCampaign();
             res.render('hackathon', {
                 page: 'hackathon',
@@ -177,9 +188,23 @@ const hackathonController = {
                     message: result.message
                 });
             }
+            let mailResult = { sent: false };
+            try {
+                const campaign = await hackathonModel.getPublicCampaign();
+                mailResult = await sendHackInnovateConfirmationEmail({
+                    ...result.registration,
+                    campaign
+                });
+            } catch (mailErr) {
+                console.warn('Hackathon confirmation email warning:', mailErr.message);
+            }
             return res.status(201).json({
                 success: true,
-                message: `Team "${result.registration.teamName}" registered successfully!`,
+                message: mailResult.leaderSent
+                    ? `Team "${result.registration.teamName}" registered successfully! A confirmation email has been sent to ${result.registration.leaderEmail}.`
+                    : `Team "${result.registration.teamName}" registered successfully!`,
+                emailSent: Boolean(mailResult.leaderSent),
+                companyEmailSent: Boolean(mailResult.companySent),
                 registration: result.registration
             });
         } catch (err) {

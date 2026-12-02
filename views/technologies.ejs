@@ -184,7 +184,7 @@
         playsinline
         preload="auto"
       >
-        <source src="/assets/videos/fronbackmobile.mp4" type="video/mp4">
+        <source src="<%= (techData && techData.heroVideoUrl) ? techData.heroVideoUrl : '/assets/videos/fronbackmobile.mp4' %>" type="video/mp4">
       </video>
       <div class="rid-srvpage-hero-overlay"></div>
     </div>
@@ -193,9 +193,9 @@
       <div class="rid-srvpage-hero-content">
         <span class="rid-srvpage-hero-badge">MODERN ENGINEERING STACK</span>
         <h1 class="rid-srvpage-hero-title">
-          Technology Stack Built for <span class="rid-srvpage-accent">Speed &amp; Scale</span>
+          <%= (techData && techData.hero && techData.hero.title) ? techData.hero.title : 'Technology Stack Built for Speed & Scale' %>
         </h1>
-        <p class="rid-srvpage-hero-sub">We combine proven frontend, backend, mobile, cloud, AI, and DevOps technologies to build reliable software that grows with your business.</p>
+        <p class="rid-srvpage-hero-sub"><%= (techData && techData.hero && techData.hero.subtitle) ? techData.hero.subtitle : 'We combine proven frontend, backend, mobile, cloud, AI, and DevOps technologies to build reliable software that grows with your business.' %></p>
 
         <div class="rid-srvpage-hero-actions rid-tech-hero-btns">
           <a class="rid-srvpage-hero-cta" href="/contact#query-form">
@@ -221,9 +221,9 @@
       <div class="rid-srvpage-container">
         <div class="rid-srvpage-ov-grid">
           <div class="rid-srvpage-ov-copy">
-            <span class="rid-srvpage-eyebrow">ENGINEERING CAPABILITIES</span>
-            <h2>Right Tools for Every Layer of Your Product</h2>
-            <p class="rid-srvpage-ov-lead">Rather than forcing one framework onto every problem, we select battle-tested technologies matched to your product goals, concurrency needs, and long-term maintainability.</p>
+            <span class="rid-srvpage-eyebrow"><%= (techData && techData.overview && techData.overview.eyebrow) ? techData.overview.eyebrow : 'ENGINEERING CAPABILITIES' %></span>
+            <h2><%= (techData && techData.overview && techData.overview.headline) ? techData.overview.headline : 'Right Tools for Every Layer of Your Product' %></h2>
+            <p class="rid-srvpage-ov-lead"><%= (techData && techData.overview && techData.overview.lead) ? techData.overview.lead : 'Rather than forcing one framework onto every problem, we select battle-tested technologies matched to your product goals, concurrency needs, and long-term maintainability.' %></p>
           </div>
 
           <div class="rid-srvpage-metrics-grid" role="list" aria-label="RID Tech Engineering Metrics">
