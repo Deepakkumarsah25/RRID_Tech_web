@@ -38,7 +38,7 @@
 
                 <!-- Right: Seamless Laptop & Mobile Mockup Visual -->
                 <div class="rid-proj-hero-visual">
-                    <img src="/assets/images/projects-devices-cutout.png" 
+                    <img src="<%= (portfolio && portfolio.heroImage) ? portfolio.heroImage : '/assets/images/projects-devices-cutout.png' %>" 
                          alt="RID Tech Enterprise Laptop & Mobile Software Mockup" 
                          class="rid-proj-mockup-img"
                          loading="eager" />

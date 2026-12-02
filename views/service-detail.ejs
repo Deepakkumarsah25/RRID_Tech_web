@@ -47,7 +47,7 @@
         playsinline
         preload="auto"
       >
-        <source src="/assets/videos/servicevideo.mp4" type="video/mp4">
+        <source src="<%= (typeof heroVideoUrl !== 'undefined' && heroVideoUrl) ? heroVideoUrl : '/assets/videos/servicevideo.mp4' %>" type="video/mp4">
       </video>
       <div class="rid-srvpage-hero-overlay"></div>
     </div>

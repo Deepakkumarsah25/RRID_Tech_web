@@ -1,23 +1,20 @@
-/**
- * serviceController.js
- * Controller for rendering the dedicated /services overview and /services/:slug detail pages.
- */
-
 const siteModel = require('../models/siteModel');
-const serviceModel = require('../models/serviceModel');
+const cmsStore = require('../models/cmsStore');
 
 const serviceController = {
-    renderServices: (req, res) => {
+    renderServices: async (req, res) => {
+        const servicesData = await cmsStore.getSection('services');
         res.render('services', {
             page: 'services',
             pageTitle: 'Our Services | RID Tech Pvt Ltd - Software Engineering & Digital Solutions',
             site: siteModel,
-            servicesData: serviceModel
+            servicesData: servicesData
         });
     },
 
-    renderServiceDetail: (req, res) => {
-        const match = serviceModel.findBySlug(req.params.slug);
+    renderServiceDetail: async (req, res) => {
+        const servicesData = await cmsStore.getSection('services');
+        const match = cmsStore.findItemBySlug(servicesData.categories, req.params.slug, 'service');
         if (!match) {
             return res.redirect('/services');
         }
@@ -27,7 +24,8 @@ const serviceController = {
             site: siteModel,
             category: match.category,
             service: match.service,
-            overviewStats: serviceModel.overviewStats
+            heroVideoUrl: servicesData.heroVideoUrl || '/assets/videos/servicevideo.mp4',
+            overviewStats: servicesData.overviewStats
         });
     }
 };

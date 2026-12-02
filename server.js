@@ -12,6 +12,7 @@ const pageRoutes = require('./routes/pageRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const hackathonRoutes = require('./routes/hackathonRoutes');
 const siteModel = require('./models/siteModel');
+const cmsStore = require('./models/cmsStore');
 
 // Initialize MongoDB Connection
 connectDB();
@@ -39,6 +40,41 @@ app.get('/api/health', (req, res) => {
         database: getStatus(),
         timestamp: new Date().toISOString()
     });
+});
+
+// Cache refresh trigger from Admin Panel
+app.post('/api/cms/refresh', (req, res) => {
+    const syncKey = process.env.CMS_SYNC_KEY || 'ridtech-cms-sync-2026';
+    if (req.headers['x-cms-key'] !== syncKey) {
+        return res.status(403).json({ success: false, message: 'Invalid CMS sync key.' });
+    }
+    cmsStore.invalidateCache();
+    return res.json({ success: true, message: 'Live website CMS cache refreshed.' });
+});
+
+// Inject dynamic Navbar & Footer from CMS on all rendered pages
+app.use(async (req, res, next) => {
+    if (req.path.startsWith('/api/') || req.path.includes('.')) {
+        return next();
+    }
+    try {
+        const [cmsNavbar, cmsFooter, cmsCareers] = await Promise.all([
+            cmsStore.getSection('navbar'),
+            cmsStore.getSection('footer'),
+            cmsStore.getSection('careers')
+        ]);
+        res.locals.cmsNavbar = cmsNavbar;
+        res.locals.cmsFooter = cmsFooter;
+        res.locals.cmsCareersVisibility = (cmsCareers && cmsCareers.visibility) || {
+            joinTeam: true,
+            currentOpenings: true,
+            internships: true,
+            hackInnovates: true
+        };
+    } catch (e) {
+        // Fallback to static defaults
+    }
+    next();
 });
 
 // Mount application routes

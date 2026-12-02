@@ -23,6 +23,13 @@ try {
 }
 
 const careerModel = {
+    visibility: {
+        joinTeam: true,
+        currentOpenings: true,
+        internships: true,
+        hackInnovates: true
+    },
+
     overviewStats: [
         { number: '150+', label: 'Software Projects Shipped' },
         { number: '99.8%', label: 'Client Satisfaction SLA' },
