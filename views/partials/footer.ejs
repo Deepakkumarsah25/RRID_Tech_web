@@ -1,11 +1,48 @@
 <!-- ==========================================================================
      NEW MODERN ENTERPRISE FOOTER WITH PREMIUM TECH ANIMATIONS (RID Tech)
      ========================================================================== -->
+<%
+  const _ftr = (typeof cmsFooter !== 'undefined' && cmsFooter) ? cmsFooter : {};
+  const ftrLogoUrl = _ftr.logoUrl || '/assets/rid-theme-logo.svg';
+  const ftrLogoAlt = _ftr.logoAlt || 'RID Tech Pvt Ltd';
+  const ftrAddress = _ftr.address || '51 Indrapuri, Sector C. Jubali Gate, Near Croma, Bhel, Bhopal, Huzur, Madhya Pradesh, India, (402022)';
+  const ftrWa = _ftr.whatsappUrl || 'https://wa.me/919202707903?text=Hello%20RID%20Tech%20team';
+  const ftrIg = _ftr.instagramUrl || 'https://www.instagram.com';
+  const ftrLi = _ftr.linkedinUrl || 'https://www.linkedin.com';
+  const ftrYt = _ftr.youtubeUrl || 'https://www.youtube.com';
+  const ftrSrvHead = _ftr.servicesHeading || 'Services';
+  const ftrSrvLinks = Array.isArray(_ftr.servicesLinks) && _ftr.servicesLinks.length ? _ftr.servicesLinks : [
+    { label: 'Web Development', href: '/services/web-development' },
+    { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+    { label: 'SaaS Development', href: '/services/saas-development' },
+    { label: 'AI & Machine Learning', href: '/services/ai-machine-learning' },
+    { label: 'DevOps & Deployment', href: '/services/devops-deployment' },
+    { label: 'Backend & API Development', href: '/services/backend-api-development' }
+  ];
+  const ftrExpHead = _ftr.exploreHeading || 'Explore';
+  const ftrExpLinks = Array.isArray(_ftr.exploreLinks) && _ftr.exploreLinks.length ? _ftr.exploreLinks : [
+    { label: 'About Us', href: '/about' },
+    { label: 'Featured Projects', href: '/projects' },
+    { label: 'All Services', href: '/services' },
+    { label: 'Careers & Openings', href: '/careers/current-openings' },
+    { label: 'Contact Our Team', href: '/contact' }
+  ];
+  const ftrConHead = _ftr.contactHeading || 'Contact';
+  const ftrEmail = _ftr.email || 'ridorg.in@gmail.com';
+  const ftrPhone = _ftr.phone || '+91- 9202707903';
+  const ftrPhoneHref = _ftr.phoneHref || ('tel:' + ftrPhone.replace(/[^+\d]/g, ''));
+  const ftrCopy = _ftr.copyrightText || 'Copyright ©2025, RRID | (RRID TECH PRIVATE LIMITED). All Rights Reserved.';
+  const ftrBottomLinks = Array.isArray(_ftr.bottomLinks) && _ftr.bottomLinks.length ? _ftr.bottomLinks : [
+    { label: 'About Us', href: '/about' },
+    { label: 'Terms & Conditions', href: '/careers/hackinnovates#hackinnovates-terms' },
+    { label: 'My Teams', href: '/about#our_team' },
+    { label: 'Privacy Policy', href: '/contact' },
+    { label: 'Disclaimer', href: '/contact' },
+    { label: 'Contact', href: '/contact' }
+  ];
+%>
 <footer class="rid-footer" id="colophon" role="contentinfo">
-    <!-- Top Animated Laser Beam -->
     <div class="rid-footer-beam" aria-hidden="true"></div>
-
-    <!-- Ambient Floating Tech Orbs & Cyber Grid Background -->
     <div class="rid-footer-bg-effects" aria-hidden="true">
         <div class="rid-f-grid-mesh"></div>
         <div class="rid-f-orb rid-f-orb-1"></div>
@@ -14,86 +51,65 @@
         <canvas id="rid-footer-particle-canvas" class="rid-footer-particle-canvas"></canvas>
     </div>
 
-    <!-- Main Footer Columns -->
     <div class="rid-footer-main">
         <div class="rid-footer-container rid-footer-grid">
-            <!-- Col 1: Brand Info & Address -->
             <div class="rid-f-col rid-f-col-brand">
                 <a href="/" class="rid-f-logo-wrap">
-                    <img src="/assets/rid-theme-logo.svg" alt="RID Tech Pvt Ltd" class="rid-f-logo"/>
+                    <img src="<%= ftrLogoUrl %>" alt="<%= ftrLogoAlt %>" class="rid-f-logo"/>
                 </a>
-                <p class="rid-f-desc">
-                    51 Indrapuri, Sector C. Jubali Gate, Near Croma, Bhel, Bhopal, Huzur, Madhya Pradesh, India, (402022)
-                </p>
-
+                <p class="rid-f-desc"><%= ftrAddress %></p>
                 <div class="rid-f-socials">
-                    <a href="https://wa.me/919202707903?text=Hello%20RID%20Tech%20team" target="_blank" rel="noopener" aria-label="WhatsApp" class="rid-f-soc rid-f-soc-wa" title="WhatsApp">
+                    <a href="<%= ftrWa %>" target="_blank" rel="noopener" aria-label="WhatsApp" class="rid-f-soc rid-f-soc-wa" title="WhatsApp">
                         <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.586 1.861.947 2.8.948 3.182 0 5.768-2.587 5.769-5.766.001-3.182-2.585-5.769-5.768-5.769zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.06-1.077-.062-.271-.086-.607-.2-1.026-.382-1.782-.775-2.946-2.57-3.036-2.69-.089-.12-.728-.97-.728-1.85 0-.88.461-1.313.625-1.488.164-.175.357-.219.476-.219.12 0 .238.002.342.008.11.006.257-.042.401.305.148.356.505 1.233.55 1.323.045.09.075.195.015.315s-.09.195-.18.3c-.09.105-.189.234-.27.315-.09.09-.184.187-.079.367.105.18.468.772 1.004 1.249.69.614 1.272.805 1.452.895.18.09.285.075.39-.045s.45-.525.57-.705.24-.15.405-.09c.165.06 1.05.495 1.23.585.18.09.3.135.345.21.045.075.045.435-.099.84zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.662 1.435 5.176L2 22l4.957-1.399C8.423 21.492 10.155 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
                     </a>
-                    <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="rid-f-soc rid-f-soc-ig" title="Instagram">
+                    <a href="<%= ftrIg %>" target="_blank" rel="noopener" aria-label="Instagram" class="rid-f-soc rid-f-soc-ig" title="Instagram">
                         <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                     </a>
-                    <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="rid-f-soc rid-f-soc-li" title="LinkedIn">
+                    <a href="<%= ftrLi %>" target="_blank" rel="noopener" aria-label="LinkedIn" class="rid-f-soc rid-f-soc-li" title="LinkedIn">
                         <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.66 1.66 0 1 0 0 3.32 1.66 1.66 0 0 0 0-3.32z"/></svg>
                     </a>
-                    <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="rid-f-soc rid-f-soc-yt" title="YouTube">
+                    <a href="<%= ftrYt %>" target="_blank" rel="noopener" aria-label="YouTube" class="rid-f-soc rid-f-soc-yt" title="YouTube">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                     </a>
                 </div>
             </div>
 
-            <!-- Col 2: Services -->
             <div class="rid-f-col">
-                <h4 class="rid-f-title">Services</h4>
+                <h4 class="rid-f-title"><%= ftrSrvHead %></h4>
                 <ul class="rid-f-list">
-                    <li><a href="/services/web-development"><span class="rid-f-arrow">&rarr;</span> Web Development</a></li>
-                    <li><a href="/services/mobile-app-development"><span class="rid-f-arrow">&rarr;</span> Mobile App Development</a></li>
-                    <li><a href="/services/saas-development"><span class="rid-f-arrow">&rarr;</span> SaaS Development</a></li>
-                    <li><a href="/services/ai-machine-learning"><span class="rid-f-arrow">&rarr;</span> AI &amp; Machine Learning</a></li>
-                    <li><a href="/services/devops-deployment"><span class="rid-f-arrow">&rarr;</span> DevOps &amp; Deployment</a></li>
-                    <li><a href="/services/backend-api-development"><span class="rid-f-arrow">&rarr;</span> Backend &amp; API Development</a></li>
+                    <% ftrSrvLinks.forEach(function(lk) { %>
+                        <li><a href="<%= lk.href %>"><span class="rid-f-arrow">&rarr;</span> <%= lk.label %></a></li>
+                    <% }); %>
                 </ul>
             </div>
 
-            <!-- Col 3: Explore -->
             <div class="rid-f-col">
-                <h4 class="rid-f-title">Explore</h4>
+                <h4 class="rid-f-title"><%= ftrExpHead %></h4>
                 <ul class="rid-f-list">
-                    <li><a href="/about"><span class="rid-f-arrow">&rarr;</span> About Us</a></li>
-                    <li><a href="/projects"><span class="rid-f-arrow">&rarr;</span> Featured Projects</a></li>
-                    <li><a href="/services"><span class="rid-f-arrow">&rarr;</span> All Services</a></li>
-                    <li><a href="/careers/current-openings"><span class="rid-f-arrow">&rarr;</span> Careers &amp; Openings</a></li>
-                    <li><a href="/contact"><span class="rid-f-arrow">&rarr;</span> Contact Our Team</a></li>
+                    <% ftrExpLinks.forEach(function(lk) { %>
+                        <li><a href="<%= lk.href %>"><span class="rid-f-arrow">&rarr;</span> <%= lk.label %></a></li>
+                    <% }); %>
                 </ul>
             </div>
 
-            <!-- Col 4: Contact -->
             <div class="rid-f-col rid-f-col-contact">
-                <h4 class="rid-f-title">Contact</h4>
+                <h4 class="rid-f-title"><%= ftrConHead %></h4>
                 <div class="rid-f-contact-plain">
-                    <p><a href="mailto:ridorg.in@gmail.com">ridorg.in@gmail.com</a></p>
-                    <p><a href="tel:+919202707903">+91- 9202707903</a></p>
+                    <p><a href="mailto:<%= ftrEmail %>"><%= ftrEmail %></a></p>
+                    <p><a href="<%= ftrPhoneHref %>"><%= ftrPhone %></a></p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Copyright & Quick Links (Matches Reference Screenshot) -->
     <div class="rid-footer-bottom">
         <div class="rid-footer-container rid-footer-bottom-inner rid-footer-bottom-centered">
-            <p class="rid-f-copy">Copyright &copy;2025, RRID | (RRID TECH PRIVATE LIMITED). All Rights Reserved.</p>
+            <p class="rid-f-copy"><%= ftrCopy %></p>
             <nav class="rid-f-bottom-links" aria-label="Footer Quick Links">
-                <a href="/about">About Us</a>
-                <span aria-hidden="true">|</span>
-                <a href="/careers/hackinnovates#hackinnovates-terms">Terms &amp; Conditions</a>
-                <span aria-hidden="true">|</span>
-                <a href="/about#our_team">My Teams</a>
-                <span aria-hidden="true">|</span>
-                <a href="/contact">Privacy Policy</a>
-                <span aria-hidden="true">|</span>
-                <a href="/contact">Disclaimer</a>
-                <span aria-hidden="true">|</span>
-                <a href="/contact">Contact</a>
+                <% ftrBottomLinks.forEach(function(bl, bIdx) { %>
+                    <% if (bIdx > 0) { %><span aria-hidden="true">|</span><% } %>
+                    <a href="<%= bl.href %>"><%= bl.label %></a>
+                <% }); %>
             </nav>
         </div>
     </div>

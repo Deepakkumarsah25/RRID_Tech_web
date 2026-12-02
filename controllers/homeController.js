@@ -1,19 +1,21 @@
 /**
  * homeController.js
- * Controller for rendering the Home page with MongoDB Atlas data.
+ * Controller for rendering the Home page with MongoDB Atlas CMS data.
  */
 
 const HomeContent = require('../models/HomeContent');
 const siteModel = require('../models/siteModel');
 const homeModel = require('../models/homeModel');
+const cmsStore = require('../models/cmsStore');
 
 const homeController = {
     renderHome: async (req, res) => {
         let home = { ...homeModel };
         try {
+            home = await cmsStore.getSection('home');
             const dbHome = await HomeContent.findOne({}).lean();
             if (dbHome) {
-                home = { ...homeModel, ...dbHome };
+                home = { ...home, ...dbHome };
             }
         } catch (e) {
             console.warn('Falling back to static homeModel:', e.message);

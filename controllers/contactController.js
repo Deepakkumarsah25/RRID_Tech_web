@@ -1,32 +1,26 @@
-/**
- * contactController.js
- * Controller for the Contact Us page and handling queries with MongoDB Atlas.
- */
-
 const siteModel = require('../models/siteModel');
 const contactModel = require('../models/contactModel');
+const cmsStore = require('../models/cmsStore');
 
 const contactController = {
-    // Render Contact Page
-    renderContact: (req, res) => {
+    renderContact: async (req, res) => {
         const status = req.query.status || null;
         const msg = req.query.msg || null;
+        const contactCms = await cmsStore.getSection('contact');
 
         res.render('contact', {
             page: 'contact',
             pageTitle: 'Contact Us | Start Your Project with RID Tech',
             site: siteModel,
-            contact: contactModel,
+            contact: contactCms,
             status: status,
             feedbackMessage: msg
         });
     },
 
-    // Handle standard HTML form POST submission
     submitContact: async (req, res) => {
         try {
             const result = await contactModel.saveInquiry(req.body);
-
             if (result.success) {
                 return res.redirect(`/contact?status=success&msg=${encodeURIComponent(result.message)}#query-form`);
             } else {
@@ -38,7 +32,6 @@ const contactController = {
         }
     },
 
-    // Handle AJAX / JSON API query submission
     submitContactApi: async (req, res) => {
         try {
             const result = await contactModel.saveInquiry(req.body);
