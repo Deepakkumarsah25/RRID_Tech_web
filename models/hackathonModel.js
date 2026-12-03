@@ -21,7 +21,7 @@ const DEFAULT_CAMPAIGN = {
     theme: 'Applied Software Engineering, Smart Campus & Practical AI',
     eventDate: 'TBA — Coming Soon',
     venue: 'RID Tech, Indrapuri',
-    whatsappGroupUrl: 'https://wa.me/918240740018?text=Hello%20RID%20Tech%2C%20I%20want%20to%20join%20the%20Hackathon%20WhatsApp%20group.',
+    whatsappGroupUrl: 'https://chat.whatsapp.com/JHKKSBqQY4tIRcLWHV30SS?s=sh&p=a&iam=2',
     registrationDeadline: 'Open Until Slots Fill',
     registrationStatus: 'open',
     minTeamSize: 1,
@@ -81,6 +81,8 @@ const STATIC_SECTIONS = {
         { q: 'When will the problem statement be announced?', a: 'Only the broad theme is shared before the event. The actual problem statement will be revealed live at the event.' },
         { q: 'How long do teams get to build?', a: 'Teams have 4–5 hours to ideate, build a working prototype, and prepare for demonstration.' },
         { q: 'What role do mentors play?', a: 'Mentors guide teams on architecture, debugging, and presentation, but do not build projects for participants.' },
+        { q: 'What do participants need to bring?', a: 'Bring your own laptop, charger, and creativity! Workspace, mentor guidance, tea & refreshments will be provided on campus.' },
+        { q: 'Is using AI tools allowed?', a: 'Yes! Using AI tools and coding assistants is allowed for ideation, coding, and debugging, provided your team understands and can explain the complete solution.' },
         { q: 'How are winners decided?', a: 'Judges evaluate prototypes out of 100 marks across innovation, problem understanding, implementation, working prototype, and presentation. Judges’ decisions are final.' }
     ]
 };
@@ -162,7 +164,7 @@ function toPublicCampaign(doc) {
         theme: doc.theme,
         eventDate: doc.eventDate,
         venue: (!doc.venue || /Main Auditorium|Innovation Lab|Main Lab/i.test(doc.venue)) ? 'RID Tech, Indrapuri' : doc.venue,
-        whatsappGroupUrl: doc.whatsappGroupUrl || DEFAULT_CAMPAIGN.whatsappGroupUrl,
+        whatsappGroupUrl: (!doc.whatsappGroupUrl || doc.whatsappGroupUrl.includes('wa.me/918240740018')) ? DEFAULT_CAMPAIGN.whatsappGroupUrl : doc.whatsappGroupUrl,
         registrationDeadline: doc.registrationDeadline,
         registrationStatus: doc.registrationStatus,
         minTeamSize: 1,
@@ -194,7 +196,7 @@ async function getAdminCampaign() {
         theme: doc.theme,
         eventDate: doc.eventDate,
         venue: (!doc.venue || /Main Auditorium|Innovation Lab|Main Lab/i.test(doc.venue)) ? 'RID Tech, Indrapuri' : doc.venue,
-        whatsappGroupUrl: doc.whatsappGroupUrl || DEFAULT_CAMPAIGN.whatsappGroupUrl,
+        whatsappGroupUrl: (!doc.whatsappGroupUrl || doc.whatsappGroupUrl.includes('wa.me/918240740018')) ? DEFAULT_CAMPAIGN.whatsappGroupUrl : doc.whatsappGroupUrl,
         registrationDeadline: doc.registrationDeadline,
         registrationStatus: doc.registrationStatus,
         minTeamSize: 1,
@@ -336,12 +338,15 @@ async function createRegistration(body) {
     }
 
     const teamName = cleanText(body.teamName, 80);
+    const selectedTheme = cleanText(body.selectedTheme, 120);
     const leaderName = cleanText(body.leaderName, 80);
     const leaderEmail = cleanText(body.leaderEmail, 120).toLowerCase();
     const leaderMobile = normalizeMobile(body.leaderMobile);
     const institute = cleanText(body.institute, 140);
     const department = cleanText(body.department, 100);
-    const teamSize = Number(body.teamSize);
+    const passingYear = cleanText(body.passingYear, 20);
+    const rawMembers = Array.isArray(body.members) ? body.members : [];
+    const teamSize = Number(body.teamSize) || (1 + rawMembers.length);
     const agreedToRules = body.agreedToRules === true || body.agreedToRules === 'true' || body.agreedToRules === 'on';
 
     const minSize = campaign.minTeamSize || 1;
@@ -349,6 +354,9 @@ async function createRegistration(body) {
 
     if (!teamName || teamName.length < 2) {
         return { ok: false, status: 400, message: 'Please enter a valid team name (at least 2 characters).' };
+    }
+    if (!selectedTheme || selectedTheme.length < 2) {
+        return { ok: false, status: 400, message: 'Please select a hackathon theme.' };
     }
     if (!leaderName || leaderName.length < 2) {
         return { ok: false, status: 400, message: 'Please enter the team leader name.' };
@@ -363,7 +371,10 @@ async function createRegistration(body) {
         return { ok: false, status: 400, message: 'Please enter your college or institute name.' };
     }
     if (!department || department.length < 2) {
-        return { ok: false, status: 400, message: 'Please enter your department.' };
+        return { ok: false, status: 400, message: 'Please enter your branch.' };
+    }
+    if (!passingYear) {
+        return { ok: false, status: 400, message: 'Please select the team leader passing year.' };
     }
     if (!Number.isInteger(teamSize) || teamSize < minSize || teamSize > maxSize) {
         return { ok: false, status: 400, message: `Team size must be between ${minSize} and ${maxSize} members.` };
@@ -372,32 +383,33 @@ async function createRegistration(body) {
         return { ok: false, status: 400, message: 'You must agree to the event rules before submitting.' };
     }
 
-    const rawMembers = Array.isArray(body.members) ? body.members : [];
     const expectedExtra = teamSize - 1;
     if (rawMembers.length !== expectedExtra) {
         return { ok: false, status: 400, message: `Please provide details for all ${expectedExtra} additional team member(s).` };
     }
 
-    const seenEmails = new Set([leaderEmail]);
     const members = [];
 
     for (let i = 0; i < expectedExtra; i++) {
         const m = rawMembers[i] || {};
         const name = cleanText(m.name, 80);
-        const email = cleanText(m.email, 120).toLowerCase();
-        const skills = cleanText(m.skills, 120);
+        const college = cleanText(m.college, 140);
+        const mPassingYear = cleanText(m.passingYear, 20);
+        const branch = cleanText(m.branch, 100);
 
         if (!name || name.length < 2) {
             return { ok: false, status: 400, message: `Please enter a valid name for Member ${i + 2}.` };
         }
-        if (!isValidEmail(email)) {
-            return { ok: false, status: 400, message: `Please enter a valid email address for Member ${i + 2}.` };
+        if (!college || college.length < 2) {
+            return { ok: false, status: 400, message: `Please enter the college name for Member ${i + 2}.` };
         }
-        if (seenEmails.has(email)) {
-            return { ok: false, status: 400, message: `Duplicate email address found within the team (${email}). Each member must have a unique email.` };
+        if (!mPassingYear) {
+            return { ok: false, status: 400, message: `Please select the passing year for Member ${i + 2}.` };
         }
-        seenEmails.add(email);
-        members.push({ name, email, skills });
+        if (!branch || branch.length < 2) {
+            return { ok: false, status: 400, message: `Please enter the branch for Member ${i + 2}.` };
+        }
+        members.push({ name, college, passingYear: mPassingYear, branch });
     }
 
     // Prevent duplicate submissions (by leaderEmail or teamName+institute)
@@ -433,11 +445,13 @@ async function createRegistration(body) {
         const record = {
             teamId,
             teamName,
+            selectedTheme,
             leaderName,
             leaderEmail,
             leaderMobile,
             institute,
             department,
+            passingYear,
             teamSize,
             members,
             registrationStatus: 'registered',
@@ -450,11 +464,13 @@ async function createRegistration(body) {
                 saved = {
                     teamId: created.teamId,
                     teamName: created.teamName,
+                    selectedTheme: created.selectedTheme,
                     leaderName: created.leaderName,
                     leaderEmail: created.leaderEmail,
                     leaderMobile: created.leaderMobile,
                     institute: created.institute,
                     department: created.department,
+                    passingYear: created.passingYear,
                     teamSize: created.teamSize,
                     members: created.members,
                     registrationStatus: created.registrationStatus,

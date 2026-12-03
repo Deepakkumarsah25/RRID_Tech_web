@@ -20,15 +20,19 @@
       <p class="hk-tagline">RESEARCH. INNOVATE. DISCOVERY.</p>
       <h1 class="hk-hero-title"><%= campaign.title %></h1>
 
-      <div class="hk-hero-actions">
+      <div class="hk-hero-mobile-cta">
         <% if (campaign.registrationStatus === 'open') { %>
-          <a href="#register" class="hk-btn-pill-dark hk-scroll-link" data-scroll-target="register" data-lzl-clk-nodef="*">Register &rarr;</a>
+          <a href="#register-form" class="hk-btn-pill-dark hk-scroll-link" data-scroll-target="register-form" data-lzl-clk-nodef="*">Register</a>
         <% } else { %>
           <span class="hk-btn-pill-light">Registrations Closed</span>
         <% } %>
       </div>
 
       <div class="hk-hero-stats-row">
+        <div class="hk-stat-card">
+          <div class="hk-stat-lbl">Entry Fee</div>
+          <div class="hk-stat-val">Free Entry</div>
+        </div>
         <div class="hk-stat-card">
           <div class="hk-stat-lbl">Team Size</div>
           <div class="hk-stat-val"><%= campaign.minTeamSize %>–<%= campaign.maxTeamSize %> Members</div>
@@ -41,10 +45,10 @@
           <div class="hk-stat-lbl">Event Date</div>
           <div class="hk-stat-val"><%= campaign.eventDate %></div>
         </div>
-        <div class="hk-stat-card">
+        <div class="hk-stat-card hk-stat-venue">
           <div class="hk-stat-lbl">Venue</div>
           <div class="hk-stat-val">
-            <a href="https://maps.google.com/?q=RID+Tech+Indrapuri,Bhopal,MP" target="_blank" rel="noopener noreferrer" class="hk-venue-link"><%= campaign.venue %> &#8599;</a>
+            <a href="https://maps.google.com/?q=51+Indrapuri+Sector+C+Jubali+Gate+Near+Croma+Bhel+Bhopal+MP" target="_blank" rel="noopener noreferrer" class="hk-venue-link" title="<%= site.contact.address %>"><%= campaign.venue %>, Bhopal &#8599;</a>
           </div>
         </div>
       </div>
@@ -68,14 +72,18 @@
             <p class="hk-sec-sub" style="margin-bottom:18px;">Only the team leader registers the <%= campaign.minTeamSize %>–<%= campaign.maxTeamSize %> member team. Deadline: <%= campaign.registrationDeadline %>.</p>
 
             <div class="hk-theme-box" style="margin-bottom:16px;">
-              <div class="hk-theme-lbl">Broad Theme &amp; Problem Status</div>
-              <div class="hk-theme-val"><%= campaign.theme %></div>
-              <p class="hk-problem-text">
-                <%= campaign.problemStatementPublished ? campaign.problemStatement : campaign.problemPlaceholder %>
-              </p>
+              <div class="hk-theme-lbl">Hackathon Themes</div>
+              <div class="hk-theme-tracks hk-theme-tracks-all" style="margin-top:8px;" aria-label="Hackathon Themes">
+                <div class="hk-theme-chip">Artificial Intelligence (AI &amp; GenAI)</div>
+                <div class="hk-theme-chip">Blockchain &amp; Web3</div>
+                <div class="hk-theme-chip">Cybersecurity &amp; Ethical Hacking</div>
+                <div class="hk-theme-chip">Machine Learning &amp; Deep Learning</div>
+                <div class="hk-theme-chip">Cloud Computing &amp; DevOps</div>
+                <div class="hk-theme-chip">FinTech &amp; Digital Payments</div>
+              </div>
             </div>
 
-            <div class="hk-prizes-stack">
+            <div class="hk-prizes-stack" style="margin-bottom:18px;">
               <% campaign.prizes.forEach(function(p) { %>
                 <div class="hk-prize-row">
                   <strong><%= p.rank %></strong>
@@ -83,14 +91,44 @@
                 </div>
               <% }); %>
             </div>
-          </div>
 
-          <p class="hk-perks-note">
-            <strong>Includes:</strong> Participation certificates, tea &amp; refreshments, mentor guidance, and free internship opportunities for selected participants.
-          </p>
+            <p class="hk-perks-note" style="margin-bottom:16px;">
+              <strong>Includes:</strong> Participation certificates, tea &amp; refreshments, mentor guidance, and free internship opportunities for selected participants.
+            </p>
+
+            <div class="hk-bring-box">
+              <div class="hk-theme-lbl" style="margin-bottom:10px;">What Participants Need to Bring</div>
+              <div class="hk-bring-grid">
+                <div class="hk-bring-item">
+                  <span class="hk-bring-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                  </span>
+                  <strong>Laptop</strong>
+                  <span>Ready to build</span>
+                </div>
+                <div class="hk-bring-item">
+                  <span class="hk-bring-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </span>
+                  <strong>Charger</strong>
+                  <span>Power for 4–5 hrs</span>
+                </div>
+                <div class="hk-bring-item">
+                  <span class="hk-bring-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                  </span>
+                  <strong>Creativity</strong>
+                  <span>Bold ideas</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="hk-split-right">
+        <div class="hk-split-right" id="register-form">
+          <div class="hk-reg-mobile-head">
+            <h2>Registration</h2>
+          </div>
           <% if (campaign.registrationStatus !== 'open') { %>
             <div class="hk-alert hk-alert-error">
               Registrations for this hackathon are currently closed.
@@ -104,25 +142,33 @@
               <div class="hk-stepper" id="hkStepper" aria-label="Registration steps">
                 <div class="hk-step-pill is-active" data-step-ind="1">
                   <span class="hk-step-num">1</span>
-                  <span>Team Details</span>
+                  <span>Team &amp; Members</span>
                 </div>
                 <div class="hk-step-pill" data-step-ind="2">
                   <span class="hk-step-num">2</span>
-                  <span>Members</span>
-                </div>
-                <div class="hk-step-pill" data-step-ind="3">
-                  <span class="hk-step-num">3</span>
-                  <span>Confirm</span>
+                  <span>Review &amp; Submit</span>
                 </div>
               </div>
 
-              <!-- SLIDE 1: TEAM & LEADER DETAILS -->
+              <!-- SLIDE 1: TEAM, LEADER & MEMBERS -->
               <div class="hk-form-step is-active" data-step="1">
                 <div class="hk-theme-lbl" style="margin-bottom:12px;">1. Team &amp; Leader Details</div>
                 <div class="hk-form-grid">
                   <div class="hk-field">
                     <label for="hkTeamName">Team Name *</label>
                     <input id="hkTeamName" name="teamName" type="text" required maxlength="80" placeholder="e.g. ByteBuilders" />
+                  </div>
+                  <div class="hk-field">
+                    <label for="hkTheme">Select Theme *</label>
+                    <select id="hkTheme" name="selectedTheme" required>
+                      <option value="" disabled selected>Choose a theme</option>
+                      <option value="Artificial Intelligence (AI &amp; Generative AI)">Artificial Intelligence (AI &amp; Generative AI)</option>
+                      <option value="Blockchain &amp; Web3">Blockchain &amp; Web3</option>
+                      <option value="Cybersecurity &amp; Ethical Hacking">Cybersecurity &amp; Ethical Hacking</option>
+                      <option value="Machine Learning &amp; Deep Learning">Machine Learning &amp; Deep Learning</option>
+                      <option value="Cloud Computing &amp; DevOps">Cloud Computing &amp; DevOps</option>
+                      <option value="FinTech &amp; Digital Payments">FinTech &amp; Digital Payments</option>
+                    </select>
                   </div>
                   <div class="hk-field">
                     <label for="hkLeaderName">Team Leader Name *</label>
@@ -141,56 +187,62 @@
                     <input id="hkInstitute" name="institute" type="text" required maxlength="140" placeholder="College or institute name" />
                   </div>
                   <div class="hk-field">
-                    <label for="hkDepartment">Department *</label>
+                    <label for="hkDepartment">Branch *</label>
                     <input id="hkDepartment" name="department" type="text" required maxlength="100" placeholder="e.g. CSE / IT / MCA" />
+                  </div>
+                  <div class="hk-field">
+                    <label for="hkPassingYear">Passing Year *</label>
+                    <select id="hkPassingYear" name="passingYear" required>
+                      <option value="" disabled selected>Select year</option>
+                      <option value="2024">2024</option>
+                      <option value="2025">2025</option>
+                      <option value="2026">2026</option>
+                      <option value="2027">2027</option>
+                      <option value="2028">2028</option>
+                      <option value="2029">2029</option>
+                      <option value="2030">2030</option>
+                    </select>
                   </div>
                 </div>
 
-                <div style="margin-top:16px;">
-                  <div class="hk-field">
-                    <label>Total Team Size (1–3 Members, Including Leader) *</label>
-                    <input type="hidden" id="hkTeamSize" name="teamSize" value="<%= campaign.minTeamSize || 1 %>" />
-                    <div class="hk-size-grid" id="hkSizeGrid">
-                      <% for (let s = Math.max(1, campaign.minTeamSize || 1); s <= Math.min(3, campaign.maxTeamSize || 3); s++) { %>
-                        <button type="button" class="hk-size-option <%= s === (campaign.minTeamSize || 1) ? 'is-selected' : '' %>" data-size="<%= s %>">
-                          <strong><%= s %> <%= s === 1 ? 'Member' : 'Members' %></strong>
-                          <span><%= s === 1 ? 'Solo Entry' : (s === 2 ? 'Leader + 1' : 'Leader + 2') %></span>
-                        </button>
-                      <% } %>
+                <!-- ADD TEAM MEMBERS RIGHT BELOW LEADER DETAILS -->
+                <div style="margin-top:20px;padding-top:16px;border-top:1px dashed #cbd5e1;">
+                  <div class="hk-add-member-bar">
+                    <div>
+                      <div class="hk-theme-lbl" style="margin-bottom:2px;">2. Team Members (Optional)</div>
+                      <p class="hk-sec-sub" id="hkMembersHint" style="margin:0;">Add up to 2 more members below (1–3 total including leader).</p>
                     </div>
+                    <span class="hk-member-count-pill" id="hkMemberCountBadge">1 / 3 Members</span>
+                  </div>
+
+                  <div id="hkMembersContainer"></div>
+
+                  <div style="margin-top:12px;">
+                    <button type="button" class="hk-btn-add-member" id="hkAddMemberBtn">+ Add Member</button>
                   </div>
                 </div>
 
                 <div class="hk-form-actions" style="justify-content:flex-end;">
-                  <button type="button" class="hk-btn-primary" id="hkNext1Btn">Next &rarr;</button>
+                  <button type="button" class="hk-btn-primary" id="hkReviewBtn">Review &amp; Confirm</button>
                 </div>
               </div>
 
-              <!-- SLIDE 2: TEAM MEMBERS (ONLY FOR 2 OR 3 MEMBERS) -->
+              <!-- SLIDE 2: REVIEW & CONFIRM -->
               <div class="hk-form-step" data-step="2">
-                <div class="hk-theme-lbl" style="margin-bottom:6px;">2. Team Members</div>
-                <p class="hk-sec-sub" id="hkMembersHint" style="margin-bottom:14px;">Enter details for your remaining team members.</p>
-                <div id="hkMembersContainer"></div>
-
-                <div class="hk-form-actions" style="justify-content:space-between;">
-                  <button type="button" class="hk-btn-secondary" id="hkBack2Btn">&larr; Back</button>
-                  <button type="button" class="hk-btn-primary" id="hkNext2Btn">Review &amp; Confirm &rarr;</button>
-                </div>
-              </div>
-
-              <!-- SLIDE 3: REVIEW & CONFIRM -->
-              <div class="hk-form-step" data-step="3">
-                <div class="hk-theme-lbl" style="margin-bottom:10px;">3. Review &amp; Confirm</div>
+                <div class="hk-theme-lbl" style="margin-bottom:10px;">Review &amp; Confirm</div>
                 <div class="hk-summary-box" id="hkReviewSummary" style="margin-bottom:16px;"></div>
 
-                <label style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;cursor:pointer;">
-                  <input type="checkbox" id="hkAgreeRules" style="margin-top:3px;width:16px;height:16px;" />
-                  <span>I confirm the team details are accurate and we agree to the event rules and judges’ final decision.</span>
+                <label class="hk-check-label" for="hkAgreeRules">
+                  <input type="checkbox" id="hkAgreeRules" class="hk-check-input" />
+                  <span class="hk-check-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="hk-check-text">I confirm the team details are accurate and we agree to the event rules and judges’ final decision.</span>
                 </label>
 
                 <div class="hk-form-actions" style="justify-content:space-between;">
-                  <button type="button" class="hk-btn-secondary" id="hkBack3Btn">&larr; Back</button>
-                  <button type="submit" class="hk-btn-primary" id="hkSubmitBtn">Submit Registration &rarr;</button>
+                  <button type="button" class="hk-btn-secondary" id="hkBack2Btn">Back</button>
+                  <button type="submit" class="hk-btn-primary" id="hkSubmitBtn">Submit Registration</button>
                 </div>
               </div>
             </form>
@@ -273,7 +325,7 @@
             </span>
             <div class="hk-wa-info">
               <h3 class="hk-wa-title">WhatsApp Group</h3>
-              <p>Scan or click to join us</p>
+              <span class="hk-btn-wa">Join Group</span>
             </div>
           </div>
 
@@ -338,9 +390,9 @@
         <h2>Ready to build something real in <%= campaign.duration %>?</h2>
         <p>Form a <%= campaign.minTeamSize %>–<%= campaign.maxTeamSize %> member team and lock in your spot before registration closes.</p>
         <% if (campaign.registrationStatus === 'open') { %>
-          <a href="#register" class="hk-btn-white hk-scroll-link" data-scroll-target="register" data-lzl-clk-nodef="*">Register &rarr;</a>
+          <a href="#register-form" class="hk-btn-white hk-scroll-link" data-scroll-target="register-form" data-lzl-clk-nodef="*">Register</a>
         <% } else { %>
-          <a href="/contact" class="hk-btn-white">Contact Organizers &rarr;</a>
+          <a href="/contact" class="hk-btn-white">Contact Organizers</a>
         <% } %>
       </section>
 
@@ -358,10 +410,9 @@
   if (!form) return;
 
   const errBox = document.getElementById('hkFormError');
-  const teamSizeEl = document.getElementById('hkTeamSize');
-  const sizeGrid = document.getElementById('hkSizeGrid');
   const membersContainer = document.getElementById('hkMembersContainer');
-  const membersHint = document.getElementById('hkMembersHint');
+  const addMemberBtn = document.getElementById('hkAddMemberBtn');
+  const memberCountBadge = document.getElementById('hkMemberCountBadge');
   const reviewSummary = document.getElementById('hkReviewSummary');
   const submitBtn = document.getElementById('hkSubmitBtn');
   const successBox = document.getElementById('hkSuccessBox');
@@ -369,23 +420,27 @@
   let currentStep = 1;
   let lastSavedRegistration = null;
 
+  function getTeamSize() {
+    return 1 + membersContainer.querySelectorAll('.hk-member-box').length;
+  }
+
   function goToStep(step) {
     currentStep = step;
-    const size = Number(teamSizeEl.value) || 1;
+    const size = getTeamSize();
     form.querySelectorAll('.hk-form-step').forEach(el => {
       el.classList.toggle('is-active', Number(el.getAttribute('data-step')) === step);
     });
     form.querySelectorAll('[data-step-ind]').forEach(pill => {
       const s = Number(pill.getAttribute('data-step-ind'));
       pill.classList.toggle('is-active', s === step);
-      pill.classList.toggle('is-done', s < step && !(s === 2 && size === 1));
-      pill.classList.toggle('is-skipped', s === 2 && size === 1);
+      pill.classList.toggle('is-done', s < step);
+      pill.classList.remove('is-skipped');
     });
-    if (step === 3) {
+    if (step === 2) {
       renderSummary(reviewSummary, {
         ...getStep1Data(),
         teamSize: size,
-        members: size === 1 ? [] : getMembersData()
+        members: getMembersData()
       });
     }
     showError('');
@@ -421,50 +476,76 @@
       .replace(/"/g, '&quot;');
   }
 
-  function renderMemberInputs() {
-    const size = Number(teamSizeEl.value) || 1;
-    const prevValues = [];
-    membersContainer.querySelectorAll('.hk-member-box').forEach(box => {
-      prevValues.push({
-        name: box.querySelector('[data-m="name"]')?.value || '',
-        email: box.querySelector('[data-m="email"]')?.value || '',
-        skills: box.querySelector('[data-m="skills"]')?.value || ''
-      });
+  function updateMemberUi() {
+    const boxes = membersContainer.querySelectorAll('.hk-member-box');
+    boxes.forEach((box, idx) => {
+      const title = box.querySelector('h4');
+      if (title) title.textContent = 'Member ' + (idx + 2);
     });
-
-    membersContainer.innerHTML = '';
-    for (let i = 0; i < size - 1; i++) {
-      const saved = prevValues[i] || { name: '', email: '', skills: '' };
-      const box = document.createElement('div');
-      box.className = 'hk-member-box';
-      box.innerHTML =
-        '<h4>Member ' + (i + 2) + '</h4>' +
-        '<div class="hk-form-grid">' +
-          '<div class="hk-field">' +
-            '<label>Full Name *</label>' +
-            '<input type="text" data-m="name" required maxlength="80" value="' + escapeHtml(saved.name) + '" placeholder="Member ' + (i + 2) + ' name" />' +
-          '</div>' +
-          '<div class="hk-field">' +
-            '<label>Email Address *</label>' +
-            '<input type="email" data-m="email" required maxlength="120" value="' + escapeHtml(saved.email) + '" placeholder="member' + (i + 2) + '@college.edu" />' +
-          '</div>' +
-          '<div class="hk-field hk-field-full">' +
-            '<label>Department or Skills (Optional)</label>' +
-            '<input type="text" data-m="skills" maxlength="120" value="' + escapeHtml(saved.skills) + '" placeholder="e.g. CSE · React / Python / UI" />' +
-          '</div>' +
-        '</div>';
-      membersContainer.appendChild(box);
+    const total = 1 + boxes.length;
+    if (memberCountBadge) {
+      memberCountBadge.textContent = total + ' / 3 Members' + (total === 1 ? ' (Solo)' : '');
     }
+    if (addMemberBtn) {
+      addMemberBtn.disabled = boxes.length >= 2;
+      addMemberBtn.textContent = boxes.length >= 2 ? 'Max 3 Members Reached' : '+ Add Member';
+    }
+  }
+
+  function addMemberBox() {
+    if (membersContainer.querySelectorAll('.hk-member-box').length >= 2) return;
+    const box = document.createElement('div');
+    box.className = 'hk-member-box';
+    box.innerHTML =
+      '<div class="hk-member-head">' +
+        '<h4>Member</h4>' +
+        '<button type="button" class="hk-btn-remove-member" aria-label="Remove member">&times; Remove</button>' +
+      '</div>' +
+      '<div class="hk-form-grid">' +
+        '<div class="hk-field">' +
+          '<label>Full Name *</label>' +
+          '<input type="text" data-m="name" required maxlength="80" placeholder="Member full name" />' +
+        '</div>' +
+        '<div class="hk-field">' +
+          '<label>College / Institute *</label>' +
+          '<input type="text" data-m="college" required maxlength="140" placeholder="College or institute name" />' +
+        '</div>' +
+        '<div class="hk-field">' +
+          '<label>Passing Year *</label>' +
+          '<select data-m="passingYear" required>' +
+            '<option value="" disabled selected>Select year</option>' +
+            '<option value="2024">2024</option>' +
+            '<option value="2025">2025</option>' +
+            '<option value="2026">2026</option>' +
+            '<option value="2027">2027</option>' +
+            '<option value="2028">2028</option>' +
+            '<option value="2029">2029</option>' +
+            '<option value="2030">2030</option>' +
+          '</select>' +
+        '</div>' +
+        '<div class="hk-field">' +
+          '<label>Branch *</label>' +
+          '<input type="text" data-m="branch" required maxlength="100" placeholder="e.g. CSE / IT / MCA" />' +
+        '</div>' +
+      '</div>';
+    box.querySelector('.hk-btn-remove-member').addEventListener('click', () => {
+      box.remove();
+      updateMemberUi();
+    });
+    membersContainer.appendChild(box);
+    updateMemberUi();
   }
 
   function getStep1Data() {
     return {
       teamName: document.getElementById('hkTeamName').value.trim(),
+      selectedTheme: document.getElementById('hkTheme').value.trim(),
       leaderName: document.getElementById('hkLeaderName').value.trim(),
       leaderEmail: document.getElementById('hkLeaderEmail').value.trim().toLowerCase(),
       leaderMobile: normalizeMobile(document.getElementById('hkLeaderMobile').value),
       institute: document.getElementById('hkInstitute').value.trim(),
-      department: document.getElementById('hkDepartment').value.trim()
+      department: document.getElementById('hkDepartment').value.trim(),
+      passingYear: document.getElementById('hkPassingYear').value.trim()
     };
   }
 
@@ -477,6 +558,9 @@
   }
 
   form.addEventListener('input', e => {
+    if (e.target && e.target.classList) e.target.classList.remove('is-invalid');
+  });
+  form.addEventListener('change', e => {
     if (e.target && e.target.classList) e.target.classList.remove('is-invalid');
   });
 
@@ -492,11 +576,13 @@
   function validateStep1() {
     const d = getStep1Data();
     if (d.teamName.length < 2) return setInvalid(document.getElementById('hkTeamName'), 'Please enter a valid team name (min 2 characters).');
+    if (!d.selectedTheme) return setInvalid(document.getElementById('hkTheme'), 'Please select a hackathon theme.');
     if (d.leaderName.length < 2) return setInvalid(document.getElementById('hkLeaderName'), 'Please enter the team leader name (min 2 characters).');
     if (!isValidEmail(d.leaderEmail)) return setInvalid(document.getElementById('hkLeaderEmail'), 'Please enter a valid team leader email.');
     if (!/^[6-9]\d{9}$/.test(d.leaderMobile)) return setInvalid(mobileInput, 'Please enter a valid 10-digit mobile number starting with 6–9.');
     if (d.institute.length < 2) return setInvalid(document.getElementById('hkInstitute'), 'Please enter your college or institute name.');
-    if (d.department.length < 2) return setInvalid(document.getElementById('hkDepartment'), 'Please enter your department.');
+    if (d.department.length < 2) return setInvalid(document.getElementById('hkDepartment'), 'Please enter your branch.');
+    if (!d.passingYear) return setInvalid(document.getElementById('hkPassingYear'), 'Please select your passing year.');
     return '';
   }
 
@@ -505,82 +591,91 @@
     membersContainer.querySelectorAll('.hk-member-box').forEach(box => {
       list.push({
         name: box.querySelector('[data-m="name"]').value.trim(),
-        email: box.querySelector('[data-m="email"]').value.trim().toLowerCase(),
-        skills: box.querySelector('[data-m="skills"]').value.trim()
+        college: box.querySelector('[data-m="college"]').value.trim(),
+        passingYear: box.querySelector('[data-m="passingYear"]').value.trim(),
+        branch: box.querySelector('[data-m="branch"]').value.trim()
       });
     });
     return list;
   }
 
   function validateStep2() {
-    const s1 = getStep1Data();
     const boxes = membersContainer.querySelectorAll('.hk-member-box');
-    const seen = new Set([s1.leaderEmail]);
     for (let i = 0; i < boxes.length; i++) {
       const box = boxes[i];
       const nameEl = box.querySelector('[data-m="name"]');
-      const emailEl = box.querySelector('[data-m="email"]');
-      const name = nameEl.value.trim();
-      const email = emailEl.value.trim().toLowerCase();
-      if (name.length < 2) return setInvalid(nameEl, 'Please enter a valid name for Member ' + (i + 2) + '.');
-      if (!isValidEmail(email)) return setInvalid(emailEl, 'Please enter a valid email for Member ' + (i + 2) + '.');
-      if (seen.has(email)) return setInvalid(emailEl, 'Duplicate email found (' + email + '). Each member must use a unique email.');
-      seen.add(email);
+      const collegeEl = box.querySelector('[data-m="college"]');
+      const yearEl = box.querySelector('[data-m="passingYear"]');
+      const branchEl = box.querySelector('[data-m="branch"]');
+      if (nameEl.value.trim().length < 2) return setInvalid(nameEl, 'Please enter a valid name for Member ' + (i + 2) + '.');
+      if (collegeEl.value.trim().length < 2) return setInvalid(collegeEl, 'Please enter the college name for Member ' + (i + 2) + '.');
+      if (!yearEl.value.trim()) return setInvalid(yearEl, 'Please select the passing year for Member ' + (i + 2) + '.');
+      if (branchEl.value.trim().length < 2) return setInvalid(branchEl, 'Please enter the branch for Member ' + (i + 2) + '.');
     }
     return '';
+  }
+
+  function revItem(lbl, val, full) {
+    return '<div class="hk-rev-item' + (full ? ' hk-rev-full' : '') + '">' +
+      '<span class="hk-rev-lbl">' + lbl + '</span>' +
+      '<strong class="hk-rev-val">' + escapeHtml(val || '—') + '</strong>' +
+    '</div>';
   }
 
   function renderSummary(targetEl, reg) {
     const membersHtml = (reg.members && reg.members.length)
       ? reg.members.map((m, idx) =>
-          '<li><strong>Member ' + (idx + 2) + ':</strong> ' + escapeHtml(m.name) + ' (' + escapeHtml(m.email) + ')' +
-          (m.skills ? ' &mdash; ' + escapeHtml(m.skills) : '') + '</li>'
+          '<div class="hk-rev-member">' +
+            '<div class="hk-rev-member-title">Member ' + (idx + 2) + '</div>' +
+            '<div class="hk-rev-grid">' +
+              revItem('Full Name', m.name) +
+              revItem('College / Institute', m.college) +
+              revItem('Branch', m.branch) +
+              revItem('Passing Year', m.passingYear) +
+            '</div>' +
+          '</div>'
         ).join('')
-      : '<li><strong>Participation Type:</strong> Solo (1 Member &mdash; Team Leader only)</li>';
+      : '<div class="hk-rev-solo">Solo Entry (1 Member &mdash; Team Leader only)</div>';
+
     targetEl.innerHTML =
-      '<div><strong>Team:</strong> ' + escapeHtml(reg.teamName) + ' (' + reg.teamSize + ' ' + (reg.teamSize === 1 ? 'Member' : 'Members') + ')</div>' +
-      '<div><strong>College / Institute:</strong> ' + escapeHtml(reg.institute) + ' (' + escapeHtml(reg.department) + ')</div>' +
-      '<div><strong>Team Leader:</strong> ' + escapeHtml(reg.leaderName) + ' &bull; ' + escapeHtml(reg.leaderEmail) + ' &bull; ' + escapeHtml(reg.leaderMobile) + '</div>' +
-      '<ul style="margin:10px 0 0;padding-left:18px;">' + membersHtml + '</ul>';
+      '<div class="hk-rev-block">' +
+        '<div class="hk-rev-sec-title">Team &amp; Theme</div>' +
+        '<div class="hk-rev-grid">' +
+          revItem('Team Name', reg.teamName) +
+          revItem('Team Size', reg.teamSize + ' ' + (reg.teamSize === 1 ? 'Member (Solo)' : 'Members')) +
+          revItem('Selected Theme', reg.selectedTheme, true) +
+        '</div>' +
+      '</div>' +
+      '<div class="hk-rev-block">' +
+        '<div class="hk-rev-sec-title">Team Leader Details</div>' +
+        '<div class="hk-rev-grid">' +
+          revItem('Leader Name', reg.leaderName) +
+          revItem('Mobile Number', reg.leaderMobile) +
+          revItem('Email Address', reg.leaderEmail) +
+          revItem('College / Institute', reg.institute) +
+          revItem('Branch', reg.department) +
+          revItem('Passing Year', reg.passingYear) +
+        '</div>' +
+      '</div>' +
+      '<div class="hk-rev-block">' +
+        '<div class="hk-rev-sec-title">Team Members</div>' +
+        membersHtml +
+      '</div>';
   }
 
-  if (sizeGrid) {
-    sizeGrid.addEventListener('click', e => {
-      const btn = e.target.closest('.hk-size-option');
-      if (!btn) return;
-      const val = Number(btn.getAttribute('data-size')) || 1;
-      teamSizeEl.value = String(val);
-      sizeGrid.querySelectorAll('.hk-size-option').forEach(b => b.classList.toggle('is-selected', b === btn));
-      if (membersHint) {
-        membersHint.textContent = val === 2
-          ? 'Enter details for Member 2.'
-          : 'Enter details for Member 2 and Member 3.';
-      }
-      renderMemberInputs();
-      goToStep(currentStep === 2 && val === 1 ? 1 : currentStep);
-    });
+  if (addMemberBtn) {
+    addMemberBtn.addEventListener('click', addMemberBox);
   }
 
-  document.getElementById('hkNext1Btn').addEventListener('click', () => {
+  document.getElementById('hkReviewBtn').addEventListener('click', () => {
     const err1 = validateStep1();
     if (err1) return showError(err1);
-    const size = Number(teamSizeEl.value) || 1;
-    renderMemberInputs();
-    goToStep(size === 1 ? 3 : 2);
+    const err2 = validateStep2();
+    if (err2) return showError(err2);
+    goToStep(2);
   });
 
   document.getElementById('hkBack2Btn').addEventListener('click', () => goToStep(1));
-
-  document.getElementById('hkNext2Btn').addEventListener('click', () => {
-    const err2 = validateStep2();
-    if (err2) return showError(err2);
-    goToStep(3);
-  });
-
-  document.getElementById('hkBack3Btn').addEventListener('click', () => {
-    const size = Number(teamSizeEl.value) || 1;
-    goToStep(size === 1 ? 1 : 2);
-  });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -594,7 +689,7 @@
 
     const payload = {
       ...getStep1Data(),
-      teamSize: Number(teamSizeEl.value),
+      teamSize: getTeamSize(),
       members: getMembersData(),
       agreedToRules: true
     };
@@ -612,7 +707,7 @@
       const data = await res.json();
       if (!res.ok || !data.success) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Registration →';
+        submitBtn.textContent = 'Submit Registration';
         return showError(data.message || 'Registration failed. Please check your details.');
       }
 
@@ -629,7 +724,7 @@
       successBox.style.display = 'block';
     } catch (ex) {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit Registration →';
+      submitBtn.textContent = 'Submit Registration';
       showError('Network error while submitting registration. Please try again.');
     }
   });
@@ -643,13 +738,14 @@
       '=============================================',
       'Team ID: ' + r.teamId,
       'Team Name: ' + r.teamName,
+      'Selected Theme: ' + (r.selectedTheme || ''),
       'Team Size: ' + r.teamSize,
       'College / Institute: ' + r.institute,
-      'Department: ' + r.department,
+      'Branch: ' + r.department + ' (' + (r.passingYear || '') + ')',
       'Leader: ' + r.leaderName + ' | ' + r.leaderEmail + ' | ' + r.leaderMobile,
       '',
       'Additional Members:',
-      ...(r.members || []).map((m, i) => '  ' + (i + 2) + '. ' + m.name + ' (' + m.email + ')' + (m.skills ? ' - ' + m.skills : '')),
+      ...(r.members || []).map((m, i) => '  ' + (i + 2) + '. ' + m.name + ' | ' + m.college + ' | ' + m.branch + ' (' + m.passingYear + ')'),
       '',
       'Status: ' + r.registrationStatus,
       'Registered At: ' + (r.createdAt || new Date().toISOString())
@@ -669,10 +765,14 @@
       if (!el) return;
       e.preventDefault();
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (targetId === 'register-form') {
+        const firstInput = document.getElementById('hkTeamName');
+        if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 450);
+      }
     });
   });
 
-  renderMemberInputs();
+  updateMemberUi();
   goToStep(1);
 })();
 </script>
