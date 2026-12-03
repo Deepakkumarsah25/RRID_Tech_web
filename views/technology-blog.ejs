@@ -41,8 +41,10 @@
   </section>
 
   <!-- 2. CURTAIN SCROLL SHEET: OVERVIEW + METRICS BAND + BLOG VIDEO CARDS -> FOOTER -->
+  <% const insVis = (typeof insightsVis !== 'undefined' && insightsVis) || {}; %>
   <div class="rid-srvpage-scroll-sheet">
 
+    <% if (insVis.blogOverview !== false) { %>
     <!-- OVERVIEW + METRICS BAND -->
     <section class="rid-srvpage-overview-band" id="technology-blog-overview" aria-label="Technology & Blog Overview">
       <div class="rid-srvpage-container">
@@ -65,7 +67,9 @@
         </div>
       </div>
     </section>
+    <% } %>
 
+    <% if (insVis.blogCards !== false) { %>
     <section class="rid-srvd-section" id="technology-blog-cards" aria-label="Technology Blog Video Cards">
       <div class="rid-srvpage-container">
         <div class="rid-srvd-grid">
@@ -111,6 +115,7 @@
         </div>
       </div>
     </section>
+    <% } %>
   </div>
 
 </main>

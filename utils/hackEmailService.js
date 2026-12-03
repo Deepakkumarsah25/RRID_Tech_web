@@ -134,7 +134,7 @@ function buildConfirmationHtml(info, hasLogoCid) {
     const venue = escapeHtml((info.campaign && info.campaign.venue) || 'RID Tech Innovation Studio, Bhopal');
     const eventDateText = escapeHtml((info.campaign && info.campaign.eventDateText) || '');
     const reportingTime = escapeHtml((info.campaign && info.campaign.reportingTimeText) || '');
-    const websiteUrl = escapeHtml((process.env.WEBSITE_URL || 'https://rrid-tech-web.onrender.com').replace(/\/$/, ''));
+    const websiteUrl = escapeHtml((process.env.WEBSITE_URL || 'https://www.ridtech.in').replace(/\/$/, ''));
     const portalUrl = `${websiteUrl}/hackathon`;
     const whatsappUrl = escapeHtml((info.campaign && info.campaign.whatsappGroupUrl) || 'https://wa.me/919202707903');
 
@@ -152,10 +152,10 @@ function buildConfirmationHtml(info, hasLogoCid) {
         <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #dbe2ee;box-shadow:0 10px 30px rgba(7,23,57,0.08);">
           ${renderBrandHeader(
               hasLogoCid,
-              '&#10003; Registration Confirmed',
-              '#10b981',
-              `${eventTitle} &mdash; Form Submitted Successfully`,
-              'Official Confirmation Receipt from <strong style="color:#ffffff;">RID Tech Pvt. Ltd.</strong> (Research to Reality)'
+              '&#10003; Registration Successful',
+              '#2563eb',
+              `${eventTitle} &mdash; Registration Successful`,
+              'Official Registration Receipt from <strong style="color:#ffffff;">RID Tech Pvt. Ltd.</strong> (Research to Reality)'
           )}
 
           <tr>
@@ -164,7 +164,7 @@ function buildConfirmationHtml(info, hasLogoCid) {
                 Dear <strong>${leaderName}</strong>,
               </p>
               <p style="margin:0 0 20px;font-size:14.5px;line-height:1.65;color:#334155;">
-                Congratulations! Your team <strong>"${teamName}"</strong> registration form for <strong>${eventTitle}</strong> organized by <strong>RID Tech Pvt. Ltd.</strong> has been submitted successfully. Please keep your official Team ID below for verification and on-campus check-in.
+                Your team <strong>"${teamName}"</strong> registration for <strong>${eventTitle}</strong> organized by <strong>RID Tech Pvt. Ltd.</strong> has been received! Our team is reviewing your submission and will send your official <strong>Event Invitation</strong> email once your participation is confirmed.
               </p>
 
               <!-- Official Team ID Box -->
@@ -178,8 +178,8 @@ function buildConfirmationHtml(info, hasLogoCid) {
                           <div style="margin-top:4px;font-size:22px;font-weight:800;color:#071739;font-family:'Courier New',Courier,monospace;letter-spacing:0.6px;">${teamId}</div>
                         </td>
                         <td align="right" style="vertical-align:middle;">
-                          <span style="display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;">
-                            Status: Confirmed
+                          <span style="display:inline-block;background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;">
+                            Status: Registration Successful
                           </span>
                         </td>
                       </tr>
@@ -232,13 +232,14 @@ function buildCompanyAlertHtml(info, hasLogoCid) {
     const leaderMobile = escapeHtml(info.leaderMobile || '-');
     const leaderRollNo = escapeHtml(info.leaderRollNo || '');
     const institute = escapeHtml(info.institute || '-');
-    const department = escapeHtml(info.department || '-');
-    const selectedIdea = escapeHtml(info.selectedIdea || '');
+    const departmentRaw = [info.department, info.passingYear ? `Year: ${info.passingYear}` : ''].filter(Boolean).join(' • ');
+    const department = escapeHtml(departmentRaw || '-');
+    const selectedIdea = escapeHtml(info.selectedTheme || info.selectedIdea || '');
     const members = Array.isArray(info.members) ? info.members : [];
     const totalMembers = info.teamSize || (1 + members.length);
     const submittedAt = escapeHtml(formatDateTimeIST(info.createdAt));
     const adminBaseUrl = escapeHtml((process.env.ADMIN_PANEL_URL || 'http://localhost:9200').replace(/\/$/, ''));
-    const adminHackUrl = `${adminBaseUrl}/careers/hackinnovate`;
+    const adminHackUrl = `${adminBaseUrl}/hackathon`;
 
     const allRows = [
         {
@@ -247,12 +248,17 @@ function buildCompanyAlertHtml(info, hasLogoCid) {
             contactOrRoll: leaderRollNo ? `${leaderEmail} • Roll: ${leaderRollNo}` : leaderEmail,
             skills: info.leaderMobile ? `Mobile: ${leaderMobile}` : 'Lead'
         }
-    ].concat(members.map((m, idx) => ({
-        role: `Member ${idx + 2}`,
-        name: escapeHtml(m.name || '-'),
-        contactOrRoll: escapeHtml(m.email || (m.rollNo ? `Roll: ${m.rollNo}` : '-')),
-        skills: escapeHtml(m.skills || (m.rollNo ? `Roll: ${m.rollNo}` : '-'))
-    })));
+    ].concat(members.map((m, idx) => {
+        const contactOrRoll = m.college || m.email || (m.rollNo ? `Roll: ${m.rollNo}` : '-');
+        const branchYear = [m.branch, m.passingYear ? `(${m.passingYear})` : ''].filter(Boolean).join(' ');
+        const skills = branchYear || m.skills || (m.rollNo ? `Roll: ${m.rollNo}` : '-');
+        return {
+            role: `Member ${idx + 2}`,
+            name: escapeHtml(m.name || '-'),
+            contactOrRoll: escapeHtml(contactOrRoll),
+            skills: escapeHtml(skills)
+        };
+    }));
 
     const memberRowsHtml = allRows.map((row, idx) => {
         const bg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
@@ -391,8 +397,8 @@ async function sendHackInnovateConfirmationEmail(payload) {
             '==============================================================',
             `Dear ${payload.leaderName || 'Team Leader'},`,
             '',
-            `Your team "${teamName}" registration form for HackInnovate has been submitted successfully!`,
-            `Official Team ID: ${teamId} (Status: Confirmed)`,
+            `Your team "${teamName}" registration for HackInnovate is successful!`,
+            `Official Team ID: ${teamId} (Status: Registration Successful)`,
             '',
             'Please save your Team ID for verification and check-in.',
             'Support: ridorg.in@gmail.com | +91-9202707903',
@@ -403,7 +409,7 @@ async function sendHackInnovateConfirmationEmail(payload) {
             transporter.sendMail({
                 from: `"RID Tech Pvt. Ltd." <${fromEmail}>`,
                 to: leaderRecipient,
-                subject: `Form Submitted Successfully: ${teamName} (${teamId}) | HackInnovate - RID Tech`,
+                subject: `Registration Successful: ${teamName} (${teamId}) | ${String((payload.campaign && payload.campaign.title) || 'HackInnovate 2026')} - RID Tech`,
                 text: leaderText,
                 html: leaderHtml,
                 attachments
@@ -465,8 +471,167 @@ async function sendHackInnovateConfirmationEmail(payload) {
     };
 }
 
+/**
+ * 3) Official Event Invite & Participation Confirmed HTML (Sent when admin confirms a team).
+ */
+function buildEventInviteHtml(info, hasLogoCid) {
+    const teamId = escapeHtml(info.teamId || 'HACK-REG');
+    const teamName = escapeHtml(info.teamName || 'Your Team');
+    const leaderName = escapeHtml(info.leaderName || 'Team Leader');
+    const leaderEmail = escapeHtml(info.leaderEmail || '');
+    const selectedTheme = escapeHtml(info.selectedTheme || info.selectedIdea || '');
+    const teamSize = Number(info.teamSize || (1 + (Array.isArray(info.members) ? info.members.length : 0)));
+    const eventTitle = escapeHtml((info.campaign && info.campaign.title) || 'HackInnovate 2026');
+    const venue = escapeHtml((info.campaign && info.campaign.venue) || 'RID Tech Innovation Studio, Bhopal');
+    const eventDate = escapeHtml((info.campaign && (info.campaign.eventDate || info.campaign.eventDateText)) || 'TBA — Coming Soon');
+    const websiteUrl = escapeHtml((process.env.WEBSITE_URL || 'https://rrid-tech-web.onrender.com').replace(/\/$/, ''));
+    const portalUrl = `${websiteUrl}/hackathon`;
+    const whatsappUrl = escapeHtml((info.campaign && info.campaign.whatsappGroupUrl) || 'https://wa.me/919202707903');
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Event Invite - ${eventTitle}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#eef2f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0f172a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#eef2f7;padding:28px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #dbe2ee;box-shadow:0 10px 30px rgba(7,23,57,0.08);">
+          ${renderBrandHeader(
+              hasLogoCid,
+              '&#127881; Official Event Invite',
+              '#10b981',
+              `You're Invited! ${eventTitle}`,
+              'Participation Confirmed by <strong style="color:#ffffff;">RID Tech Pvt. Ltd.</strong> (Research to Reality)'
+          )}
+
+          <tr>
+            <td style="padding:28px 28px 24px;">
+              <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#1e293b;">
+                Dear <strong>${leaderName}</strong>,
+              </p>
+              <p style="margin:0 0 20px;font-size:14.5px;line-height:1.65;color:#334155;">
+                Congratulations! Your team <strong>"${teamName}"</strong> has been officially <strong>confirmed</strong> for <strong>${eventTitle}</strong>. Your participation is successful — please treat this email as your official <strong>Event Invitation</strong> and bring your Team ID below for venue check-in.
+              </p>
+
+              <!-- Official Team ID & Confirmed Status Box -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#ecfdf5;border:1.5px solid #86efac;border-radius:12px;margin-bottom:22px;">
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="vertical-align:middle;">
+                          <div style="font-size:11px;font-weight:800;letter-spacing:0.9px;text-transform:uppercase;color:#166534;">Official Event Pass / Team ID</div>
+                          <div style="margin-top:4px;font-size:22px;font-weight:800;color:#064e3b;font-family:'Courier New',Courier,monospace;letter-spacing:0.6px;">${teamId}</div>
+                        </td>
+                        <td align="right" style="vertical-align:middle;">
+                          <span style="display:inline-block;background:#16a34a;color:#ffffff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;">
+                            Status: Participation Confirmed
+                          </span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Invitation Details -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:22px;">
+                <tr>
+                  <td style="padding:16px 18px;">
+                    <div style="font-size:13px;font-weight:800;color:#071739;margin-bottom:10px;">Your Official Event Invitation Details</div>
+                    <p style="margin:0 0 6px;font-size:13px;line-height:1.55;color:#334155;"><strong>Team:</strong> ${teamName} (${teamSize} ${teamSize === 1 ? 'Member' : 'Members'})</p>
+                    ${selectedTheme ? `<p style="margin:0 0 6px;font-size:13px;line-height:1.55;color:#334155;"><strong>Selected Theme:</strong> ${selectedTheme}</p>` : ''}
+                    <p style="margin:0 0 6px;font-size:13px;line-height:1.55;color:#334155;"><strong>Event Date:</strong> ${eventDate}</p>
+                    <p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:#334155;"><strong>Venue:</strong> ${venue}</p>
+                    <p style="margin:0;font-size:12.5px;line-height:1.55;color:#475569;">Please carry valid College ID cards for all team members and join the participant WhatsApp group for live schedule &amp; reporting updates.</p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Action Buttons -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="center" style="padding:2px 0 4px;">
+                    <a href="${portalUrl}" target="_blank" style="display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;font-size:13.5px;font-weight:700;padding:12px 22px;border-radius:9px;margin:4px;">View Event Details &rarr;</a>
+                    <a href="${whatsappUrl}" target="_blank" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-size:13.5px;font-weight:700;padding:12px 22px;border-radius:9px;margin:4px;">Join Participant Group</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          ${renderBrandFooter(`Official Event Invitation sent to Team Leader <strong>${leaderEmail}</strong> upon confirmation by RID Tech Admin.`)}
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+async function sendHackathonInviteEmail(payload) {
+    const transporter = getTransporter();
+    if (!transporter) {
+        console.warn('[HackEmail] SMTP credentials missing; skipping event invite email.');
+        return { sent: false, reason: 'smtp_not_configured' };
+    }
+
+    const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USERNAME;
+    const logoAttachment = getLogoAttachment();
+    const attachments = logoAttachment ? [logoAttachment] : [];
+    const hasLogo = Boolean(logoAttachment);
+
+    const leaderRecipient = String(payload.leaderEmail || '').trim();
+    if (!leaderRecipient) {
+        return { sent: false, reason: 'missing_leader_email' };
+    }
+
+    const teamName = String(payload.teamName || 'Your Team').trim();
+    const teamId = String(payload.teamId || '').trim();
+    const eventTitle = String((payload.campaign && payload.campaign.title) || 'HackInnovate 2026').trim();
+
+    const inviteHtml = buildEventInviteHtml(payload, hasLogo);
+    const inviteText = [
+        `RID TECH PVT LTD - Official Event Invite (${eventTitle})`,
+        '==============================================================',
+        `Dear ${payload.leaderName || 'Team Leader'},`,
+        '',
+        `Congratulations! Your team "${teamName}" is officially CONFIRMED for ${eventTitle}.`,
+        `Official Team ID: ${teamId} (Status: Participation Confirmed)`,
+        payload.selectedTheme ? `Selected Theme: ${payload.selectedTheme}` : '',
+        `Event Date: ${(payload.campaign && payload.campaign.eventDate) || 'TBA'}`,
+        `Venue: ${(payload.campaign && payload.campaign.venue) || 'RID Tech, Bhopal'}`,
+        '',
+        'Please carry your College ID cards and present your Team ID at check-in.',
+        'Support: ridorg.in@gmail.com | +91-9202707903',
+        'RRID TECH PRIVATE LIMITED, Bhopal (MP)'
+    ].filter(Boolean).join('\n');
+
+    try {
+        const info = await transporter.sendMail({
+            from: `"RID Tech Pvt. Ltd." <${fromEmail}>`,
+            to: leaderRecipient,
+            subject: `Official Event Invite & Participation Confirmed: ${teamName} (${teamId}) | ${eventTitle}`,
+            text: inviteText,
+            html: inviteHtml,
+            attachments
+        });
+        console.log(`[HackEmail] Event invite sent to ${leaderRecipient} | messageId=${info.messageId}`);
+        return { sent: true, messageId: info.messageId };
+    } catch (err) {
+        console.error(`[HackEmail] Failed sending event invite to ${leaderRecipient}:`, err.message);
+        return { sent: false, error: err.message };
+    }
+}
+
 module.exports = {
     sendHackInnovateConfirmationEmail,
+    sendHackathonInviteEmail,
     buildConfirmationHtml,
+    buildEventInviteHtml,
     buildCompanyAlertHtml
 };

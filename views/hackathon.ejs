@@ -58,206 +58,262 @@
   <div class="hk-body">
     <div class="hk-wrap">
 
-      <!-- 2. SPLIT REGISTRATION CARD -->
-      <div id="register">
-        <div class="hk-reg-top-head">
-          <h2>Registration</h2>
-        </div>
+      <!-- 2. SPLIT REGISTRATION DESK -->
+      <div id="register" class="hk-reg-section">
+        <section class="hk-split-card" aria-label="HackInnovates Team Registration">
+          <aside class="hk-split-left">
+            <div class="hk-dossier-top">
+              <div class="hk-dossier-kicker">
+                <span class="hk-kicker-dot" aria-hidden="true"></span>
+                <span>TEAM REGISTRATION &bull; <%= campaign.minTeamSize %>&ndash;<%= campaign.maxTeamSize %> BUILDERS</span>
+              </div>
+              <h2 class="hk-sec-title hk-reg-title">Build with your squad.</h2>
+              <p class="hk-dossier-sub">Only the team leader submits this registration. Lock in your track, team roster, and event-day essentials before slots fill.</p>
 
-        <section class="hk-split-card">
-        <div class="hk-split-left">
-          <div>
-            <p class="hk-tagline hk-reg-kicker">TEAM REGISTRATION</p>
-            <h2 class="hk-sec-title hk-reg-title">Build with your squad.</h2>
-            <p class="hk-sec-sub" style="margin-bottom:18px;">Only the team leader registers the <%= campaign.minTeamSize %>–<%= campaign.maxTeamSize %> member team. Deadline: <%= campaign.registrationDeadline %>.</p>
+              <div class="hk-dossier-meta" role="list" aria-label="Registration Summary">
+                <div class="hk-meta-cell" role="listitem">
+                  <span class="hk-meta-lbl">Deadline</span>
+                  <strong class="hk-meta-val"><%= campaign.registrationDeadline %></strong>
+                </div>
+                <div class="hk-meta-cell" role="listitem">
+                  <span class="hk-meta-lbl">Squad Format</span>
+                  <strong class="hk-meta-val"><%= campaign.minTeamSize %>&ndash;<%= campaign.maxTeamSize %> Members (Solo Allowed)</strong>
+                </div>
+              </div>
+            </div>
 
-            <div class="hk-theme-box" style="margin-bottom:16px;">
-              <div class="hk-theme-lbl">Hackathon Themes</div>
-              <div class="hk-theme-tracks hk-theme-tracks-all" style="margin-top:8px;" aria-label="Hackathon Themes">
-                <% (campaign.themes || []).forEach(function(t) { %>
-                  <div class="hk-theme-chip"><%= t %></div>
+            <div class="hk-dossier-block">
+              <div class="hk-block-head">
+                <span class="hk-theme-lbl">Hackathon Tracks</span>
+                <span class="hk-block-hint">Tap a track to select</span>
+              </div>
+              <div class="hk-theme-tracks hk-theme-tracks-all" id="hkTrackChips" aria-label="Hackathon Themes">
+                <% (campaign.themes || []).forEach(function(t, idx) { %>
+                  <button type="button" class="hk-theme-chip" data-track="<%= t %>" aria-pressed="false">
+                    <span class="hk-theme-idx"><%= String(idx + 1).padStart(2, '0') %></span>
+                    <span class="hk-theme-name"><%= t %></span>
+                  </button>
                 <% }); %>
               </div>
             </div>
 
-            <div class="hk-prizes-stack" style="margin-bottom:18px;">
-              <% campaign.prizes.forEach(function(p) { %>
-                <div class="hk-prize-row">
-                  <strong><%= p.rank %></strong>
-                  <span><%= p.reward %></span>
-                </div>
-              <% }); %>
-            </div>
-
-            <p class="hk-perks-note" style="margin-bottom:16px;">
-              <strong>Includes:</strong> Participation certificates, tea &amp; refreshments, mentor guidance, and free internship opportunities for selected participants.
-            </p>
-
-            <div class="hk-bring-box">
-              <div class="hk-theme-lbl" style="margin-bottom:10px;">What Participants Need to Bring</div>
-              <div class="hk-bring-grid">
-                <div class="hk-bring-item">
-                  <span class="hk-bring-ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-                  </span>
-                  <strong>Laptop</strong>
-                  <span>Ready to build</span>
-                </div>
-                <div class="hk-bring-item">
-                  <span class="hk-bring-ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  </span>
-                  <strong>Charger</strong>
-                  <span>Power for 4–5 hrs</span>
-                </div>
-                <div class="hk-bring-item">
-                  <span class="hk-bring-ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-                  </span>
-                  <strong>Creativity</strong>
-                  <span>Bold ideas</span>
-                </div>
+            <div class="hk-dossier-block">
+              <div class="hk-block-head">
+                <span class="hk-theme-lbl">Prize Pool &amp; Honors</span>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hk-split-right" id="register-form">
-          <div class="hk-reg-mobile-head">
-            <h2>Registration</h2>
-          </div>
-          <% if (campaign.registrationStatus !== 'open') { %>
-            <div class="hk-alert hk-alert-error">
-              Registrations for this hackathon are currently closed.
-            </div>
-          <% } else { %>
-
-            <div class="hk-alert hk-alert-error" id="hkFormError" style="display:none;" role="alert"></div>
-
-            <form id="hkRegForm" novalidate>
-              <!-- MODERN STEPPER -->
-              <div class="hk-stepper" id="hkStepper" aria-label="Registration steps">
-                <div class="hk-step-pill is-active" data-step-ind="1">
-                  <span class="hk-step-num">1</span>
-                  <span>Team &amp; Members</span>
-                </div>
-                <div class="hk-step-pill" data-step-ind="2">
-                  <span class="hk-step-num">2</span>
-                  <span>Review &amp; Submit</span>
-                </div>
-              </div>
-
-              <!-- SLIDE 1: TEAM, LEADER & MEMBERS -->
-              <div class="hk-form-step is-active" data-step="1">
-                <div class="hk-theme-lbl" style="margin-bottom:12px;">1. Team &amp; Leader Details</div>
-                <div class="hk-form-grid">
-                  <div class="hk-field">
-                    <label for="hkTeamName">Team Name *</label>
-                    <input id="hkTeamName" name="teamName" type="text" required maxlength="80" placeholder="e.g. ByteBuilders" />
-                  </div>
-                  <div class="hk-field">
-                    <label for="hkTheme">Select Theme *</label>
-                    <select id="hkTheme" name="selectedTheme" required>
-                      <option value="" disabled selected>Choose a theme</option>
-                      <% (campaign.themes || []).forEach(function(t) { %>
-                        <option value="<%= t %>"><%= t %></option>
-                      <% }); %>
-                    </select>
-                  </div>
-                  <div class="hk-field">
-                    <label for="hkLeaderName">Team Leader Name *</label>
-                    <input id="hkLeaderName" name="leaderName" type="text" required maxlength="80" placeholder="Full name" />
-                  </div>
-                  <div class="hk-field">
-                    <label for="hkLeaderEmail">Team Leader Email *</label>
-                    <input id="hkLeaderEmail" name="leaderEmail" type="email" required maxlength="120" placeholder="leader@college.edu" />
-                  </div>
-                  <div class="hk-field">
-                    <label for="hkLeaderMobile">Mobile Number *</label>
-                    <input id="hkLeaderMobile" name="leaderMobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" required maxlength="10" placeholder="10-digit mobile number" />
-                  </div>
-                  <div class="hk-field">
-                    <label for="hkInstitute">College / Institute *</label>
-                    <input id="hkInstitute" name="institute" type="text" required maxlength="140" placeholder="College or institute name" />
-                  </div>
-                  <div class="hk-field">
-                    <label for="hkDepartment">Branch *</label>
-                    <input id="hkDepartment" name="department" type="text" required maxlength="100" placeholder="e.g. CSE / IT / MCA" />
-                  </div>
-                  <div class="hk-field">
-                    <label for="hkPassingYear">Passing Year *</label>
-                    <select id="hkPassingYear" name="passingYear" required>
-                      <option value="" disabled selected>Select year</option>
-                      <option value="2024">2024</option>
-                      <option value="2025">2025</option>
-                      <option value="2026">2026</option>
-                      <option value="2027">2027</option>
-                      <option value="2028">2028</option>
-                      <option value="2029">2029</option>
-                      <option value="2030">2030</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- ADD TEAM MEMBERS RIGHT BELOW LEADER DETAILS -->
-                <div style="margin-top:20px;padding-top:16px;border-top:1px dashed #cbd5e1;">
-                  <div class="hk-add-member-bar">
-                    <div>
-                      <div class="hk-theme-lbl" style="margin-bottom:2px;">2. Team Members (Optional)</div>
-                      <p class="hk-sec-sub" id="hkMembersHint" style="margin:0;">Add up to 2 more members below (1–3 total including leader).</p>
+              <div class="hk-prizes-stack">
+                <% campaign.prizes.forEach(function(p, idx) { %>
+                  <div class="hk-prize-row">
+                    <div class="hk-prize-rank">
+                      <span class="hk-prize-num"><%= String(idx + 1).padStart(2, '0') %></span>
+                      <strong><%= p.rank %></strong>
                     </div>
-                    <span class="hk-member-count-pill" id="hkMemberCountBadge">1 / 3 Members</span>
+                    <span class="hk-prize-reward"><%= p.reward %></span>
                   </div>
-
-                  <div id="hkMembersContainer"></div>
-
-                  <div style="margin-top:12px;">
-                    <button type="button" class="hk-btn-add-member" id="hkAddMemberBtn">+ Add Member</button>
-                  </div>
-                </div>
-
-                <div class="hk-form-actions" style="justify-content:flex-end;">
-                  <button type="button" class="hk-btn-primary" id="hkReviewBtn">Review &amp; Confirm</button>
-                </div>
-              </div>
-
-              <!-- SLIDE 2: REVIEW & CONFIRM -->
-              <div class="hk-form-step" data-step="2">
-                <div class="hk-theme-lbl" style="margin-bottom:10px;">Review &amp; Confirm</div>
-                <div class="hk-summary-box" id="hkReviewSummary" style="margin-bottom:16px;"></div>
-
-                <label class="hk-check-label" for="hkAgreeRules">
-                  <input type="checkbox" id="hkAgreeRules" class="hk-check-input" />
-                  <span class="hk-check-box" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  </span>
-                  <span class="hk-check-text">I confirm the team details are accurate and we agree to the event rules and judges’ final decision.</span>
-                </label>
-
-                <div class="hk-form-actions" style="justify-content:space-between;">
-                  <button type="button" class="hk-btn-secondary" id="hkBack2Btn">Back</button>
-                  <button type="submit" class="hk-btn-primary" id="hkSubmitBtn">Submit Registration</button>
-                </div>
-              </div>
-            </form>
-
-            <div id="hkSuccessBox" style="display:none;">
-              <div class="hk-alert hk-alert-success">
-                Registration confirmed! Save your Team ID for on-campus check-in.
-              </div>
-              <div>
-                <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#64748b;">Official Team ID</div>
-                <div class="hk-team-id-badge" id="hkSuccessTeamId"></div>
-              </div>
-              <div class="hk-summary-box" id="hkSuccessSummary"></div>
-              <div class="hk-form-actions hk-no-print">
-                <button type="button" class="hk-btn-secondary" id="hkPrintBtn">Print Confirmation</button>
-                <button type="button" class="hk-btn-primary" id="hkDownloadBtn">Download Receipt (.txt)</button>
+                <% }); %>
               </div>
             </div>
 
-          <% } %>
-        </div>
+            <div class="hk-dossier-footer">
+              <div class="hk-perks-compact">
+                <div class="hk-theme-lbl" style="margin-bottom:8px;">Every Squad Receives</div>
+                <ul class="hk-perks-list">
+                  <li>Participation Certificates</li>
+                  <li>Tea &amp; Refreshments</li>
+                  <li>Mentor Guidance</li>
+                  <li>Free Internship Pathways</li>
+                </ul>
+              </div>
+
+              <div class="hk-bring-box">
+                <div class="hk-theme-lbl" style="margin-bottom:10px;">Bring on Event Day</div>
+                <div class="hk-bring-grid">
+                  <div class="hk-bring-item">
+                    <span class="hk-bring-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                    </span>
+                    <div class="hk-bring-txt">
+                      <strong>Laptop</strong>
+                      <span>Ready to build</span>
+                    </div>
+                  </div>
+                  <div class="hk-bring-item">
+                    <span class="hk-bring-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </span>
+                    <div class="hk-bring-txt">
+                      <strong>Charger</strong>
+                      <span>Power 4&ndash;5 hrs</span>
+                    </div>
+                  </div>
+                  <div class="hk-bring-item">
+                    <span class="hk-bring-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                    </span>
+                    <div class="hk-bring-txt">
+                      <strong>Creativity</strong>
+                      <span>Bold ideas</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="hk-split-right" id="register-form">
+            <div class="hk-desk-head">
+              <div>
+                <span class="hk-desk-kicker">APPLICATION DESK</span>
+                <h3 class="hk-desk-title">Register Your Squad</h3>
+              </div>
+              <% if (campaign.registrationStatus === 'open') { %>
+                <div class="hk-stepper" id="hkStepper" aria-label="Registration steps">
+                  <div class="hk-step-pill is-active" data-step-ind="1">
+                    <span class="hk-step-num">1</span>
+                    <span>Squad Details</span>
+                  </div>
+                  <div class="hk-step-pill" data-step-ind="2">
+                    <span class="hk-step-num">2</span>
+                    <span>Confirm</span>
+                  </div>
+                </div>
+              <% } %>
+            </div>
+
+            <% if (campaign.registrationStatus !== 'open') { %>
+              <div class="hk-alert hk-alert-error">
+                Registrations for this hackathon are currently closed.
+              </div>
+            <% } else { %>
+
+              <div class="hk-alert hk-alert-error" id="hkFormError" style="display:none;" role="alert"></div>
+
+              <form id="hkRegForm" novalidate>
+                <!-- SLIDE 1: TEAM, LEADER & MEMBERS -->
+                <div class="hk-form-step is-active" data-step="1">
+                  <div class="hk-step-section-head">
+                    <span class="hk-step-badge">01</span>
+                    <span>Team &amp; Leader Information</span>
+                  </div>
+
+                  <div class="hk-form-grid">
+                    <div class="hk-field">
+                      <label for="hkTeamName">Team Name <span class="hk-req">*</span></label>
+                      <input id="hkTeamName" name="teamName" type="text" required maxlength="80" placeholder="e.g. ByteBuilders" />
+                    </div>
+                    <div class="hk-field">
+                      <label for="hkTheme">Select Track / Theme <span class="hk-req">*</span></label>
+                      <select id="hkTheme" name="selectedTheme" required>
+                        <option value="" disabled selected>Choose a theme</option>
+                        <% (campaign.themes || []).forEach(function(t) { %>
+                          <option value="<%= t %>"><%= t %></option>
+                        <% }); %>
+                      </select>
+                    </div>
+                    <div class="hk-field">
+                      <label for="hkLeaderName">Team Leader Name <span class="hk-req">*</span></label>
+                      <input id="hkLeaderName" name="leaderName" type="text" required maxlength="80" placeholder="Full name" />
+                    </div>
+                    <div class="hk-field">
+                      <label for="hkLeaderEmail">Team Leader Email <span class="hk-req">*</span></label>
+                      <input id="hkLeaderEmail" name="leaderEmail" type="email" required maxlength="120" placeholder="leader@college.edu" />
+                    </div>
+                    <div class="hk-field">
+                      <label for="hkLeaderMobile">Mobile Number <span class="hk-req">*</span></label>
+                      <input id="hkLeaderMobile" name="leaderMobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" required maxlength="10" placeholder="10-digit mobile number" />
+                    </div>
+                    <div class="hk-field">
+                      <label for="hkInstitute">College / Institute <span class="hk-req">*</span></label>
+                      <input id="hkInstitute" name="institute" type="text" required maxlength="140" placeholder="College or institute name" />
+                    </div>
+                    <div class="hk-field">
+                      <label for="hkDepartment">Branch <span class="hk-req">*</span></label>
+                      <input id="hkDepartment" name="department" type="text" required maxlength="100" placeholder="e.g. CSE / IT / MCA" />
+                    </div>
+                    <div class="hk-field">
+                      <label for="hkPassingYear">Passing Year <span class="hk-req">*</span></label>
+                      <select id="hkPassingYear" name="passingYear" required>
+                        <option value="" disabled selected>Select year</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- ADD TEAM MEMBERS RIGHT BELOW LEADER DETAILS -->
+                  <div class="hk-roster-section">
+                    <div class="hk-add-member-bar">
+                      <div>
+                        <div class="hk-step-section-head hk-step-section-head--compact">
+                          <span class="hk-step-badge">02</span>
+                          <span>Squad Members (Optional)</span>
+                        </div>
+                        <p class="hk-roster-hint" id="hkMembersHint">Add up to 2 teammates below (1&ndash;3 total including team leader).</p>
+                      </div>
+                      <span class="hk-member-count-pill" id="hkMemberCountBadge">1 / 3 Members (Solo)</span>
+                    </div>
+
+                    <div id="hkMembersContainer"></div>
+
+                    <button type="button" class="hk-btn-add-member" id="hkAddMemberBtn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      <span>Add Teammate</span>
+                    </button>
+                  </div>
+
+                  <div class="hk-form-actions hk-form-actions-end">
+                    <button type="button" class="hk-btn-primary hk-btn-submit-step" id="hkReviewBtn">
+                      <span>Review &amp; Confirm</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- SLIDE 2: REVIEW & CONFIRM -->
+                <div class="hk-form-step" data-step="2">
+                  <div class="hk-step-section-head">
+                    <span class="hk-step-badge">02</span>
+                    <span>Review &amp; Confirm Submission</span>
+                  </div>
+                  <div class="hk-summary-box" id="hkReviewSummary" style="margin-bottom:16px;"></div>
+
+                  <label class="hk-check-label" for="hkAgreeRules">
+                    <input type="checkbox" id="hkAgreeRules" class="hk-check-input" />
+                    <span class="hk-check-box" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <span class="hk-check-text">I confirm the team details are accurate and we agree to the event rules and judges&rsquo; final decision.</span>
+                  </label>
+
+                  <div class="hk-form-actions hk-form-actions-between">
+                    <button type="button" class="hk-btn-secondary" id="hkBack2Btn">&larr; Edit Details</button>
+                    <button type="submit" class="hk-btn-primary" id="hkSubmitBtn">Submit Registration &rarr;</button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="hkSuccessBox" style="display:none;">
+                <div class="hk-alert hk-alert-success">
+                  Registration confirmed! Save your Team ID for on-campus check-in.
+                </div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#64748b;">Official Team ID</div>
+                  <div class="hk-team-id-badge" id="hkSuccessTeamId"></div>
+                </div>
+                <div class="hk-summary-box" id="hkSuccessSummary"></div>
+                <div class="hk-form-actions hk-no-print">
+                  <button type="button" class="hk-btn-secondary" id="hkPrintBtn">Print Confirmation</button>
+                  <button type="button" class="hk-btn-primary" id="hkDownloadBtn">Download Receipt (.txt)</button>
+                </div>
+              </div>
+
+            <% } %>
+          </div>
         </section>
       </div>
 
@@ -418,18 +474,21 @@
     return 1 + membersContainer.querySelectorAll('.hk-member-box').length;
   }
 
+  const stepperEl = document.getElementById('hkStepper');
   function goToStep(step) {
     currentStep = step;
     const size = getTeamSize();
     form.querySelectorAll('.hk-form-step').forEach(el => {
       el.classList.toggle('is-active', Number(el.getAttribute('data-step')) === step);
     });
-    form.querySelectorAll('[data-step-ind]').forEach(pill => {
-      const s = Number(pill.getAttribute('data-step-ind'));
-      pill.classList.toggle('is-active', s === step);
-      pill.classList.toggle('is-done', s < step);
-      pill.classList.remove('is-skipped');
-    });
+    if (stepperEl) {
+      stepperEl.querySelectorAll('[data-step-ind]').forEach(pill => {
+        const s = Number(pill.getAttribute('data-step-ind'));
+        pill.classList.toggle('is-active', s === step);
+        pill.classList.toggle('is-done', s < step);
+        pill.classList.remove('is-skipped');
+      });
+    }
     if (step === 2) {
       renderSummary(reviewSummary, {
         ...getStep1Data(),
@@ -438,6 +497,28 @@
       });
     }
     showError('');
+  }
+
+  // Bidirectional sync between Track Chips on left dossier and #hkTheme dropdown
+  const trackChips = Array.from(document.querySelectorAll('#hkTrackChips .hk-theme-chip'));
+  const themeSelect = document.getElementById('hkTheme');
+  function syncTrackChips(val) {
+    trackChips.forEach(chip => {
+      const active = chip.getAttribute('data-track') === val;
+      chip.classList.toggle('is-selected', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  if (trackChips.length && themeSelect) {
+    trackChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-track') || '';
+        themeSelect.value = val;
+        themeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        syncTrackChips(val);
+      });
+    });
+    themeSelect.addEventListener('change', () => syncTrackChips(themeSelect.value));
   }
 
   function showError(msg) {
@@ -482,7 +563,9 @@
     }
     if (addMemberBtn) {
       addMemberBtn.disabled = boxes.length >= 2;
-      addMemberBtn.textContent = boxes.length >= 2 ? 'Max 3 Members Reached' : '+ Add Member';
+      addMemberBtn.innerHTML = boxes.length >= 2
+        ? '<span>Max 3 Squad Members Added</span>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Add Teammate</span>';
     }
   }
 
