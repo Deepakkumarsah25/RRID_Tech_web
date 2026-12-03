@@ -1969,10 +1969,44 @@ body {
     .gc-card {
         grid-template-columns: 1fr;
         top: calc(9vh + var(--i) * 14px) !important;
-        min-height: 68svh;
-        margin-bottom: 12vh;
-        padding: 24px;
+        min-height: auto;
+        margin-bottom: 24px;
+        padding: 20px 18px;
+        gap: 14px;
         border-radius: 20px;
+    }
+    .gc-top {
+        padding-bottom: 10px;
+    }
+    .gc-ic {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+    }
+    .gc-ic svg {
+        width: 21px;
+        height: 21px;
+    }
+    .gc-card h3 {
+        font-size: 24px;
+        margin: 8px 0 6px 0;
+    }
+    .gc-d {
+        font-size: 13.5px;
+        line-height: 1.45;
+        margin: 0 0 14px 0;
+    }
+    .gc-cta {
+        padding: 11px 22px;
+        font-size: 12.5px;
+    }
+    .gc-row {
+        padding: 10px 0;
+        font-size: 13.5px;
+        line-height: 1.38;
+    }
+    .gc-row i {
+        margin-bottom: 2px;
     }
     .ft-hero {
         grid-template-columns: 1fr;
@@ -3885,14 +3919,14 @@ footer.elementor-515 {
       <!-- LEFT IMAGE AREA -->
       <div class="why-image-area">
         <div class="why-main-image">
-          <img src="/assets/images/image-2.jpg" alt="RID Tech Pvt Ltd software engineering studio" loading="lazy">
+          <img src="/assets/images/homepageimage/imagewhychooseus.png" alt="RID Tech Pvt Ltd software engineering studio" loading="lazy">
         </div>
         <div class="why-secondary-image">
-          <img src="/assets/images/projects-hero-user.jpg" alt="RID Tech product engineering team" loading="lazy">
+          <img src="/assets/rid-theme-logo.svg" alt="RID Tech Pvt Ltd Logo" loading="lazy">
         </div>
         <div class="why-stat-card">
           <h2>100+</h2>
-          <p>Software Products &amp; Digital Solutions Delivered</p>
+          <p>Software Delivered</p>
         </div>
       </div>
 
@@ -3969,7 +4003,6 @@ footer.elementor-515 {
         <div class="why-action">
           <a href="/contact" class="why-btn">
             <span>Start Your Project</span>
-            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
@@ -3998,9 +4031,6 @@ footer.elementor-515 {
             <div class="fp-explore-wrap">
                 <a class="fp-explore-btn" id="fpExploreBtn" href="/projects" style="text-decoration:none;">
                     <span id="fpExploreLabel">Explore All</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M12 5l7 7-7 7"></path>
-                    </svg>
                 </a>
             </div>
         </div>
@@ -4019,7 +4049,7 @@ footer.elementor-515 {
                 <h4 class="fp-modal-feat-label">Key Capabilities &amp; Architecture</h4>
                 <div class="fp-modal-feats" id="fpModalFeats"></div>
                 <div class="fp-modal-actions">
-                    <a class="fp-modal-primary" id="fpModalPrimary" href="/projects">Visit Live Site &rarr;</a>
+                    <a class="fp-modal-primary" id="fpModalPrimary" href="/projects">Visit Live Site</a>
                     <a class="fp-modal-secondary" href="/projects">All Case Studies</a>
                 </div>
             </div>
@@ -4194,12 +4224,12 @@ footer.elementor-515 {
                 primary.href = p.liveUrl;
                 primary.target = '_blank';
                 primary.rel = 'noopener noreferrer';
-                primary.textContent = 'Visit Live Site \u2192';
+                primary.textContent = 'Visit Live Site';
             } else {
                 primary.href = '/projects#project-' + p.id;
                 primary.removeAttribute('target');
                 primary.removeAttribute('rel');
-                primary.textContent = 'View Project Details \u2192';
+                primary.textContent = 'View Project Details';
             }
             if (typeof modal.showModal === 'function') modal.showModal();
         }
@@ -4262,43 +4292,91 @@ footer.elementor-515 {
             requestAnimationFrame(tick);
         }
 
+        let pointerStartY = 0;
+        let lastPointerX = 0;
+        let lastPointerTime = 0;
+        let dragVel = 0;
+        let isHorizontalSwipe = false;
+
         root.addEventListener('pointerdown', e => {
             if (e.target.closest('.pl-note-link')) return;
             dragging = true;
             dragMoved = false;
+            isHorizontalSwipe = false;
             pointerStartX = e.clientX;
+            pointerStartY = e.clientY;
+            lastPointerX = e.clientX;
+            lastPointerTime = performance.now();
+            dragVel = 0;
             dragStartPos = pos;
             pointerStartCard = e.target.closest('.pl-card');
             root.setAttribute('data-drag', '1');
             stopAuto();
-            root.setPointerCapture(e.pointerId);
         });
 
         root.addEventListener('pointermove', e => {
             if (!dragging) return;
             const dx = e.clientX - pointerStartX;
-            if (Math.abs(dx) > 5) dragMoved = true;
+            const dy = e.clientY - pointerStartY;
+
+            if (!isHorizontalSwipe) {
+                if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+                    dragging = false;
+                    root.removeAttribute('data-drag');
+                    startAuto();
+                    return;
+                }
+                if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy)) {
+                    isHorizontalSwipe = true;
+                    dragMoved = true;
+                    try { root.setPointerCapture(e.pointerId); } catch (_) {}
+                } else {
+                    return;
+                }
+            }
+
+            const now = performance.now();
+            const elapsed = Math.max(1, now - lastPointerTime);
+            dragVel = (e.clientX - lastPointerX) / elapsed;
+            lastPointerX = e.clientX;
+            lastPointerTime = now;
             pos = dragStartPos - dx;
         });
 
-        root.addEventListener('pointerup', e => {
+        function finishPointerDrag(e) {
             if (!dragging) return;
             dragging = false;
             root.removeAttribute('data-drag');
+            try {
+                if (e && e.pointerId != null && root.hasPointerCapture(e.pointerId)) {
+                    root.releasePointerCapture(e.pointerId);
+                }
+            } catch (_) {}
+
             if (dragMoved) {
-                const nearest = Math.round(pos / step);
+                const dx = e ? (e.clientX - pointerStartX) : 0;
+                let nearest = Math.round(pos / step);
+                const startStep = Math.round(dragStartPos / step);
+                if (nearest === startStep && (Math.abs(dragVel) > 0.22 || Math.abs(dx) > 36)) {
+                    nearest = startStep + (dx < 0 ? 1 : -1);
+                }
+                vel = Math.max(-1600, Math.min(1600, -dragVel * 280));
                 const wrapped = ((nearest % N) + N) % N;
                 active = wrapped;
                 target = nearest * step;
                 setCaption(active, true);
-            } else if (pointerStartCard) {
+            } else if (pointerStartCard && (!e || e.type === 'pointerup')) {
                 const idx = cards.findIndex(c => c.el === pointerStartCard);
                 if (idx === active) openModal(idx);
                 else if (idx >= 0) goTo(idx, true);
             }
             pointerStartCard = null;
+            isHorizontalSwipe = false;
             startAuto();
-        });
+        }
+
+        root.addEventListener('pointerup', finishPointerDrag);
+        root.addEventListener('pointercancel', finishPointerDrag);
 
         root.addEventListener('keydown', e => {
             if (e.key === 'ArrowLeft') {
@@ -4369,7 +4447,7 @@ footer.elementor-515 {
                 <p class="ft-sub">Full-stack web architecture, mobile applications, cloud infrastructure, and 24/7 technical monitoring &mdash; engineered and maintained by RID Tech Pvt Ltd around the clock.</p>
                 <p class="ft-stack-line"><strong>Core Stack:</strong> React &bull; Next.js &bull; Node.js &bull; Python &bull; TypeScript &bull; Flutter &bull; Laravel &bull; PHP &bull; AWS &amp; Cloud &bull; Docker &bull; PostgreSQL &amp; MongoDB</p>
                 <div class="ft-ctas">
-                    <a class="ft-btn" id="ftGo" href="#contact_us">START A PROJECT &#x2197;</a>
+                    <a class="ft-btn" id="ftGo" href="#contact_us">START A PROJECT</a>
                     <a class="ft-mail" href="mailto:ridorg.in@gmail.com">ridorg.in@gmail.com</a>
                 </div>
             </div>
@@ -5946,7 +6024,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"\/api\/contact","nonce":"1c1f12c414
                 <div>
                     <h3>${o.k}</h3>
                     <p class="gc-d">${o.d}</p>
-                    <a class="gc-cta" href="#contact_us">START A PROJECT &#x2197;</a>
+                    <a class="gc-cta" href="#contact_us">START A PROJECT</a>
                 </div>
                 <div>
                     <div class="gc-row"><i>WHAT WE RUN &amp; BUILD</i>${o.run}</div>
@@ -6043,13 +6121,13 @@ var ElementorProFrontendConfig = {"ajaxurl":"\/api\/contact","nonce":"1c1f12c414
             { name: 'Laravel', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg', c: '#ef4444', bg: '#ffffff' },
             { name: 'Docker', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg', c: '#2563eb', bg: '#ffffff' },
             { name: 'MongoDB', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg', c: '#16a34a', bg: '#ffffff' },
-            { name: 'AWS', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', c: '#f59e0b', bg: '#ffffff' },
+            { name: 'AWS', src: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='34' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='20' fill='%23232f3e'%3EAWS%3C/text%3E%3Cpath d='M14 42c11 8 25 8 36 0' fill='none' stroke='%23ff9900' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M46 39l5 2-2 5' fill='none' stroke='%23ff9900' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E", c: '#f59e0b', bg: '#ffffff' },
             { name: 'TypeScript', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg', c: '#2563eb', bg: '#ffffff' },
             { name: 'PHP', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg', c: '#6366f1', bg: '#ffffff' },
             { name: 'PostgreSQL', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', c: '#0284c7', bg: '#ffffff' }
         ];
         if ($('#ftR2')) {
-            $('#ftR2').innerHTML = TECH.map((t, i) => `<div class="arm" style="--a:${-90 + i * (360 / TECH.length)}deg;--c:${t.c};--F:${(3.2 + (i % 3) * .55).toFixed(2)}s;--dl:${-(i * .83).toFixed(2)}s"><i class="pu"></i><div class="ftl"><div class="tc"><span class="tile" title="${t.name}" style="--tb:${t.bg}"><img src="${t.src}" alt="${t.name}" loading="lazy"></span></div></div></div>`).join('');
+            $('#ftR2').innerHTML = TECH.map((t, i) => `<div class="arm" style="--a:${-90 + i * (360 / TECH.length)}deg;--c:${t.c};--F:${(3.2 + (i % 3) * .55).toFixed(2)}s;--dl:${-(i * .83).toFixed(2)}s"><i class="pu"></i><div class="ftl"><div class="tc"><span class="tile" title="${t.name}" style="--tb:${t.bg}"><img src="${t.src}" alt="${t.name}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='${t.name.slice(0,3)}';this.parentNode.style.fontSize='11px';this.parentNode.style.fontWeight='800';this.parentNode.style.color='${t.c}';"></span></div></div></div>`).join('');
         }
 
         const SV = [

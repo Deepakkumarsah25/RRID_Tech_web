@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const siteModel = require('../models/siteModel');
 const hackathonModel = require('../models/hackathonModel');
 const cmsStore = require('../models/cmsStore');
-const { sendHackInnovateConfirmationEmail } = require('../utils/hackEmailService');
+const { sendHackInnovateConfirmationEmail, sendHackathonInviteEmail } = require('../utils/hackEmailService');
 
 const COOKIE_NAME = 'rid_hack_admin';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
@@ -213,6 +213,29 @@ const hackathonController = {
                 success: false,
                 message: 'Server error while saving registration. Please try again.'
             });
+        }
+    },
+
+    // Internal API called by ridadmin when a team is confirmed
+    sendInviteInternalApi: async (req, res) => {
+        try {
+            const expectedKey = String(process.env.CMS_SYNC_KEY || 'ridtech-cms-sync-2026').trim();
+            const providedKey = String(req.headers['x-cms-sync-key'] || '').trim();
+            if (!expectedKey || !providedKey || !safeEqual(providedKey, expectedKey)) {
+                return res.status(403).json({ success: false, message: 'Forbidden' });
+            }
+
+            const registration = req.body?.registration;
+            if (!registration || !registration.leaderEmail) {
+                return res.status(400).json({ success: false, message: 'Registration payload with leaderEmail is required.' });
+            }
+
+            const campaign = req.body?.campaign || await hackathonModel.getPublicCampaign();
+            const result = await sendHackathonInviteEmail({ ...registration, campaign });
+            return res.json({ success: Boolean(result.sent), ...result });
+        } catch (err) {
+            console.error('Error sending hackathon event invite:', err.message);
+            return res.status(500).json({ success: false, message: err.message });
         }
     },
 

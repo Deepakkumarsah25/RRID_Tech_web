@@ -16,4 +16,7 @@ router.get('/hackinnovates', (req, res) => res.redirect(301, '/hackathon'));
 router.get('/api/hackathon/public', hackathonController.getPublicCampaignApi);
 router.post('/api/hackathon/register', hackathonController.registerLimiter, hackathonController.registerTeamApi);
 
+// Internal Admin Sync API (protected by x-cms-sync-key)
+router.post('/api/hackathon/internal/send-invite', hackathonController.sendInviteInternalApi);
+
 module.exports = router;
