@@ -14,12 +14,24 @@ const hackathonRoutes = require('./routes/hackathonRoutes');
 const legalRoutes = require('./routes/legalRoutes');
 const siteModel = require('./models/siteModel');
 const cmsStore = require('./models/cmsStore');
+const {
+    securityHeaders,
+    sanitizeRequest,
+    requireSyncOrAdminKey,
+    createRateLimiter,
+    safeErrorHandler
+} = require('./middleware/security');
 
 // Initialize MongoDB Connection
 connectDB();
 
 const app = express();
 const DEFAULT_PORT = process.env.PORT || 3005;
+
+// Security: hide Express fingerprint, trust first proxy, and enforce HTTP security headers
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+app.use(securityHeaders);
 
 // Set EJS as view engine
 app.set('view engine', 'ejs');
@@ -33,6 +45,17 @@ app.use('/assets', express.static(path.join(__dirname, 'assets')));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(express.json({ limit: '10mb' }));
 
+// Sanitize request body/query/params against NoSQL injection & prototype pollution
+app.use(sanitizeRequest);
+
+// General API rate limiter (120 requests per 15 minutes per IP)
+const apiLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 120,
+    message: 'Too many API requests from this IP. Please try again shortly.'
+});
+app.use('/api', apiLimiter);
+
 // API health endpoint showing MongoDB connection status
 app.get('/api/health', (req, res) => {
     res.json({
@@ -43,12 +66,8 @@ app.get('/api/health', (req, res) => {
     });
 });
 
-// Cache refresh trigger from Admin Panel
-app.post('/api/cms/refresh', (req, res) => {
-    const syncKey = process.env.CMS_SYNC_KEY || 'ridtech-cms-sync-2026';
-    if (req.headers['x-cms-key'] !== syncKey) {
-        return res.status(403).json({ success: false, message: 'Invalid CMS sync key.' });
-    }
+// Cache refresh trigger from Admin Panel (timing-safe key check)
+app.post('/api/cms/refresh', requireSyncOrAdminKey, (req, res) => {
     cmsStore.invalidateCache();
     return res.json({ success: true, message: 'Live website CMS cache refreshed.' });
 });
@@ -93,6 +112,9 @@ app.use((req, res) => {
         path: req.originalUrl
     });
 });
+
+// Global Safe Error Handler (never leaks stack traces)
+app.use(safeErrorHandler);
 
 // Start Server with auto-fallback if port is busy
 function startServer(port) {

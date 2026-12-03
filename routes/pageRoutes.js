@@ -13,6 +13,13 @@ const technologyController = require('../controllers/technologyController');
 const insightsController = require('../controllers/insightsController');
 const careerController = require('../controllers/careerController');
 const projectController = require('../controllers/projectController');
+const { createRateLimiter } = require('../middleware/security');
+
+const careerSubmitLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 15,
+    message: 'Too many application attempts. Please wait a few minutes and try again.'
+});
 
 // Home page route
 router.get('/', homeController.renderHome);
@@ -47,8 +54,8 @@ router.get('/careers/internship-programs', careerController.renderInternshipsLis
 router.get('/careers/internship-programs/:slug', careerController.renderInternshipDetail);
 router.get('/careers/hackinnovates', careerController.renderHackInnovates);
 router.get('/hackinnovates', (req, res) => res.redirect(301, '/careers/hackinnovates'));
-router.post('/api/careers/apply', careerController.submitApplicationApi);
-router.post('/api/careers/hackinnovates', careerController.submitHackInnovatesApi);
+router.post('/api/careers/apply', careerSubmitLimiter, careerController.submitApplicationApi);
+router.post('/api/careers/hackinnovates', careerSubmitLimiter, careerController.submitHackInnovatesApi);
 
 // Projects page routes
 router.get('/projects', projectController.renderProjects);
