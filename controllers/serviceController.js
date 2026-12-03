@@ -18,6 +18,10 @@ const serviceController = {
         if (!match) {
             return res.redirect('/services');
         }
+        const vis = (servicesData && servicesData.visibility) || {};
+        if (match.category && vis[match.category.id] === false) {
+            return res.redirect('/services');
+        }
         res.render('service-detail', {
             page: 'services',
             pageTitle: `${match.service.title} | RID Tech Pvt Ltd Services`,

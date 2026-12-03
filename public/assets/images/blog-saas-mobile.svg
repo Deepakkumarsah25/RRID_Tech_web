@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050E26"/>
+      <stop offset="55%" stop-color="#071B42"/>
+      <stop offset="100%" stop-color="#0D2C66"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#071B42" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg2)"/>
+  <rect width="800" height="480" fill="url(#glow2)"/>
+  <g stroke="#1E3A8A" stroke-opacity="0.32" stroke-width="1">
+    <path d="M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800"/>
+    <path d="M100 0V480M200 0V480M300 0V480M400 0V480M500 0V480M600 0V480M700 0V480"/>
+  </g>
+  <!-- Cloud SaaS Hub -->
+  <path d="M295 162a52 52 0 0 1 98-22 44 44 0 0 1 78 24 38 38 0 0 1-6 75H296a40 40 0 0 1-1-77z" fill="#155EEF" fill-opacity="0.24" stroke="#38BDF8" stroke-width="2.2"/>
+  <text x="382" y="182" text-anchor="middle" fill="#E0F2FE" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">MULTI-TENANT SAAS CLOUD</text>
+  <!-- Sync Connectors -->
+  <path d="M320 222L225 275M445 222L545 275" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 5"/>
+  <!-- Tablet / Web App -->
+  <rect x="115" y="255" width="240" height="165" rx="16" fill="#0B2252" stroke="#3B82F6" stroke-width="1.8"/>
+  <rect x="133" y="275" width="204" height="16" rx="5" fill="#1E40AF"/>
+  <rect x="133" y="302" width="94" height="54" rx="8" fill="#155EEF" fill-opacity="0.35" stroke="#60A5FA" stroke-opacity="0.5"/>
+  <rect x="237" y="302" width="100" height="54" rx="8" fill="#0EA5E9" fill-opacity="0.24" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <rect x="133" y="368" width="204" height="12" rx="6" fill="#1D4ED8" opacity="0.65"/>
+  <rect x="133" y="388" width="145" height="10" rx="5" fill="#1D4ED8" opacity="0.45"/>
+  <!-- Mobile App -->
+  <rect x="495" y="232" width="130" height="206" rx="22" fill="#0B2252" stroke="#38BDF8" stroke-width="2"/>
+  <rect x="538" y="244" width="44" height="5" rx="2.5" fill="#3B82F6"/>
+  <rect x="511" y="262" width="98" height="48" rx="10" fill="#155EEF" fill-opacity="0.35" stroke="#60A5FA" stroke-opacity="0.5"/>
+  <rect x="511" y="320" width="98" height="36" rx="8" fill="#0EA5E9" fill-opacity="0.2" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <rect x="511" y="366" width="98" height="36" rx="8" fill="#0EA5E9" fill-opacity="0.2" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="560" y="424" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">FLUTTER / iOS</text>
+</svg>

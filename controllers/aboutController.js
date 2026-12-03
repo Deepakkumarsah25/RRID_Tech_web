@@ -18,6 +18,10 @@ const aboutController = {
                 about = {
                     ...about,
                     ...dbAbout,
+                    visibility: {
+                        ...(about.visibility || {}),
+                        ...(dbAbout.visibility || {})
+                    },
                     videoShowcase: {
                         ...(about.videoShowcase || {}),
                         ...(dbAbout.videoShowcase || {})

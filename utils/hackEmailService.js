@@ -134,7 +134,7 @@ function buildConfirmationHtml(info, hasLogoCid) {
     const venue = escapeHtml((info.campaign && info.campaign.venue) || 'RID Tech Innovation Studio, Bhopal');
     const eventDateText = escapeHtml((info.campaign && info.campaign.eventDateText) || '');
     const reportingTime = escapeHtml((info.campaign && info.campaign.reportingTimeText) || '');
-    const websiteUrl = escapeHtml((process.env.WEBSITE_URL || 'https://rrid-tech-web.onrender.com').replace(/\/$/, ''));
+    const websiteUrl = escapeHtml((process.env.WEBSITE_URL || 'https://www.ridtech.in').replace(/\/$/, ''));
     const portalUrl = `${websiteUrl}/hackathon`;
     const whatsappUrl = escapeHtml((info.campaign && info.campaign.whatsappGroupUrl) || 'https://wa.me/919202707903');
 

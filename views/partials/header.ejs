@@ -168,28 +168,60 @@
     }
   ];
 
+  const _abtVis = (typeof cmsAboutVisibility !== 'undefined' && cmsAboutVisibility) ? cmsAboutVisibility : {};
+  const _srvVis = (typeof cmsServicesVisibility !== 'undefined' && cmsServicesVisibility) ? cmsServicesVisibility : {};
+  const _insVis = (typeof cmsInsightsVisibility !== 'undefined' && cmsInsightsVisibility) ? cmsInsightsVisibility : {};
   const _carVis = (typeof cmsCareersVisibility !== 'undefined' && cmsCareersVisibility)
     ? cmsCareersVisibility
     : { joinTeam: true, currentOpenings: true, internships: true, hackInnovates: true };
 
-  function isCareerSubItemVisible(item) {
+  function isSubItemVisible(menuId, item) {
     const h = String((item && item.href) || '').toLowerCase();
-    if (h.indexOf('/careers/join-team') !== -1) return _carVis.joinTeam !== false;
-    if (h.indexOf('/careers/current-openings') !== -1) return _carVis.currentOpenings !== false;
-    if (h.indexOf('/careers/internship') !== -1) return _carVis.internships !== false;
-    if (h.indexOf('/hackathon') !== -1 || h.indexOf('/careers/hackinnovates') !== -1) return _carVis.hackInnovates !== false;
+    if (menuId === 'about') {
+      if (h.indexOf('#company-story') !== -1) return _abtVis.story !== false;
+      if (h.indexOf('#our_team') !== -1) return _abtVis.team !== false;
+      if (h.indexOf('#why-choose-us') !== -1) return _abtVis.whyChooseUs !== false;
+      if (h.indexOf('#mission-vision') !== -1) return _abtVis.missionVision !== false;
+      if (h.indexOf('#studio-engineering') !== -1) return _abtVis.videoShowcase !== false || _abtVis.process !== false;
+      return true;
+    }
+    if (menuId === 'services') {
+      if (/\/services\/(web-development|mobile-app|custom-software|ecommerce|enterprise-application|saas)/.test(h)) return _srvVis['product-engineering'] !== false;
+      if (/\/services\/(ui-ux|ai-|cloud-solutions|backend-api|devops)/.test(h)) return _srvVis['design-cloud-intelligence'] !== false;
+      if (/\/services\/(digital-marketing|seo)/.test(h)) return _srvVis['digital-growth-marketing'] !== false;
+      if (/\/services\/ridtech-franchise/.test(h)) return _srvVis.franchise !== false;
+      return true;
+    }
+    if (menuId === 'insights') {
+      if (h.indexOf('/insights/event-gallery') !== -1) return _insVis.eventGallery !== false;
+      if (h.indexOf('/insights/technology-blog') !== -1) return _insVis.technologyBlog !== false;
+      return true;
+    }
+    if (menuId === 'careers') {
+      if (h.indexOf('/careers/join-team') !== -1) return _carVis.joinTeam !== false;
+      if (h.indexOf('/careers/current-openings') !== -1) return _carVis.currentOpenings !== false;
+      if (h.indexOf('/careers/internship') !== -1) return _carVis.internships !== false;
+      if (h.indexOf('/hackathon') !== -1 || h.indexOf('/careers/hackinnovates') !== -1) return _carVis.hackInnovates !== false;
+    }
     return true;
   }
 
   const navMenus = rawNavMenus.map(function(menu) {
-    if (!menu || menu.id !== 'careers' || !Array.isArray(menu.columns)) return menu;
+    if (!menu || !Array.isArray(menu.columns)) return menu;
+    if (['about', 'services', 'insights', 'careers'].indexOf(menu.id) === -1) return menu;
     const filteredCols = menu.columns
       .map(function(col) {
-        return Object.assign({}, col, { items: (col.items || []).filter(isCareerSubItemVisible) });
+        return Object.assign({}, col, { items: (col.items || []).filter(function(it) { return isSubItemVisible(menu.id, it); }) });
       })
       .filter(function(col) { return col.items.length > 0; });
     if (!filteredCols.length) {
-      return { id: 'careers', label: menu.label || 'Careers', isDirectLink: true, href: '/careers/current-openings', activePages: menu.activePages || ['careers'] };
+      return {
+        id: menu.id,
+        label: menu.label,
+        isDirectLink: true,
+        href: menu.overviewHref || ('/' + menu.id),
+        activePages: menu.activePages || [menu.id]
+      };
     }
     return Object.assign({}, menu, { columns: filteredCols });
   });

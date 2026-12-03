@@ -112,7 +112,7 @@ const aboutModel = {
             title: 'Cross-Platform & Native Mobile Apps',
             tech: 'Flutter, React Native, Swift (iOS), Kotlin (Android), Firebase',
             desc: 'Fluid, 60fps mobile applications engineered for iOS & Android with offline-first capabilities and native device integrations.',
-            image: '/assets/images/Treeco.png'
+            image: '/assets/images/project-vipparty-app.png'
         },
         {
             badge: 'Cloud & DevOps',
@@ -120,7 +120,7 @@ const aboutModel = {
             title: 'Cloud Infrastructure & DevOps CI/CD',
             tech: 'AWS, Google Cloud, Docker, Kubernetes, GitHub Actions, Terraform',
             desc: 'Automated deployment pipelines, serverless architectures, containerization, and 99.9% uptime infrastructure monitoring.',
-            image: '/assets/images/Business-Website.png'
+            image: '/assets/images/image-2.jpg'
         },
         {
             badge: 'Enterprise Systems',
@@ -128,7 +128,7 @@ const aboutModel = {
             title: 'Custom ERP, CRM & Business Portals',
             tech: 'Role-Based Access (RBAC), Automated Billing, Reporting Engines',
             desc: 'Custom enterprise software replacing fragmented spreadsheets with centralized, automated operational control centers.',
-            image: '/assets/images/National-Media.png'
+            image: '/assets/images/Business-Website.png'
         },
         {
             badge: 'Intelligent Tech',
@@ -136,7 +136,7 @@ const aboutModel = {
             title: 'AI Solutions & Automated Workflows',
             tech: 'Python, LLM Integrations, Custom Chatbots, Webhook Data Pipelines',
             desc: 'Smart conversational assistants, document parsing, automated lead qualification, and real-time system synchronization.',
-            image: '/assets/images/Resharugs.png'
+            image: '/assets/images/about-hero-engineers.jpg'
         },
         {
             badge: 'Product Strategy',
