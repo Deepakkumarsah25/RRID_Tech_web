@@ -190,7 +190,7 @@ const insightsModel = {
                 duration: 'Tech Walkthrough',
                 title: 'Architecting High-Performance Full-Stack Web Platforms',
                 shortDesc: 'How we structure Express, Node.js, React, and PostgreSQL/MongoDB layers for sub-second load speed and maintainability.',
-                coverImage: '/assets/images/PanMyVisas.png',
+                coverImage: '/assets/images/blog-fullstack-arch.svg',
                 videoSrc: '/assets/videos/technologyvideo.mp4',
                 lead: 'Building resilient business portals requires clean separation between routing, domain models, caching, and UI components from day one.',
                 keyTakeaways: [
@@ -205,7 +205,7 @@ const insightsModel = {
                 duration: 'Studio Feature',
                 title: 'Inside Our 2-Week Agile Delivery & Code Quality Loop',
                 shortDesc: 'A look at how our Bhopal architects move projects from requirement blueprinting and Figma previews to production launches.',
-                coverImage: '/assets/images/about-hero-engineers.jpg',
+                coverImage: '/assets/images/blog-agile-delivery.jpg',
                 videoSrc: '/assets/videos/engineers-studio.mp4',
                 lead: 'Predictable software delivery relies on short feedback loops, interactive staging previews, and peer-reviewed pull requests before every release.',
                 keyTakeaways: [
@@ -220,7 +220,7 @@ const insightsModel = {
                 duration: 'Solution Briefing',
                 title: 'Practical AI Assistants & Workflow Automation for Businesses',
                 shortDesc: 'Integrating smart intake bots, automated notifications, and structured backend pipelines into real business operations.',
-                coverImage: '/assets/images/Business-Website.png',
+                coverImage: '/assets/images/blog-ai-automation.jpg',
                 videoSrc: '/assets/videos/servicevideo.mp4',
                 lead: 'Rather than standalone chatbots, practical business automation connects LLM intelligence directly to your CRM, support desk, and approval flows.',
                 keyTakeaways: [
@@ -235,7 +235,7 @@ const insightsModel = {
                 duration: 'Domain Deep Dive',
                 title: 'Designing Industry-Specific Software vs Generic Templates',
                 shortDesc: 'Why healthcare clinics, ed-tech academies, retail brands, and agri operations need custom domain data models.',
-                coverImage: '/assets/images/Studyfi.webp',
+                coverImage: '/assets/images/blog-industry-software.jpg',
                 videoSrc: '/assets/videos/industryvideo.mp4',
                 lead: 'Off-the-shelf templates break down when your staff needs custom roles, multi-branch permissions, regional UX clarity, or GST billing rules.',
                 keyTakeaways: [
@@ -250,7 +250,7 @@ const insightsModel = {
                 duration: 'Architecture Film',
                 title: 'From Vision to Scalable Multi-Tenant SaaS & Mobile Apps',
                 shortDesc: 'Patterns we use for multi-tenant isolation, Flutter cross-platform fluidity, and reliable cloud APIs.',
-                coverImage: '/assets/images/Treeco.png',
+                coverImage: '/assets/images/blog-saas-mobile.svg',
                 videoSrc: '/assets/videos/video.mp4',
                 lead: 'Launching a scalable SaaS or mobile product requires clean multi-tenant boundaries, token security, and battery-friendly API contracts.',
                 keyTakeaways: [
@@ -265,7 +265,7 @@ const insightsModel = {
                 duration: 'Studio Reel',
                 title: 'Cross-Browser QA, Security Hardening & Launch Readiness',
                 shortDesc: 'Our pre-release verification checklist covering viewport alignment, input sanitization, database indexing, and uptime.',
-                coverImage: '/assets/images/projects-devices-clean.png',
+                coverImage: '/assets/images/blog-qa-security.svg',
                 videoSrc: '/assets/videos/eventGallery.mp4',
                 lead: 'Shipping fast only works when backed by strict QA across desktop, tablet, and smartphone viewports alongside database query tuning.',
                 keyTakeaways: [

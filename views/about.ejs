@@ -375,6 +375,14 @@
 
                             <p><%= cap.desc %></p>
 
+                            <% if (cap.tech) { %>
+                                <div class="rid-ab-cap-tech-pills">
+                                    <% cap.tech.split(',').slice(0, 4).forEach(function(t) { %>
+                                        <span class="rid-ab-tech-pill-tag"><%= t.trim() %></span>
+                                    <% }); %>
+                                </div>
+                            <% } %>
+
                             <!-- Prominent High-Converting Action Button -->
                             <a href="/contact?service=<%= encodeURIComponent(cap.title) %>" class="rid-ab-cap-btn" role="button">
                                 <span>Discuss Scope &amp; Architecture</span>

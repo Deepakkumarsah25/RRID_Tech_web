@@ -11,7 +11,8 @@ function makeCards(list) {
             title: c[1],
             desc: c[2],
             spec: c[3],
-            tag: c[4]
+            tag: c[4],
+            image: c[5] || ''
         };
     });
 }
@@ -57,15 +58,15 @@ const serviceModel = {
                     ctaHref: '/services/web-development',
                     contactHref: '/contact?service=Enterprise%20Web%20Application%20Development#query-form',
                     cards: makeCards([
-                        ['globe', 'Custom Corporate Web Portals', 'Clean, fast-loading brand and operational portals engineered around your business structure and audience flows.', 'Custom Architecture', 'Web Core'],
-                        ['code', 'React, Next.js & Modern Frontends', 'Component-driven interfaces built for instant transitions, responsive layouts, and maintainable frontend codebases.', 'SSR & SPA Ready', 'Frontend'],
+                        ['globe', 'Custom Corporate Web Portals', 'Clean, fast-loading brand and operational portals engineered around your business structure and audience flows.', 'Custom Architecture', 'Web Core', '/assets/images/webdev-corporate-portal.jpg'],
+                        ['code', 'React, Next.js & Modern Frontends', 'Component-driven interfaces built for instant transitions, responsive layouts, and maintainable frontend codebases.', 'SSR & SPA Ready', 'Frontend', '/assets/images/webdev-react-nextjs.jpg'],
                         ['server', 'Node.js & Express Backends', 'Structured server rendering, MVC routing, and reliable request handling engineered for high daily traffic.', 'MVC Routing', 'Backend'],
-                        ['layers', 'Role-Based Admin Dashboards', 'Dedicated management panels enabling your team to update pages, review inquiries, and manage content securely.', 'RBAC Controls', 'Admin UI'],
-                        ['trendingUp', 'Performance & Speed Optimization', 'Clean asset bundling, image optimization, and minimal render blocking for sub-second first meaningful paint.', 'Fast Load Times', 'Speed'],
-                        ['shield', 'HTTPS, Validation & Data Security', 'Input sanitization, parameterized database queries, and secure form handling across every user touchpoint.', 'Input Hardening', 'Security'],
+                        ['layers', 'Role-Based Admin Dashboards', 'Dedicated management panels enabling your team to update pages, review inquiries, and manage content securely.', 'RBAC Controls', 'Admin UI', '/assets/images/webdev-admin-dashboard.jpg'],
+                        ['trendingUp', 'Performance & Speed Optimization', 'Clean asset bundling, image optimization, and minimal render blocking for sub-second first meaningful paint.', 'Fast Load Times', 'Speed', '/assets/images/webdev-speed-optimization.jpg'],
+                        ['shield', 'HTTPS, Validation & Data Security', 'Input sanitization, parameterized database queries, and secure form handling across every user touchpoint.', 'Input Hardening', 'Security', '/assets/images/webdev-https-security.jpg'],
                         ['checkSquare', 'Cross-Browser & Responsive QA', 'Verified visual alignment and touch usability across desktop, laptop, tablet, and smartphone viewports.', 'Multi-Viewport QA', 'Quality'],
                         ['database', 'CMS & Dynamic Database Integration', 'Connected MongoDB and SQL data models keeping your catalog, projects, and leads structured and searchable.', 'Live Data Sync', 'Database'],
-                        ['wrench', 'Zero-Downtime Cloud Deployment', 'Production builds configured with environment separation, health checks, and clean release workflows.', 'Release Pipeline', 'DevOps']
+                        ['wrench', 'Zero-Downtime Cloud Deployment', 'Production builds configured with environment separation, health checks, and clean release workflows.', 'Release Pipeline', 'DevOps', '/assets/images/webdev-cloud-deploy.jpg']
                     ])
                 },
                 {
