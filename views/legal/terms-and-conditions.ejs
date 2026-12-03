@@ -1,0 +1,149 @@
+<%- include('../partials/head') %>
+<link rel="stylesheet" href="/css/legal-pages.css">
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('../partials/header') %>
+
+<main class="rid-legal-page" id="main" role="main">
+
+  <section class="rid-legal-hero" aria-label="Terms & Conditions Header">
+    <div class="rid-legal-hero-grid-bg" aria-hidden="true"></div>
+    <div class="rid-legal-hero-glow" aria-hidden="true"></div>
+
+    <div class="rid-legal-container">
+      <div class="rid-legal-hero-top">
+        <span class="rid-legal-badge">RRID TECH PRIVATE LIMITED &bull; OFFICIAL LEGAL DOCUMENT</span>
+        <h1 class="rid-legal-hero-title">
+          Terms &amp; <span class="rid-legal-accent">Conditions</span>
+        </h1>
+        <p class="rid-legal-hero-sub">
+          Governing your access to RID Tech’s digital platforms, custom software engineering engagements, enterprise SaaS solutions, internship programs, and HackInnovate participation.
+        </p>
+
+        <div class="rid-legal-meta-strip">
+          <span class="rid-legal-meta-pill">Last Updated: <%= lastUpdated %></span>
+          <span class="rid-legal-meta-pill">Jurisdiction: Bhopal, Madhya Pradesh, India</span>
+        </div>
+
+        <nav class="rid-legal-tabs" aria-label="Legal Documents">
+          <a href="/terms-and-conditions" class="rid-legal-tab is-active">Terms &amp; Conditions</a>
+          <a href="/privacy-policy" class="rid-legal-tab">Privacy Policy</a>
+          <a href="/disclaimer" class="rid-legal-tab">Disclaimer</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="rid-legal-body-sec">
+    <div class="rid-legal-container">
+      <div class="rid-legal-layout">
+
+        <aside class="rid-legal-aside" aria-label="Terms Navigation & Company Entity">
+          <div class="rid-legal-toc-card">
+            <h2 class="rid-legal-toc-title">On This Page</h2>
+            <ul class="rid-legal-toc-list">
+              <li><a href="#tc-acceptance"><span class="rid-legal-toc-num">01</span> Acceptance of Terms</a></li>
+              <li><a href="#tc-services"><span class="rid-legal-toc-num">02</span> Software &amp; IT Services Scope</a></li>
+              <li><a href="#tc-ip"><span class="rid-legal-toc-num">03</span> Intellectual Property &amp; Code Ownership</a></li>
+              <li><a href="#tc-payments"><span class="rid-legal-toc-num">04</span> Milestones &amp; Commercial Terms</a></li>
+              <li><a href="#tc-careers"><span class="rid-legal-toc-num">05</span> Careers, Internships &amp; HackInnovate</a></li>
+              <li><a href="#tc-liability"><span class="rid-legal-toc-num">06</span> Confidentiality &amp; Governing Law</a></li>
+            </ul>
+          </div>
+
+          <div class="rid-legal-entity-card">
+            <h4>RRID TECH PRIVATE LIMITED</h4>
+            <p><%= site.contact.address %></p>
+            <div class="rid-legal-entity-links">
+              <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a>
+              <a href="tel:<%= site.contact.phoneRaw %>"><%= site.contact.phone %></a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="rid-legal-content">
+          <div class="rid-legal-highlight-box">
+            <strong>Summary:</strong> By accessing <strong>ridtech.in</strong> or engaging <strong>RRID Tech Private Limited</strong> for software engineering, SaaS, cloud, or digital marketing services, you agree to transparent milestone agreements, mutual confidentiality, and applicable Indian corporate law.
+          </div>
+
+          <article class="rid-legal-clause" id="tc-acceptance">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">01</span>
+              <h2>Acceptance of Terms</h2>
+            </div>
+            <p>These Terms &amp; Conditions govern your access to the websites, portals, documentation, and technical services operated by <strong>RRID Tech Private Limited</strong> (&ldquo;RID Tech&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;), headquartered at Indrapuri, Sector C, Bhopal, Madhya Pradesh, India.</p>
+            <p>By browsing our website, submitting consultation inquiries, applying for careers or internships, registering for HackInnovate, or executing a Statement of Work (SOW), you acknowledge that you have read and agreed to these Terms.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="tc-services">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">02</span>
+              <h2>Software Engineering &amp; IT Service Scope</h2>
+            </div>
+            <p>RID Tech provides bespoke web application development, native and cross-platform mobile applications, enterprise ERP/CRM portals, cloud architecture, DevOps CI/CD pipelines, AI automation workflows, UI/UX prototyping, and digital growth services.</p>
+            <ul class="rid-legal-points">
+              <li>Specific deliverables, tech stacks, sprint timelines, and post-launch SLAs are defined individually within signed client Proposals or Master Service Agreements (MSA).</li>
+              <li>Project change requests outside the originally approved scope are estimated transparently in writing prior to engineering implementation.</li>
+              <li>Third-party infrastructure providers (cloud hosting, payment gateways, SMS/email APIs, domain registrars) remain subject to their respective provider terms.</li>
+            </ul>
+          </article>
+
+          <article class="rid-legal-clause" id="tc-ip">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">03</span>
+              <h2>Intellectual Property &amp; Source Code Ownership</h2>
+            </div>
+            <p>All website trademarks, RID Tech logos, UI layouts, case study presentations, documentation, and proprietary internal accelerators published on this site belong exclusively to <strong>RRID Tech Private Limited</strong> unless stated otherwise.</p>
+            <p>For custom client software builds, upon full settlement of agreed commercial milestones, full proprietary source code and custom deliverable rights transfer to the client as specified in the governing agreement, excluding open-source libraries and pre-existing RID Tech utilities licensed for deployment.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="tc-payments">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">04</span>
+              <h2>Milestones, Invoices &amp; Commercial Conduct</h2>
+            </div>
+            <p>Project engagements follow structured milestone-based billing schedules aligned with sprint approvals, staging verification, and production deployment deliverables.</p>
+            <ul class="rid-legal-points">
+              <li>Clients must provide timely architectural sign-offs, branding assets, and staging feedback to preserve scheduled sprint release dates.</li>
+              <li>Delayed milestone approvals or overdue invoices may pause active sprint deployments or staging access until reconciled.</li>
+            </ul>
+          </article>
+
+          <article class="rid-legal-clause" id="tc-careers">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">05</span>
+              <h2>Careers, Internships &amp; HackInnovate Participation</h2>
+            </div>
+            <p>Applicants submitting resumes for job openings, internship tracks, or team registrations via HackInnovate warrant that all academic credentials, roll numbers, contact emails, and portfolio samples provided are accurate and original.</p>
+            <p>HackInnovate entries are further bound by official event evaluation guidelines, single-team participant eligibility rules, and judging committee decisions.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="tc-liability">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">06</span>
+              <h2>Confidentiality &amp; Governing Law</h2>
+            </div>
+            <p>Both RID Tech and its clients maintain strict mutual non-disclosure obligations regarding proprietary business workflows, API credentials, database schemas, and user records shared during project discovery or delivery.</p>
+            <p>These Terms are governed by the laws of India. Any formal dispute arising under these Terms shall fall under the exclusive jurisdiction of competent courts in <strong>Bhopal, Madhya Pradesh, India</strong>.</p>
+          </article>
+
+          <div class="rid-legal-cta-banner">
+            <div>
+              <h3>Questions Regarding Our Legal Terms?</h3>
+              <p>Reach out to RRID Tech Private Limited’s compliance &amp; operations desk for MSA, NDA, or licensing clarifications.</p>
+            </div>
+            <a href="/contact#query-form" class="rid-legal-cta-btn">Contact Legal Desk &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

@@ -533,5 +533,65 @@
         <% } %>
       <% }); %>
     </ul>
+
+    <!-- Explore RID Tech Products (9-Dot Expandable App Launcher) -->
+    <div class="rid-mob-apps-wrap" id="ridMobAppsWrap">
+      <button type="button" class="rid-mob-apps-trigger" id="ridMobAppsTrigger" aria-expanded="false" aria-controls="ridMobAppsBox">
+        <span class="rid-mob-apps-dots" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <circle cx="5" cy="5" r="2.2"></circle><circle cx="12" cy="5" r="2.2"></circle><circle cx="19" cy="5" r="2.2"></circle>
+            <circle cx="5" cy="12" r="2.2"></circle><circle cx="12" cy="12" r="2.2"></circle><circle cx="19" cy="12" r="2.2"></circle>
+            <circle cx="5" cy="19" r="2.2"></circle><circle cx="12" cy="19" r="2.2"></circle><circle cx="19" cy="19" r="2.2"></circle>
+          </svg>
+        </span>
+        <span class="rid-mob-apps-trigger-lbl">All Products</span>
+      </button>
+
+      <div class="rid-mob-apps-collapse" id="ridMobAppsBox">
+        <div class="rid-mob-apps-collapse-inner">
+          <div class="rid-mob-apps-box" aria-label="Explore RID Tech Products">
+            <div class="rid-mob-apps-title">Explore RID Tech Products</div>
+            <div class="rid-mob-apps-grid">
+              <a class="rid-mob-app-tile" href="/about#cap-0">
+                <span class="rid-mob-app-ico rid-ico-blue"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.globe %></svg></span>
+                <span class="rid-mob-app-lbl">All India Test</span>
+              </a>
+              <a class="rid-mob-app-tile" href="/about#cap-1">
+                <span class="rid-mob-app-ico rid-ico-emerald"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.smartphone %></svg></span>
+                <span class="rid-mob-app-lbl">Courses</span>
+              </a>
+              <a class="rid-mob-app-tile" href="/hackathon">
+                <span class="rid-mob-app-ico rid-ico-amber"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.sparkles %></svg></span>
+                <span class="rid-mob-app-lbl">HackInnovate</span>
+              </a>
+              <a class="rid-mob-app-tile" href="/about#cap-4">
+                <span class="rid-mob-app-ico rid-ico-violet"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.cpu %></svg></span>
+                <span class="rid-mob-app-lbl">AI Solutions</span>
+              </a>
+              <a class="rid-mob-app-tile" href="/about#cap-3">
+                <span class="rid-mob-app-ico rid-ico-cyan"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.database %></svg></span>
+                <span class="rid-mob-app-lbl">Research Papers</span>
+              </a>
+              <a class="rid-mob-app-tile" href="/services/web-development">
+                <span class="rid-mob-app-ico rid-ico-rose"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.code %></svg></span>
+                <span class="rid-mob-app-lbl">Web &amp; Mobile</span>
+              </a>
+              <a class="rid-mob-app-tile" href="/services/cloud-devops">
+                <span class="rid-mob-app-ico rid-ico-sky"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.cloud %></svg></span>
+                <span class="rid-mob-app-lbl">Cloud &amp; DevOps</span>
+              </a>
+              <a class="rid-mob-app-tile" href="/projects">
+                <span class="rid-mob-app-ico rid-ico-indigo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.folderKanban %></svg></span>
+                <span class="rid-mob-app-lbl">Projects</span>
+              </a>
+              <a class="rid-mob-app-tile" href="/about#tech-stack">
+                <span class="rid-mob-app-ico rid-ico-orange"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><%- svgIcons.layers %></svg></span>
+                <span class="rid-mob-app-lbl">Tech Notes</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </nav>

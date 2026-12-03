@@ -2,7 +2,10 @@ const mongoose = require('mongoose');
 
 const memberSchema = new mongoose.Schema({
     name: { type: String, required: true, trim: true, maxlength: 80 },
-    email: { type: String, required: true, trim: true, lowercase: true, maxlength: 120 },
+    college: { type: String, required: true, trim: true, maxlength: 140 },
+    passingYear: { type: String, required: true, trim: true, maxlength: 20 },
+    branch: { type: String, required: true, trim: true, maxlength: 100 },
+    email: { type: String, default: '', trim: true, lowercase: true, maxlength: 120 },
     skills: { type: String, default: '', trim: true, maxlength: 120 }
 }, { _id: false });
 
@@ -19,6 +22,12 @@ const hackathonRegistrationSchema = new mongoose.Schema({
         required: true,
         trim: true,
         maxlength: 80
+    },
+    selectedTheme: {
+        type: String,
+        default: '',
+        trim: true,
+        maxlength: 120
     },
     leaderName: {
         type: String,
@@ -52,6 +61,12 @@ const hackathonRegistrationSchema = new mongoose.Schema({
         required: true,
         trim: true,
         maxlength: 100
+    },
+    passingYear: {
+        type: String,
+        default: '',
+        trim: true,
+        maxlength: 20
     },
     teamSize: {
         type: Number,

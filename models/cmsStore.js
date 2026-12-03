@@ -67,13 +67,14 @@ function getDefaultsMap() {
         },
         technologies: {
             hero: clone(technologyModel.hero),
-            heroVideoUrl: '/assets/videos/fronbackmobile.mp4',
+            heroVideoUrl: '/assets/videos/devopsaidata.mp4',
             overview: clone(technologyModel.overview),
             overviewStats: clone(technologyModel.overviewStats),
             categories: clone(technologyModel.categories)
         },
         projects: {
             heroTitle: 'Engineering Digital Products That Drive Real Impact',
+            heroVideoUrl: '/assets/videos/fronbackmobile.mp4',
             heroImage: '/assets/images/projects-devices-cutout.png',
             categories: clone(projectModel.categories),
             projects: clone(projectModel.projects)

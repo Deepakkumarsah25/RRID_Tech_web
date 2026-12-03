@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050E26"/>
+      <stop offset="55%" stop-color="#071B42"/>
+      <stop offset="100%" stop-color="#0B285E"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.2"/>
+      <stop offset="60%" stop-color="#3B82F6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#071B42" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg3)"/>
+  <rect width="800" height="480" fill="url(#glow3)"/>
+  <g stroke="#1E3A8A" stroke-opacity="0.32" stroke-width="1">
+    <path d="M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800"/>
+    <path d="M100 0V480M200 0V480M300 0V480M400 0V480M500 0V480M600 0V480M700 0V480"/>
+  </g>
+  <!-- Security Shield Center -->
+  <path d="M400 78l112 42v96c0 78-48 144-112 174-64-30-112-96-112-174v-96l112-42z" fill="#0E295E" stroke="#38BDF8" stroke-width="2.5"/>
+  <path d="M400 104l88 33v76c0 62-37 114-88 139-51-25-88-77-88-139v-76l88-33z" fill="#155EEF" fill-opacity="0.24" stroke="#60A5FA" stroke-opacity="0.5"/>
+  <circle cx="400" cy="212" r="42" fill="#22C55E" fill-opacity="0.2" stroke="#4ADE80" stroke-width="2.5"/>
+  <path d="M380 212l14 14 28-30" fill="none" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left & Right QA Cards -->
+  <rect x="76" y="155" width="170" height="165" rx="14" fill="#0B2252" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="96" y="180" width="130" height="14" rx="5" fill="#1E40AF"/>
+  <rect x="96" y="208" width="100" height="12" rx="5" fill="#22C55E" fill-opacity="0.35"/>
+  <rect x="96" y="232" width="120" height="12" rx="5" fill="#38BDF8" fill-opacity="0.3"/>
+  <text x="161" y="294" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">MULTI-VIEWPORT QA</text>
+  <rect x="554" y="155" width="170" height="165" rx="14" fill="#0B2252" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="574" y="180" width="130" height="14" rx="5" fill="#1E40AF"/>
+  <rect x="574" y="208" width="110" height="12" rx="5" fill="#22C55E" fill-opacity="0.35"/>
+  <rect x="574" y="232" width="125" height="12" rx="5" fill="#38BDF8" fill-opacity="0.3"/>
+  <text x="639" y="294" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">99.9% UPTIME SLA</text>
+</svg>

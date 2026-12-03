@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RRID TECH PVT LTD - ABOUT US PAGE STYLES & ANIMATIONS
+   RRID TECH PVT LTD - 
    Modern, Enterprise, Interactive Media, Video & Non-Repetitive UI
    ========================================================================== */
 
@@ -1773,9 +1773,9 @@
     }
 
     .rid-ab-hero-section {
-        height: 70vh;
-        min-height: 440px;
-        padding: 112px 0 64px;
+        height: auto;
+        min-height: clamp(500px, 74vh, 660px);
+        padding: 104px 0 48px;
     }
 
     .rid-ab-video-specs-bar {
