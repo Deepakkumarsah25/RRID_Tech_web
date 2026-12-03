@@ -1021,46 +1021,55 @@
    5. SPECIALIZED SOFTWARE CAPABILITIES SHOWCASE WITH PROJECT VISUALS
    ========================================================================== */
 .rid-ab-caps-showcase {
-    padding: 48px 0;
-    background: #ffffff;
+    padding: 52px 0;
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    border-top: 1px solid #E2E8F0;
 }
 
 .rid-ab-caps-grid-dynamic {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
 }
 
 .rid-ab-cap-mockup-card {
     background: #ffffff;
-    border: 1px solid var(--ab-border);
-    border-radius: var(--ab-radius-xl);
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: var(--ab-shadow-sm);
-    transition: var(--ab-transition);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     display: flex;
     flex-direction: column;
 }
 
 .rid-ab-cap-mockup-card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(37, 99, 235, 0.4);
-    box-shadow: var(--ab-shadow-lg);
+    transform: translateY(-6px);
+    border-color: rgba(37, 99, 235, 0.42);
+    box-shadow: 0 20px 42px rgba(7, 27, 66, 0.12);
 }
 
 .rid-ab-mockup-frame {
     position: relative;
     width: 100%;
-    height: 200px;
-    background: #0f172a;
+    height: 190px;
+    background: #071B42;
     overflow: hidden;
+}
+
+.rid-ab-mockup-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 27, 66, 0.08) 0%, rgba(7, 27, 66, 0.48) 100%);
+    pointer-events: none;
 }
 
 .rid-ab-mockup-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top center;
+    object-position: center;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1911,8 +1920,26 @@
         gap: 6px;
     }
     
+    .rid-ab-caps-showcase {
+        padding: 36px 0;
+    }
+
     .rid-ab-caps-grid-dynamic {
         grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .rid-ab-mockup-frame {
+        height: 170px;
+    }
+
+    .rid-ab-cap-mockup-body {
+        padding: 18px 16px 20px;
+    }
+
+    .rid-ab-cap-btn {
+        width: 100%;
+        justify-content: space-between;
     }
     
     /* 3. How We Build: Right-to-Left Continuous Marquee on Mobile */
