@@ -163,10 +163,10 @@ const defaultFooterConfig = {
     copyrightText: 'Copyright ©2025, RRID | (RRID TECH PRIVATE LIMITED). All Rights Reserved.',
     bottomLinks: [
         { label: 'About Us', href: '/about' },
-        { label: 'Terms & Conditions', href: '/careers/hackinnovates#hackinnovates-terms' },
+        { label: 'Terms & Conditions', href: '/terms-and-conditions' },
         { label: 'My Teams', href: '/about#our_team' },
-        { label: 'Privacy Policy', href: '/contact' },
-        { label: 'Disclaimer', href: '/contact' },
+        { label: 'Privacy Policy', href: '/privacy-policy' },
+        { label: 'Disclaimer', href: '/disclaimer' },
         { label: 'Contact', href: '/contact' }
     ]
 };

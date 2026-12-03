@@ -6,44 +6,13 @@
 
 <main class="rid-projects-page" id="main" role="main">
 
-    <!-- 1. DEEP BLUE HERO SECTION WITH SEAMLESS LAPTOP & MOBILE DEVICE SHOWCASE -->
-    <section class="rid-proj-hero" id="project-hero">
-        <div class="rid-hero-bg-layer" aria-hidden="true">
-            <div class="rid-hero-grid-mesh"></div>
-            <div class="rid-hero-orb rid-hero-orb-1"></div>
-            <div class="rid-hero-orb rid-hero-orb-2"></div>
-            <div class="rid-hero-orb rid-hero-orb-3"></div>
-            <canvas class="rid-hero-canvas"></canvas>
-        </div>
-
-        <div class="rid-proj-container">
-            <div class="rid-proj-hero-grid">
-                <!-- Left: Headline & Call To Action Button -->
-                <div class="rid-proj-hero-copy">
-                    <h1 class="rid-proj-title">
-                        Engineering Digital Products That <span class="rid-proj-gradient">Drive Real Impact</span>
-                    </h1>
-
-                    <!-- Call To Action Button -->
-                    <div class="rid-proj-actions">
-                        <a href="/contact" class="rid-proj-cta-btn">
-                            <span>Start Your Project Inquiry</span>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right: Seamless Laptop & Mobile Mockup Visual -->
-                <div class="rid-proj-hero-visual">
-                    <img src="<%= (portfolio && portfolio.heroImage) ? portfolio.heroImage : '/assets/images/projects-devices-cutout.png' %>" 
-                         alt="RID Tech Enterprise Laptop & Mobile Software Mockup" 
-                         class="rid-proj-mockup-img"
-                         loading="eager" />
-                </div>
-            </div>
+    <!-- 1. CLEAN FULL-BLEED VIDEO HERO SECTION -->
+    <section class="rid-proj-hero" id="project-hero" aria-label="Our Work Hero Video">
+        <div class="rid-proj-hero-video-wrap" aria-hidden="true">
+            <video class="rid-proj-hero-bg-video" autoplay loop muted playsinline preload="auto">
+                <source src="<%= (portfolio && portfolio.heroVideoUrl) ? portfolio.heroVideoUrl : '/assets/videos/fronbackmobile.mp4' %>" type="video/mp4">
+            </video>
+            <div class="rid-proj-hero-video-overlay"></div>
         </div>
     </section>
 

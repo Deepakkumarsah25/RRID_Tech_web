@@ -18,11 +18,47 @@
 .rid-proj-hero {
     position: relative;
     background: #061131;
-    background: linear-gradient(180deg, #050d26 0%, #061131 50%, #050e2a 100%);
     color: #ffffff;
-    padding: 130px 24px 90px;
+    height: clamp(600px, 88vh, 840px);
+    min-height: clamp(600px, 88vh, 840px);
+    padding: 0;
     overflow: hidden;
+    isolation: isolate;
     z-index: 1;
+    box-sizing: border-box;
+}
+
+.rid-proj-hero-video-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.rid-proj-hero-bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+}
+
+.rid-proj-hero-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(5, 13, 38, 0.42) 0%,
+        rgba(5, 13, 38, 0.06) 32%,
+        rgba(5, 13, 38, 0.04) 100%
+    );
 }
 
 .rid-proj-hero-bg {
@@ -866,7 +902,9 @@
    ========================================================================== */
 @media (max-width: 991px) {
     .rid-proj-hero {
-        padding: 84px 16px 32px;
+        height: clamp(600px, 88vh, 840px);
+        min-height: clamp(600px, 88vh, 840px);
+        padding: 0;
     }
 
     .rid-proj-hero-grid {
@@ -889,6 +927,14 @@
         width: auto;
         object-fit: contain;
         margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .rid-proj-hero {
+        height: clamp(500px, 74vh, 660px);
+        min-height: clamp(500px, 74vh, 660px);
+        padding: 0;
     }
 }
 
@@ -964,7 +1010,9 @@
 
 @media (max-width: 640px) {
     .rid-proj-hero {
-        padding: 78px 14px 24px;
+        height: clamp(500px, 74vh, 660px);
+        min-height: clamp(500px, 74vh, 660px);
+        padding: 0;
     }
 
     .rid-proj-mockup-img {
