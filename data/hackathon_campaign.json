@@ -6,13 +6,22 @@
   "theme": "Applied Software Engineering, Smart Campus & Practical AI",
   "eventDate": "TBA — Coming Soon",
   "venue": "RID Tech, Indrapuri",
-  "whatsappGroupUrl": "https://wa.me/918240740018?text=Hello%20RID%20Tech%2C%20I%20want%20to%20join%20the%20Hackathon%20WhatsApp%20group.",
+  "whatsappGroupUrl": "https://chat.whatsapp.com/JHKKSBqQY4tIRcLWHV30SS?s=sh&p=a&iam=2",
   "registrationDeadline": "Open Until Slots Fill",
   "registrationStatus": "open",
   "minTeamSize": 1,
   "maxTeamSize": 3,
   "duration": "4–5 Hours",
-  "prizePool": "₹5,000",
+  "entryFee": "Free Entry",
+  "prizePool": "₹5,000 + Trophies",
+  "themes": [
+    "Artificial Intelligence (AI & GenAI)",
+    "Blockchain & Web3",
+    "Cybersecurity & Ethical Hacking",
+    "Machine Learning & Deep Learning",
+    "Cloud Computing & DevOps",
+    "FinTech & Digital Payments"
+  ],
   "prizes": [
     {
       "rank": "First Prize",
@@ -35,6 +44,16 @@
     "Teams must complete their prototype within the allotted 4–5 hour build window.",
     "Mentors provide guidance and architectural feedback only—they do not write code or build projects for teams.",
     "Judges’ evaluation and decisions are final."
+  ],
+  "faqs": [
+    { "q": "What is the required team size?", "a": "Each team must have a minimum of 1 and a maximum of 3 members, including the team leader." },
+    { "q": "Is online or remote participation allowed?", "a": "No. This is an offline, on-campus hackathon. Physical presence at the institute is required." },
+    { "q": "When will the problem statement be announced?", "a": "Only the themes are shared before the event. The actual problem statement will be revealed live at the event." },
+    { "q": "How long do teams get to build?", "a": "Teams have 4–5 hours to ideate, build a working prototype, and prepare for demonstration." },
+    { "q": "What role do mentors play?", "a": "Mentors guide teams on architecture, debugging, and presentation, but do not build projects for participants." },
+    { "q": "What do participants need to bring?", "a": "Bring your own laptop, charger, and creativity! Workspace, mentor guidance, tea & refreshments will be provided on campus." },
+    { "q": "Is using AI tools allowed?", "a": "Yes! Using AI tools and coding assistants is allowed for ideation, coding, and debugging, provided your team understands and can explain the complete solution." },
+    { "q": "How are winners decided?", "a": "Judges evaluate prototypes on skill, creativity, business idea, and practical solution. Judges' decisions are final." }
   ],
   "problemStatement": "",
   "problemStatementPublished": false,

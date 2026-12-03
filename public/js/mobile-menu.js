@@ -138,7 +138,19 @@
             return;
         }
 
-        if (e.target.closest('.fd-mobile-link, .fd-mobile-subitem a, .rid-mob-explore-all, .rid-mobile-brand')) {
+        var appsBtn = e.target.closest('#ridMobAppsTrigger');
+        if (appsBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            var appsWrap = document.getElementById('ridMobAppsWrap');
+            if (appsWrap) {
+                var isOpen = appsWrap.classList.toggle('is-open');
+                appsBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+            return;
+        }
+
+        if (e.target.closest('.fd-mobile-link, .fd-mobile-subitem a, .rid-mob-explore-all, .rid-mobile-brand, .rid-mob-app-tile')) {
             closeMobileMenu();
         }
     }, true);

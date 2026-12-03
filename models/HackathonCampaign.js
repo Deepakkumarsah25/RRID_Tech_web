@@ -17,6 +17,11 @@ const winnerEntrySchema = new mongoose.Schema({
     remark: { type: String, default: '', trim: true }
 }, { _id: false });
 
+const faqSchema = new mongoose.Schema({
+    q: { type: String, required: true, trim: true },
+    a: { type: String, required: true, trim: true }
+}, { _id: false });
+
 const hackathonCampaignSchema = new mongoose.Schema({
     slug: {
         type: String,
@@ -81,12 +86,24 @@ const hackathonCampaignSchema = new mongoose.Schema({
         default: '4–5 Hours',
         trim: true
     },
-    prizePool: {
+    entryFee: {
         type: String,
-        default: '₹5,000',
+        default: 'Free Entry',
         trim: true
     },
+    prizePool: {
+        type: String,
+        default: '₹5,000 + Trophies',
+        trim: true
+    },
+    whatsappGroupUrl: {
+        type: String,
+        default: 'https://chat.whatsapp.com/JHKKSBqQY4tIRcLWHV30SS?s=sh&p=a&iam=2',
+        trim: true
+    },
+    themes: [{ type: String, trim: true }],
     prizes: [prizeSchema],
+    faqs: [faqSchema],
     mentors: [mentorSchema],
     guidelines: [{ type: String, trim: true }],
     problemStatement: {
