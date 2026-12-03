@@ -59,13 +59,19 @@ app.use(async (req, res, next) => {
         return next();
     }
     try {
-        const [cmsNavbar, cmsFooter, cmsCareers] = await Promise.all([
+        const [cmsNavbar, cmsFooter, cmsAbout, cmsServices, cmsInsights, cmsCareers] = await Promise.all([
             cmsStore.getSection('navbar'),
             cmsStore.getSection('footer'),
+            cmsStore.getSection('about'),
+            cmsStore.getSection('services'),
+            cmsStore.getSection('insights'),
             cmsStore.getSection('careers')
         ]);
         res.locals.cmsNavbar = cmsNavbar;
         res.locals.cmsFooter = cmsFooter;
+        res.locals.cmsAboutVisibility = (cmsAbout && cmsAbout.visibility) || {};
+        res.locals.cmsServicesVisibility = (cmsServices && cmsServices.visibility) || {};
+        res.locals.cmsInsightsVisibility = (cmsInsights && cmsInsights.visibility) || {};
         res.locals.cmsCareersVisibility = (cmsCareers && cmsCareers.visibility) || {
             joinTeam: true,
             currentOpenings: true,

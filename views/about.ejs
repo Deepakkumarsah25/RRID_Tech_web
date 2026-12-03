@@ -41,7 +41,9 @@
         </div>
     </section>
 
+    <% const aboutVis = (about && about.visibility) || {}; %>
     <div class="rid-ab-scroll-sheet">
+    <% if (aboutVis.overviewBand !== false) { %>
     <!-- 2. TCS-INSPIRED CORPORATE OVERVIEW & STUDIO ENGINEERING SHOWCASE -->
     <section class="rid-ab-overview-band" id="company-overview">
         <div class="rid-ab-container">
@@ -64,7 +66,9 @@
             </div>
         </div>
     </section>
+    <% } %>
 
+    <% if (aboutVis.videoShowcase !== false) { %>
     <section class="rid-ab-studio-section" id="studio-engineering">
         <div class="rid-ab-container">
             <div class="rid-ab-tcs-section-head">
@@ -235,7 +239,9 @@
         });
     })();
     </script>
+    <% } %>
 
+    <% if (aboutVis.story !== false) { %>
     <!-- 3. COMPANY PHILOSOPHY & STORY (EDITORIAL HIGH-IMPACT LAYOUT) -->
     <section class="rid-ab-story-section" id="company-story">
         <div class="rid-ab-container">
@@ -265,7 +271,9 @@
             </div>
         </div>
     </section>
+    <% } %>
 
+    <% if (aboutVis.missionVision !== false) { %>
     <!-- 4. OUR MISSION & OUR VISION SHOWCASE -->
     <section class="rid-ab-mv-banner" id="mission-vision">
         <div class="rid-ab-container">
@@ -324,6 +332,10 @@
         </div>
     </section>
 
+    </section>
+    <% } %>
+
+    <% if (aboutVis.capabilities !== false) { %>
     <!-- 5. SPECIALIZED SOFTWARE CAPABILITIES SHOWCASE WITH REAL PROJECT VISUALS -->
     <section class="rid-ab-caps-showcase" id="capabilities">
         <div class="rid-ab-container">
@@ -376,7 +388,9 @@
             </div>
         </div>
     </section>
+    <% } %>
 
+    <% if (aboutVis.process !== false) { %>
     <!-- 6. 6-STEP AGILE ROADMAP (FLOWING CONNECTED PIPELINE - NOT BOXES) -->
     <section class="rid-ab-pipeline-section" id="our-process">
         <div class="rid-ab-container">
@@ -426,7 +440,9 @@
             </div>
         </div>
     </section>
+    <% } %>
 
+    <% if (aboutVis.team !== false) { %>
     <!-- 7. LEADERSHIP & ENGINEERING TEAM (STRICTLY IMAGE + NAME + DESIGNATION ONLY!) -->
     <section class="rid-ab-team-section" id="our_team">
         <div class="rid-ab-container">
@@ -458,7 +474,9 @@
             </div>
         </div>
     </section>
+    <% } %>
 
+    <% if (aboutVis.techStack !== false) { %>
     <!-- 8. TECHNOLOGY STACK RUNNING MARQUEE -->
     <section class="rid-ab-tech-section" id="tech-stack">
         <div class="rid-ab-container">
@@ -479,7 +497,9 @@
             </div>
         </div>
     </section>
+    <% } %>
 
+    <% if (aboutVis.whyChooseUs !== false) { %>
     <!-- 9. WHY CHOOSE RID TECH (CLEAN MINIMALIST 4-PILLAR SUITE) -->
     <section class="rid-ab-why-section" id="why-choose-us">
         <div class="rid-ab-container">
@@ -527,7 +547,9 @@
             </div>
         </div>
     </section>
+    <% } %>
 
+    <% if (aboutVis.cta !== false) { %>
     <!-- 10. HIGH-IMPACT CALL TO ACTION -->
     <section class="rid-ab-cta-section">
         <div class="rid-ab-container">
@@ -551,6 +573,7 @@
             </div>
         </div>
     </section>
+    <% } %>
     </div>
 
 </main>
