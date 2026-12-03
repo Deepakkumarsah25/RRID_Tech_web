@@ -19,8 +19,8 @@ function makeBuildCards(list) {
 
 const technologyModel = {
     hero: {
-        title: 'Enterprise Technology Stack, Architecture & Engineering Documentation',
-        subtitle: 'Explore the frontend, backend, mobile, cloud database, AI, and DevOps technologies we engineer with—and the complete documentation of systems we build.'
+        title: 'Technology Stack Built for Speed & Scale',
+        subtitle: 'Full-stack web, mobile, cloud, AI, and DevOps systems engineered for speed and scale.'
     },
 
     overview: {

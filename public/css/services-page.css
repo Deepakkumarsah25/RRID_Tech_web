@@ -3315,9 +3315,9 @@
 .rid-car-page .rid-srvpage-hero {
     position: relative;
     top: auto;
-    height: auto;
-    min-height: clamp(460px, 68vh, 660px);
-    padding: 132px 0 80px;
+    height: clamp(600px, 88vh, 840px);
+    min-height: clamp(600px, 88vh, 840px);
+    padding: 132px 0 88px;
     z-index: 1;
 }
 
@@ -3363,11 +3363,22 @@
     box-sizing: border-box;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+    .rid-srvpage-hero,
     .rid-ins-page .rid-srvpage-hero,
     .rid-car-page .rid-srvpage-hero {
-        min-height: clamp(380px, 56vh, 520px);
-        padding: 108px 0 56px;
+        height: auto;
+        min-height: clamp(600px, 88vh, 840px);
+    }
+}
+
+@media (max-width: 768px) {
+    .rid-srvpage-hero,
+    .rid-ins-page .rid-srvpage-hero,
+    .rid-car-page .rid-srvpage-hero {
+        height: auto;
+        min-height: clamp(500px, 74vh, 660px);
+        padding: 104px 0 48px;
     }
 
     .rid-ins-detail-page .rid-ins-detail-hero,
@@ -3379,5 +3390,14 @@
     .rid-car-page .rid-srvpage-metrics-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rid-srvpage-hero,
+    .rid-ins-page .rid-srvpage-hero,
+    .rid-car-page .rid-srvpage-hero {
+        min-height: clamp(500px, 74vh, 660px);
+        padding: 96px 0 40px;
     }
 }

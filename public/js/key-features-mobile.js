@@ -1,82 +1,85 @@
 /**
  * key-features-mobile.js
- * Builds a smooth, continuous Right-to-Left marquee of all Key Features cards for mobile view.
+ * Powers interactive spotlight switching on Desktop and clean accordion drawers on Tablet & Mobile.
  */
 (function () {
-    function buildKeyFeaturesMobileMarquee() {
-        if (document.getElementById('rid-kf-mobile-marquee')) return;
+    function initKeyFeaturesShowcase() {
+        if (window.__ridKfInit) return;
+        var dataEl = document.getElementById('ridKfDataJson');
+        var listEl = document.getElementById('ridKfList');
+        if (!dataEl || !listEl) return;
 
-        const headingSection = document.querySelector('.elementor-element-7c44803');
-        const row1 = document.querySelector('.elementor-element-4162aad');
-        const row2 = document.querySelector('.elementor-element-d62b5cf');
-        if (!headingSection || !row1 || !row2) return;
+        var pillars = [];
+        try {
+            pillars = JSON.parse(dataEl.textContent || '[]');
+        } catch (_) {
+            return;
+        }
+        if (!pillars.length) return;
+        window.__ridKfInit = true;
 
-        const items = [];
-        [row1, row2].forEach(row => {
-            row.querySelectorAll('.info-banner-front-content').forEach(front => {
-                const img = front.querySelector('img');
-                const titleEl = front.querySelector('.asb-title');
-                const subEl = front.querySelector('.asb-sub-title');
+        var badgeEl = document.getElementById('ridKfSpotBadge');
+        var numEl = document.getElementById('ridKfSpotNum');
+        var iconEl = document.getElementById('ridKfSpotIcon');
+        var titleEl = document.getElementById('ridKfSpotTitle');
+        var descEl = document.getElementById('ridKfSpotDesc');
+        var pointsEl = document.getElementById('ridKfSpotPoints');
+        var ctaEl = document.getElementById('ridKfSpotCta');
+        var ctaLabelEl = document.getElementById('ridKfSpotCtaLabel');
 
-                const iconSrc = img ? (img.getAttribute('data-lzl-src') || img.getAttribute('src') || '') : '';
-                const iconAlt = img ? (img.getAttribute('alt') || 'Feature') : 'Feature';
-                const title = titleEl ? titleEl.textContent.trim() : '';
-                const sub = subEl ? subEl.textContent.trim() : '';
+        var rows = Array.prototype.slice.call(listEl.querySelectorAll('.rid-kf-row'));
 
-                if (title) {
-                    items.push({ iconSrc, iconAlt, title, sub });
+        function setActivePillar(idx) {
+            var item = pillars[idx];
+            if (!item) return;
+
+            rows.forEach(function (row, rIdx) {
+                var active = rIdx === idx;
+                row.classList.toggle('is-active', active);
+                var btn = row.querySelector('[data-kf-trigger]');
+                if (btn) {
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+                }
+            });
+
+            if (badgeEl) badgeEl.textContent = item.badge;
+            if (numEl) numEl.textContent = item.num;
+            if (iconEl) {
+                iconEl.src = item.icon;
+                iconEl.alt = item.title;
+            }
+            if (titleEl) titleEl.textContent = item.title;
+            if (descEl) descEl.textContent = item.desc;
+            if (pointsEl) {
+                pointsEl.innerHTML = '';
+                (item.points || []).forEach(function (pt) {
+                    var li = document.createElement('li');
+                    li.textContent = pt;
+                    pointsEl.appendChild(li);
+                });
+            }
+            if (ctaEl) ctaEl.href = item.href;
+            if (ctaLabelEl) ctaLabelEl.textContent = item.cta;
+        }
+
+        rows.forEach(function (row, idx) {
+            var btn = row.querySelector('[data-kf-trigger]');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                setActivePillar(idx);
+            });
+            row.addEventListener('mouseenter', function () {
+                if (window.innerWidth > 960) {
+                    setActivePillar(idx);
                 }
             });
         });
-
-        if (!items.length) return;
-
-        const marquee = document.createElement('div');
-        marquee.className = 'rid-kf-mobile-marquee';
-        marquee.id = 'rid-kf-mobile-marquee';
-
-        const track = document.createElement('div');
-        track.className = 'rid-kf-track';
-
-        // Duplicate items once for seamless infinite Right-to-Left loop
-        const allItems = items.concat(items);
-        allItems.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'rid-kf-card';
-
-            const iconWrap = document.createElement('div');
-            iconWrap.className = 'rid-kf-icon-wrap';
-            if (item.iconSrc) {
-                const img = document.createElement('img');
-                img.src = item.iconSrc;
-                img.alt = item.iconAlt;
-                img.className = 'rid-kf-icon';
-                iconWrap.appendChild(img);
-            }
-            card.appendChild(iconWrap);
-
-            const h6 = document.createElement('h6');
-            h6.className = 'rid-kf-title';
-            h6.textContent = item.title;
-            card.appendChild(h6);
-
-            if (item.sub) {
-                const sub = document.createElement('p');
-                sub.className = 'rid-kf-sub';
-                sub.textContent = item.sub;
-                card.appendChild(sub);
-            }
-
-            track.appendChild(card);
-        });
-
-        marquee.appendChild(track);
-        headingSection.insertAdjacentElement('afterend', marquee);
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', buildKeyFeaturesMobileMarquee);
+        document.addEventListener('DOMContentLoaded', initKeyFeaturesShowcase);
     } else {
-        buildKeyFeaturesMobileMarquee();
+        initKeyFeaturesShowcase();
     }
 })();

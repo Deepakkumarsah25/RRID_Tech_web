@@ -16,7 +16,7 @@
        1. HERO SECTION PARTICLES & CONSTELLATION NETWORK
        ========================================================================== */
     function initHeroBackground() {
-        const heroes = document.querySelectorAll('.elementor-element-b1f2161, .rid-proj-hero, .rid-contact-hero');
+        const heroes = document.querySelectorAll('.elementor-element-b1f2161, .rid-contact-hero');
         if (!heroes.length) return;
 
         heroes.forEach(function (hero) {
