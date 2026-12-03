@@ -57,8 +57,30 @@ function getDefaultsMap() {
                 subtitle: 'Digital products, client platforms, and custom software engineered for performance and impact.'
             }
         },
-        about: clone(aboutModel),
+        about: {
+            visibility: {
+                overviewBand: true,
+                videoShowcase: true,
+                story: true,
+                missionVision: true,
+                capabilities: true,
+                process: true,
+                team: true,
+                techStack: true,
+                whyChooseUs: true,
+                cta: true
+            },
+            ...clone(aboutModel)
+        },
         services: {
+            visibility: {
+                overview: true,
+                'product-engineering': true,
+                'design-cloud-intelligence': true,
+                'digital-growth-marketing': true,
+                franchise: true,
+                cta: true
+            },
             hero: clone(serviceModel.hero),
             heroVideoUrl: '/assets/videos/servicevideo.mp4',
             overview: clone(serviceModel.overview),
@@ -80,6 +102,14 @@ function getDefaultsMap() {
             projects: clone(projectModel.projects)
         },
         insights: {
+            visibility: {
+                eventGallery: true,
+                technologyBlog: true,
+                eventOverview: true,
+                eventCards: true,
+                blogOverview: true,
+                blogCards: true
+            },
             overviewStats: clone(insightsModel.overviewStats),
             eventGallery: clone(insightsModel.eventGallery),
             technologyBlog: clone(insightsModel.technologyBlog)

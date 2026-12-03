@@ -41,8 +41,10 @@
   </section>
 
   <!-- 2. CURTAIN SCROLL SHEET: OVERVIEW + METRICS BAND + GALLERY CARDS -> FOOTER -->
+  <% const insVis = (typeof insightsVis !== 'undefined' && insightsVis) || {}; %>
   <div class="rid-srvpage-scroll-sheet">
 
+    <% if (insVis.eventOverview !== false) { %>
     <!-- OVERVIEW + METRICS BAND -->
     <section class="rid-srvpage-overview-band" id="event-gallery-overview" aria-label="Studio Culture & Milestones Overview">
       <div class="rid-srvpage-container">
@@ -65,7 +67,9 @@
         </div>
       </div>
     </section>
+    <% } %>
 
+    <% if (insVis.eventCards !== false) { %>
     <section class="rid-srvd-section" id="event-gallery-cards" aria-label="Event Gallery Cards">
       <div class="rid-srvpage-container">
         <div class="rid-srvd-grid">
@@ -109,6 +113,7 @@
         </div>
       </div>
     </section>
+    <% } %>
   </div>
 
 </main>

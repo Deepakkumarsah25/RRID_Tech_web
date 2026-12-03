@@ -65,8 +65,10 @@
   </section>
 
   <!-- 2. SCROLL SHEET (SLIDES SMOOTHLY OVER HERO VIDEO) -->
+  <% const srvVis = (servicesData && servicesData.visibility) || {}; %>
   <div class="rid-srvpage-scroll-sheet">
 
+    <% if (srvVis.overview !== false) { %>
     <!-- OVERVIEW + METRICS BAND (MATCHES REFERENCE IMAGE 1) -->
     <section class="rid-srvpage-overview-band" id="services-overview">
       <div class="rid-srvpage-container">
@@ -89,9 +91,12 @@
         </div>
       </div>
     </section>
+    <% } %>
 
     <!-- DEDICATED MOCKUP CARD SECTIONS PER CATEGORY -->
-    <% servicesData.categories.forEach(function(cat) { %>
+    <% servicesData.categories.forEach(function(cat) {
+         if (srvVis[cat.id] === false) return;
+    %>
       <section class="rid-srvpage-section rid-srvpage-theme-<%= cat.theme %>" id="<%= cat.id %>" data-category-section="<%= cat.id %>">
         <div class="rid-srvpage-container">
           <header class="rid-srvpage-sec-head">
@@ -151,6 +156,7 @@
       </section>
     <% }); %>
 
+    <% if (srvVis.cta !== false) { %>
     <!-- FINAL CONSULTATION CTA -->
     <section class="rid-srvpage-cta-section" id="services-cta">
       <div class="rid-srvpage-container">
@@ -175,6 +181,7 @@
         </div>
       </div>
     </section>
+    <% } %>
 
   </div>
 
