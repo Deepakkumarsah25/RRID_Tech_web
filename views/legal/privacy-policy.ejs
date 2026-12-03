@@ -1,0 +1,147 @@
+<%- include('../partials/head') %>
+<link rel="stylesheet" href="/css/legal-pages.css">
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('../partials/header') %>
+
+<main class="rid-legal-page" id="main" role="main">
+
+  <section class="rid-legal-hero" aria-label="Privacy Policy Header">
+    <div class="rid-legal-hero-grid-bg" aria-hidden="true"></div>
+    <div class="rid-legal-hero-glow" aria-hidden="true"></div>
+
+    <div class="rid-legal-container">
+      <div class="rid-legal-hero-top">
+        <span class="rid-legal-badge">RRID TECH PRIVATE LIMITED &bull; DATA PROTECTION &amp; PRIVACY</span>
+        <h1 class="rid-legal-hero-title">
+          Privacy <span class="rid-legal-accent">Policy</span>
+        </h1>
+        <p class="rid-legal-hero-sub">
+          How RRID Tech Private Limited collects, safeguards, processes, and protects information submitted across project inquiries, career/internship resumes, and HackInnovate registrations.
+        </p>
+
+        <div class="rid-legal-meta-strip">
+          <span class="rid-legal-meta-pill">Last Updated: <%= lastUpdated %></span>
+          <span class="rid-legal-meta-pill">Zero Third-Party Data Selling Policy</span>
+        </div>
+
+        <nav class="rid-legal-tabs" aria-label="Legal Documents">
+          <a href="/terms-and-conditions" class="rid-legal-tab">Terms &amp; Conditions</a>
+          <a href="/privacy-policy" class="rid-legal-tab is-active">Privacy Policy</a>
+          <a href="/disclaimer" class="rid-legal-tab">Disclaimer</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="rid-legal-body-sec">
+    <div class="rid-legal-container">
+      <div class="rid-legal-layout">
+
+        <aside class="rid-legal-aside" aria-label="Privacy Policy Contents">
+          <div class="rid-legal-toc-card">
+            <h2 class="rid-legal-toc-title">On This Page</h2>
+            <ul class="rid-legal-toc-list">
+              <li><a href="#pp-collection"><span class="rid-legal-toc-num">01</span> Information We Collect</a></li>
+              <li><a href="#pp-usage"><span class="rid-legal-toc-num">02</span> Purpose of Processing</a></li>
+              <li><a href="#pp-resumes"><span class="rid-legal-toc-num">03</span> Careers, Resumes &amp; Hackathon Data</a></li>
+              <li><a href="#pp-security"><span class="rid-legal-toc-num">04</span> Security &amp; Cloud Storage</a></li>
+              <li><a href="#pp-cookies"><span class="rid-legal-toc-num">05</span> Cookies &amp; Session Integrity</a></li>
+              <li><a href="#pp-rights"><span class="rid-legal-toc-num">06</span> Your Data Rights &amp; Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="rid-legal-entity-card">
+            <h4>Data Protection Desk</h4>
+            <p><%= site.contact.address %></p>
+            <div class="rid-legal-entity-links">
+              <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a>
+              <a href="tel:<%= site.contact.phoneRaw %>"><%= site.contact.phone %></a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="rid-legal-content">
+          <div class="rid-legal-highlight-box">
+            <strong>Our Commitment:</strong> RRID Tech Private Limited respects client and applicant confidentiality. We <strong>never sell, rent, or trade</strong> your email address, phone number, resumes, or project specifications to third-party brokers or advertisers.
+          </div>
+
+          <article class="rid-legal-clause" id="pp-collection">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">01</span>
+              <h2>Information We Collect</h2>
+            </div>
+            <p>We collect only information you voluntarily submit through official website forms or communication channels:</p>
+            <ul class="rid-legal-points">
+              <li><strong>Project Consultation Inquiries:</strong> Full name, business email, phone/WhatsApp number, requested service category, and project scope notes.</li>
+              <li><strong>Careers &amp; Internship Applications:</strong> Applicant name, contact email/phone, educational institute, experience summary, portfolio links, and uploaded PDF/DOC/DOCX resumes.</li>
+              <li><strong>HackInnovate Team Submissions:</strong> Team name, team leader contact information, member names/emails/skills, college/department details, and team size.</li>
+            </ul>
+          </article>
+
+          <article class="rid-legal-clause" id="pp-usage">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">02</span>
+              <h2>How We Use Collected Information</h2>
+            </div>
+            <p>Submitted information is used exclusively by authorized RID Tech personnel to deliver requested responses and services:</p>
+            <ul class="rid-legal-points">
+              <li>Preparing technical software proposals, cost estimates, and engineering consultation calls.</li>
+              <li>Evaluating candidate applications for full-time engineering roles and mentorship internships.</li>
+              <li>Sending official automated HackInnovate confirmation emails, Team IDs, and event logistics updates.</li>
+            </ul>
+          </article>
+
+          <article class="rid-legal-clause" id="pp-resumes">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">03</span>
+              <h2>Careers, Resumes &amp; HackInnovate Records</h2>
+            </div>
+            <p>Uploaded resumes and HackInnovate squad details are securely accessible only to authenticated hiring administrators via RID Tech’s protected Admin Portal.</p>
+            <p>Candidate documents are retained solely for recruitment evaluation or event verification and may be permanently removed upon written request from the applicant.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="pp-security">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">04</span>
+              <h2>Data Security &amp; Infrastructure Safeguards</h2>
+            </div>
+            <p>RID Tech implements industry-standard safeguards including HTTPS transport encryption, encrypted MongoDB Atlas storage, signed session tokens, role-restricted administrative routes, and rate-limited form endpoints to protect submitted records from unauthorized access.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="pp-cookies">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">05</span>
+              <h2>Cookies &amp; Functional Preferences</h2>
+            </div>
+            <p>Public pages use lightweight essential storage solely for smooth navigation performance, interactive UI state, and administrative authentication cookies on restricted portals. We do not deploy intrusive cross-site advertising trackers.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="pp-rights">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">06</span>
+              <h2>Access, Correction &amp; Deletion Requests</h2>
+            </div>
+            <p>You may request access to, correction of, or permanent deletion of your personal inquiry, resume, or registration data at any time by writing to <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a> with your submitted email reference.</p>
+          </article>
+
+          <div class="rid-legal-cta-banner">
+            <div>
+              <h3>Need Data Deletion or Privacy Verification?</h3>
+              <p>Write to our Bhopal engineering &amp; privacy team and we will process verified requests promptly.</p>
+            </div>
+            <a href="mailto:<%= site.contact.email %>" class="rid-legal-cta-btn">Email Privacy Team &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

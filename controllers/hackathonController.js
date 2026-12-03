@@ -334,19 +334,23 @@ const hackathonController = {
         try {
             const list = await hackathonModel.listRegistrations();
             const headers = [
-                'Team ID', 'Team Name', 'Status', 'Team Size',
+                'Team ID', 'Team Name', 'Selected Theme', 'Status', 'Team Size',
                 'Leader Name', 'Leader Email', 'Leader Mobile',
-                'College / Institute', 'Department', 'Additional Members', 'Registered At'
+                'College / Institute', 'Branch', 'Passing Year', 'Additional Members', 'Registered At'
             ];
             const rows = [headers.map(escapeCsvCell).join(',')];
 
             for (const r of list) {
                 const membersText = (r.members || [])
-                    .map(m => `${m.name} (${m.email}${m.skills ? ' - ' + m.skills : ''})`)
+                    .map(m => m.college
+                        ? `${m.name} (${m.college} · ${m.branch} · ${m.passingYear})`
+                        : `${m.name} (${m.email || ''}${m.skills ? ' - ' + m.skills : ''})`
+                    )
                     .join(' | ');
                 rows.push([
                     r.teamId,
                     r.teamName,
+                    r.selectedTheme || '',
                     r.registrationStatus,
                     r.teamSize,
                     r.leaderName,
@@ -354,6 +358,7 @@ const hackathonController = {
                     r.leaderMobile,
                     r.institute,
                     r.department,
+                    r.passingYear || '',
                     membersText,
                     r.createdAt || ''
                 ].map(escapeCsvCell).join(','));

@@ -1,0 +1,129 @@
+<%- include('../partials/head') %>
+<link rel="stylesheet" href="/css/legal-pages.css">
+
+<body class="home wp-singular page-template page-template-elementor_header_footer page wp-custom-logo wp-embed-responsive dropdown-mobile default-breakpoint elementor-default elementor-template-full-width">
+
+<%- include('../partials/header') %>
+
+<main class="rid-legal-page" id="main" role="main">
+
+  <section class="rid-legal-hero" aria-label="Disclaimer Header">
+    <div class="rid-legal-hero-grid-bg" aria-hidden="true"></div>
+    <div class="rid-legal-hero-glow" aria-hidden="true"></div>
+
+    <div class="rid-legal-container">
+      <div class="rid-legal-hero-top">
+        <span class="rid-legal-badge">RRID TECH PRIVATE LIMITED &bull; CORPORATE NOTICE</span>
+        <h1 class="rid-legal-hero-title">
+          Website <span class="rid-legal-accent">Disclaimer</span>
+        </h1>
+        <p class="rid-legal-hero-sub">
+          Important disclosures regarding technical documentation, portfolio case studies, estimated project metrics, external links, and service warranties on RRID Tech Private Limited platforms.
+        </p>
+
+        <div class="rid-legal-meta-strip">
+          <span class="rid-legal-meta-pill">Last Updated: <%= lastUpdated %></span>
+          <span class="rid-legal-meta-pill">RRID Tech Pvt. Ltd. Official Notice</span>
+        </div>
+
+        <nav class="rid-legal-tabs" aria-label="Legal Documents">
+          <a href="/terms-and-conditions" class="rid-legal-tab">Terms &amp; Conditions</a>
+          <a href="/privacy-policy" class="rid-legal-tab">Privacy Policy</a>
+          <a href="/disclaimer" class="rid-legal-tab is-active">Disclaimer</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="rid-legal-body-sec">
+    <div class="rid-legal-container">
+      <div class="rid-legal-layout">
+
+        <aside class="rid-legal-aside" aria-label="Disclaimer Topics">
+          <div class="rid-legal-toc-card">
+            <h2 class="rid-legal-toc-title">On This Page</h2>
+            <ul class="rid-legal-toc-list">
+              <li><a href="#dc-general"><span class="rid-legal-toc-num">01</span> General Information Purpose</a></li>
+              <li><a href="#dc-metrics"><span class="rid-legal-toc-num">02</span> Portfolio &amp; Benchmark Metrics</a></li>
+              <li><a href="#dc-estimates"><span class="rid-legal-toc-num">03</span> Timelines &amp; Custom Proposals</a></li>
+              <li><a href="#dc-external"><span class="rid-legal-toc-num">04</span> External &amp; Third-Party Links</a></li>
+              <li><a href="#dc-liability"><span class="rid-legal-toc-num">05</span> Limitation of Liability</a></li>
+            </ul>
+          </div>
+
+          <div class="rid-legal-entity-card">
+            <h4>Official Communication</h4>
+            <p><%= site.contact.address %></p>
+            <div class="rid-legal-entity-links">
+              <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a>
+              <a href="tel:<%= site.contact.phoneRaw %>"><%= site.contact.phone %></a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="rid-legal-content">
+          <div class="rid-legal-highlight-box">
+            <strong>Notice:</strong> Technical overviews, architecture blueprints, and service descriptions on this website are provided for general informational guidance and do not substitute a signed Statement of Work or commercial contract.
+          </div>
+
+          <article class="rid-legal-clause" id="dc-general">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">01</span>
+              <h2>General Information Purpose</h2>
+            </div>
+            <p>All content published by <strong>RRID Tech Private Limited</strong> across service pages, technology documentation, and insights articles is compiled in good faith for business evaluation and informational use.</p>
+            <p>While our engineering team actively maintains accuracy, RID Tech makes no express or implied warranty regarding universal suitability of architectural examples outside a scoped client consultation.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="dc-metrics">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">02</span>
+              <h2>Portfolio Case Studies &amp; Performance Benchmarks</h2>
+            </div>
+            <p>Project uptime statistics (e.g., SLA targets), speed benchmarks, and client outcomes displayed in Our Work reflect historical deliveries under specific cloud hosting environments and project configurations.</p>
+            <p>Future application performance depends on individual client infrastructure sizing, third-party APIs, traffic patterns, and ongoing maintenance tiers.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="dc-estimates">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">03</span>
+              <h2>Project Timelines &amp; Commercial Proposals</h2>
+            </div>
+            <p>Indicative delivery timelines, technology selections, and engagement models only become binding once documented in an officially executed Proposal, Master Service Agreement (MSA), or Statement of Work (SOW) signed by authorized representatives of both parties.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="dc-external">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">04</span>
+              <h2>External Links &amp; Third-Party Integrations</h2>
+            </div>
+            <p>Our website contains links to external client portals, WhatsApp channels, social profiles, and third-party cloud tools. RID Tech does not control the independent availability, content updates, or external privacy practices of third-party websites.</p>
+          </article>
+
+          <article class="rid-legal-clause" id="dc-liability">
+            <div class="rid-legal-clause-head">
+              <span class="rid-legal-clause-num">05</span>
+              <h2>Limitation of Liability</h2>
+            </div>
+            <p>Under no circumstances shall RRID Tech Private Limited be liable for indirect, incidental, or consequential damages resulting from temporary website downtime, third-party service outages, or reliance on general informational content published prior to a formal commercial engagement.</p>
+          </article>
+
+          <div class="rid-legal-cta-banner">
+            <div>
+              <h3>Ready to Discuss Your Official Project Scope?</h3>
+              <p>Connect directly with RID Tech’s solution architects for a scoped engineering proposal and SLA.</p>
+            </div>
+            <a href="/contact#query-form" class="rid-legal-cta-btn">Start Consultation &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
+</body>
+</html>

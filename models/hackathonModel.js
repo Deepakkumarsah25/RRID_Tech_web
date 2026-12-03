@@ -27,7 +27,16 @@ const DEFAULT_CAMPAIGN = {
     minTeamSize: 1,
     maxTeamSize: 3,
     duration: '4–5 Hours',
-    prizePool: '₹5,000',
+    entryFee: 'Free Entry',
+    prizePool: '₹5,000 + Trophies',
+    themes: [
+        'Artificial Intelligence (AI & GenAI)',
+        'Blockchain & Web3',
+        'Cybersecurity & Ethical Hacking',
+        'Machine Learning & Deep Learning',
+        'Cloud Computing & DevOps',
+        'FinTech & Digital Payments'
+    ],
     prizes: [
         { rank: 'First Prize', reward: '₹2,500 + Trophy' },
         { rank: 'Second Prize', reward: '₹1,500 + Trophy' },
@@ -167,11 +176,14 @@ function toPublicCampaign(doc) {
         whatsappGroupUrl: (!doc.whatsappGroupUrl || doc.whatsappGroupUrl.includes('wa.me/918240740018')) ? DEFAULT_CAMPAIGN.whatsappGroupUrl : doc.whatsappGroupUrl,
         registrationDeadline: doc.registrationDeadline,
         registrationStatus: doc.registrationStatus,
-        minTeamSize: 1,
-        maxTeamSize: 3,
+        minTeamSize: Math.min(3, Math.max(1, Number(doc.minTeamSize) || 1)),
+        maxTeamSize: Math.min(3, Math.max(1, Number(doc.maxTeamSize) || 3)),
         duration: doc.duration || '4–5 Hours',
-        prizePool: doc.prizePool || '₹5,000',
+        entryFee: doc.entryFee || 'Free Entry',
+        prizePool: doc.prizePool || '₹5,000 + Trophies',
+        themes: Array.isArray(doc.themes) && doc.themes.length ? doc.themes : DEFAULT_CAMPAIGN.themes,
         prizes: Array.isArray(doc.prizes) && doc.prizes.length ? doc.prizes : DEFAULT_CAMPAIGN.prizes,
+        faqs: Array.isArray(doc.faqs) && doc.faqs.length ? doc.faqs : STATIC_SECTIONS.faqs,
         mentors: Array.isArray(doc.mentors) ? doc.mentors : [],
         guidelines: Array.isArray(doc.guidelines) && doc.guidelines.length ? doc.guidelines : DEFAULT_CAMPAIGN.guidelines,
         problemStatementPublished: published,
@@ -199,11 +211,14 @@ async function getAdminCampaign() {
         whatsappGroupUrl: (!doc.whatsappGroupUrl || doc.whatsappGroupUrl.includes('wa.me/918240740018')) ? DEFAULT_CAMPAIGN.whatsappGroupUrl : doc.whatsappGroupUrl,
         registrationDeadline: doc.registrationDeadline,
         registrationStatus: doc.registrationStatus,
-        minTeamSize: 1,
-        maxTeamSize: 3,
+        minTeamSize: Math.min(3, Math.max(1, Number(doc.minTeamSize) || 1)),
+        maxTeamSize: Math.min(3, Math.max(1, Number(doc.maxTeamSize) || 3)),
         duration: doc.duration || '4–5 Hours',
-        prizePool: doc.prizePool || '₹5,000',
+        entryFee: doc.entryFee || 'Free Entry',
+        prizePool: doc.prizePool || '₹5,000 + Trophies',
+        themes: Array.isArray(doc.themes) && doc.themes.length ? doc.themes : DEFAULT_CAMPAIGN.themes,
         prizes: Array.isArray(doc.prizes) && doc.prizes.length ? doc.prizes : DEFAULT_CAMPAIGN.prizes,
+        faqs: Array.isArray(doc.faqs) && doc.faqs.length ? doc.faqs : STATIC_SECTIONS.faqs,
         mentors: Array.isArray(doc.mentors) ? doc.mentors : [],
         guidelines: Array.isArray(doc.guidelines) && doc.guidelines.length ? doc.guidelines : DEFAULT_CAMPAIGN.guidelines,
         problemStatement: doc.problemStatement || '',
@@ -229,13 +244,24 @@ async function updateCampaign(payload) {
         minTeamSize: Math.min(3, Math.max(1, Number(payload.minTeamSize) || current.minTeamSize || 1)),
         maxTeamSize: Math.min(3, Math.max(1, Number(payload.maxTeamSize) || current.maxTeamSize || 3)),
         duration: cleanText(payload.duration, 40) || current.duration,
-        prizePool: cleanText(payload.prizePool, 40) || current.prizePool,
+        entryFee: cleanText(payload.entryFee, 40) || current.entryFee || 'Free Entry',
+        whatsappGroupUrl: cleanText(payload.whatsappGroupUrl, 300) || current.whatsappGroupUrl || DEFAULT_CAMPAIGN.whatsappGroupUrl,
+        prizePool: cleanText(payload.prizePool, 60) || current.prizePool,
+        themes: Array.isArray(payload.themes) && payload.themes.length
+            ? payload.themes.slice(0, 15).map(t => cleanText(t, 100)).filter(Boolean)
+            : (Array.isArray(current.themes) && current.themes.length ? current.themes : DEFAULT_CAMPAIGN.themes),
         prizes: Array.isArray(payload.prizes) && payload.prizes.length
-            ? payload.prizes.slice(0, 3).map(p => ({
+            ? payload.prizes.slice(0, 5).map(p => ({
                 rank: cleanText(p.rank, 40),
                 reward: cleanText(p.reward, 60)
             })).filter(p => p.rank && p.reward)
             : current.prizes,
+        faqs: Array.isArray(payload.faqs) && payload.faqs.length
+            ? payload.faqs.slice(0, 20).map(f => ({
+                q: cleanText(f.q, 200),
+                a: cleanText(f.a, 600)
+            })).filter(f => f.q && f.a)
+            : (Array.isArray(current.faqs) && current.faqs.length ? current.faqs : STATIC_SECTIONS.faqs),
         mentors: Array.isArray(payload.mentors)
             ? payload.mentors.slice(0, 20).map(m => ({
                 name: cleanText(m.name, 80),

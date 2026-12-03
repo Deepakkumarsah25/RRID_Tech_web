@@ -31,7 +31,7 @@
       <div class="hk-hero-stats-row">
         <div class="hk-stat-card">
           <div class="hk-stat-lbl">Entry Fee</div>
-          <div class="hk-stat-val">Free Entry</div>
+          <div class="hk-stat-val"><%= campaign.entryFee || 'Free Entry' %></div>
         </div>
         <div class="hk-stat-card">
           <div class="hk-stat-lbl">Team Size</div>
@@ -39,7 +39,7 @@
         </div>
         <div class="hk-stat-card">
           <div class="hk-stat-lbl">Prize Pool</div>
-          <div class="hk-stat-val"><%= campaign.prizePool %> + Trophies</div>
+          <div class="hk-stat-val"><%= campaign.prizePool %></div>
         </div>
         <div class="hk-stat-card">
           <div class="hk-stat-lbl">Event Date</div>
@@ -74,12 +74,9 @@
             <div class="hk-theme-box" style="margin-bottom:16px;">
               <div class="hk-theme-lbl">Hackathon Themes</div>
               <div class="hk-theme-tracks hk-theme-tracks-all" style="margin-top:8px;" aria-label="Hackathon Themes">
-                <div class="hk-theme-chip">Artificial Intelligence (AI &amp; GenAI)</div>
-                <div class="hk-theme-chip">Blockchain &amp; Web3</div>
-                <div class="hk-theme-chip">Cybersecurity &amp; Ethical Hacking</div>
-                <div class="hk-theme-chip">Machine Learning &amp; Deep Learning</div>
-                <div class="hk-theme-chip">Cloud Computing &amp; DevOps</div>
-                <div class="hk-theme-chip">FinTech &amp; Digital Payments</div>
+                <% (campaign.themes || []).forEach(function(t) { %>
+                  <div class="hk-theme-chip"><%= t %></div>
+                <% }); %>
               </div>
             </div>
 
@@ -162,12 +159,9 @@
                     <label for="hkTheme">Select Theme *</label>
                     <select id="hkTheme" name="selectedTheme" required>
                       <option value="" disabled selected>Choose a theme</option>
-                      <option value="Artificial Intelligence (AI &amp; Generative AI)">Artificial Intelligence (AI &amp; Generative AI)</option>
-                      <option value="Blockchain &amp; Web3">Blockchain &amp; Web3</option>
-                      <option value="Cybersecurity &amp; Ethical Hacking">Cybersecurity &amp; Ethical Hacking</option>
-                      <option value="Machine Learning &amp; Deep Learning">Machine Learning &amp; Deep Learning</option>
-                      <option value="Cloud Computing &amp; DevOps">Cloud Computing &amp; DevOps</option>
-                      <option value="FinTech &amp; Digital Payments">FinTech &amp; Digital Payments</option>
+                      <% (campaign.themes || []).forEach(function(t) { %>
+                        <option value="<%= t %>"><%= t %></option>
+                      <% }); %>
                     </select>
                   </div>
                   <div class="hk-field">
@@ -376,7 +370,7 @@
         <h2 class="hk-sec-title">Rules &amp; FAQs</h2>
         <p class="hk-sec-sub">Click any question below to view participation guidelines.</p>
         <div class="hk-faq-list">
-          <% sections.faqs.forEach(function(faq) { %>
+          <% (campaign.faqs && campaign.faqs.length ? campaign.faqs : sections.faqs).forEach(function(faq) { %>
             <details class="hk-faq-item">
               <summary><%= faq.q %></summary>
               <p><%= faq.a %></p>
